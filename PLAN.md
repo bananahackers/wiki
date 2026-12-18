@@ -138,6 +138,9 @@ after the page-diff check passes.
      - Map callout classes, including `.info` and `.warning`, on blockquotes *and*
        paragraphs to `<Callout>`.
      - Pass unknown classes through as plain classes.
+     - Support ids, multiple classes and key=value attrs: `{#id}`,
+       `{.text-center .mt-0}`, `{.align-center width="33.4%"}`, `{.object-cover
+       width="100%" height="200"}`. All of these are used by the converted pages.
    - Heading ids: a one-line slugger that produces `h-<slug>`, matching Wiki.js, so
      old deep links keep working.
 7. **Links.**

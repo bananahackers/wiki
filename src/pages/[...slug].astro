@@ -4,7 +4,8 @@ import WikiPage from '../layouts/WikiPage.astro';
 
 export async function getStaticPaths() {
   const pages = await getCollection('wiki', ({ data }) => data.published);
-  return pages.map((page) => ({ params: { slug: page.id }, props: { page } }));
+  // The Wiki.js home page is served at the site root.
+  return pages.map((page) => ({ params: { slug: page.id === 'home' ? undefined : page.id }, props: { page } }));
 }
 
 const { page } = Astro.props;
