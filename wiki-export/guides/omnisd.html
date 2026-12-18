@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OmniSD (deprecated)</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="guides/omnisd">
+<meta name="wikijs:id" content="29">
+</head>
+<body>
+<h1 class="toc-header" id="omnisd-is-now-deprecated"><a href="#omnisd-is-now-deprecated" class="toc-anchor">¶</a> OmniSD is now deprecated</h1>
+<blockquote class="is-warning">
+<p>Starting with KaiOS 2.5.2.2, as part of a major security update, the <code>navigator.mozApps.mgmt.import</code> Firefox OS API, on which OmniSD, Wallace Toolbox and other Gerda-related apps rely to install apps from outside sources has now been removed. <strong>OmniSD now no longer works on those versions.</strong> In other words, you cannot use OmniSD to directly install apps on KaiOS phones anymore.</p>
+<p>As such, this and other related pages are no longer relevant and have been archived for usage on older versions. Luxferre, OmniSD's original developer, has been working on making an improved version of OmniSD, but so far no progress has been announced.</p>
+<p>For now, the only supported methods to sideload and debug third-party apps on <a class="is-internal-link is-valid-page" href="/devices">debug-enabled KaiOS devices</a> are <a class="is-internal-link is-valid-page" href="/development/webide">WebIDE</a> on KaiOS 2.5 and <a class="is-external-link" href="https://developer.kaiostech.com/docs/sfp-3.0/getting-started/env-setup/os-env-setup">appscmd</a> on KaiOS 3.</p>
+</blockquote>
+<hr>
+<p>This page will explain everything you need to know about installing third-party applications on KaiOS. "Install OmniSD" is an introductory guide on the purpose and usefulness of the Jailbreak of all KaiOS devices, and focused on the safest methods (<a class="is-internal-link is-valid-page" href="/install-omnisd/official-jailbreak">Official jailbreak</a> and <a class="is-internal-link is-valid-page" href="/install-omnisd/cache-injection">Cache injection</a>), aimed at not interrupting official updates.</p>
+<h2 class="toc-header" id="how-to-install-any-app-on-kaios-firefox-os-normally"><a href="#how-to-install-any-app-on-kaios-firefox-os-normally" class="toc-anchor">¶</a> How to install any app on KaiOS / Firefox OS normally?</h2>
+<blockquote class="is-info">
+<p><a class="is-external-link" href="https://youtu.be/IVKY-XY0Hac">Related video on Youtube</a></p>
+</blockquote>
+<p>The sideload is the process of transferring files between two local devices, in particular between a computer and a mobile device. On Firefox OS it was a natural property, and it can be done using <a class="is-internal-link is-invalid-page" href="/development/adb">ADB</a> and <a class="is-internal-link is-valid-page" href="/development/webide">DevTools</a> also on more KaiOS devices (<a class="is-external-link" href="https://developer.kaiostech.com/getting-started/env-setup/os-env-setup">source</a>). The <a class="is-internal-link is-valid-page" href="/install-omnisd/official-jailbreak">installation of OmniSD</a> is a classic example.</p>
+<p>Many devices can sideload third-party apps, but other devices require special patches (<a class="is-internal-link is-valid-page" href="/devices">check the list</a>). Let's start by seeing how to sideload naturally, before moving on to jailbreak.</p>
+<h3 class="toc-header" id="requirements"><a href="#requirements" class="toc-anchor">¶</a> Requirements</h3>
+<ol>
+<li>
+<p><a class="is-internal-link is-valid-page" href="/development/debug-mode">Debug mode</a>, your <a class="is-internal-link is-valid-page" href="/devices">device</a> must be able to do<br>
+this. Normally it is sufficient to dial the debug code <code>*#*#33284#*#*</code>(on Qualcomm), or in addition <code>*#*#0574#*#*</code> (on Spreadtrum) to enable the USB debugging.</p>
+</li>
+<li>
+<p><a class="is-internal-link is-invalid-page" href="/development/adb">ADB</a>, a versatile command-line tool that allows you to communicate with a KaiOS device(or an Android one).</p>
+</li>
+<li>
+<p><a class="is-internal-link is-valid-page" href="/development/webide">WebIDE</a>, the most common and complete of development tools. Choose an old version of Firefox (59 or earlier), Pale Moon (28.6.1 or earlier), Waterfox Classic, or use the official KaiOS emulator (KaiOSRT). Alternatively to WebIDE you can use other command line development tools like <a class="is-external-link" href="https://gitlab.com/suborg/gdeploy">Gdeploy</a> which uses NodeJS, or <a class="is-external-link" href="https://github.com/jkelol111/make-kaios-install">XPCshell</a>, an XPConnect-enabled JavaScript Shell that lets you run JavaScript code. If you also want to take screenshots from your device through command line see <a class="is-internal-link is-valid-page" href="/development/screen-mirroring">kaiscr.py</a>.</p>
+</li>
+</ol>
+<h3 class="toc-header" id="proceedings"><a href="#proceedings" class="toc-anchor">¶</a> Proceedings</h3>
+<ol>
+<li>
+<p>Enable the debug mode on your device.</p>
+</li>
+<li>
+<p>Connect the device to the PC using a USB cable.</p>
+</li>
+<li>
+<p>Open WebIDE and connect to the "Remote runtime" (this should work on the official Kaiostr emulator), if not seen, start the <code>adb forward tcp:6000 localfilesystem:/data/local/debugger-socket</code> command and click again on "Remote runtime". If an error message about build date mismatch appears, you can safely ignore it. If the connection doesn't work, try rebooting the phone, running the <code>adb forward</code> command and connecting again.</p>
+</li>
+<li>
+<p>Select the application's folder in the "Open packaged app" button of WebIDE.</p>
+</li>
+<li>
+<p>With the triangular "Play button" at the top center of WebIDE, the app will be installed on your phone.</p>
+</li>
+</ol>
+<h2 class="toc-header" id="jailbreak-on-kaios-all-you-need-to-know"><a href="#jailbreak-on-kaios-all-you-need-to-know" class="toc-anchor">¶</a> Jailbreak on KaiOS: all you need to know</h2>
+<h3 class="toc-header" id="difference-between-normal-sideload-and-jailbreak"><a href="#difference-between-normal-sideload-and-jailbreak" class="toc-anchor">¶</a> Difference between "normal sideload" and "Jailbreak"</h3>
+<p>The official jailbreak method differs from the normal sideload only in the fact that, after step 5, a "privileged factory reset" is required directly from the jailbreak application that we will install (OmniSD, <a class="is-internal-link is-valid-page" href="/root/temporary-root">Wallace</a> or <a class="is-internal-link is-valid-page" href="/root/temporary-root">Wallace-Toolbox</a>) by pressing the <kbd>#</kbd> key from it, in order to automatically activate all the "Developer" options. After the reset, you will need to repeat the whole procedure if you want to use these applications for a different use (sideload without PC or root permissions).</p>
+<h3 class="toc-header" id="difference-between-jailbreak-and-root"><a href="#difference-between-jailbreak-and-root" class="toc-anchor">¶</a> Difference between "Jailbreak" and "Root"</h3>
+<ul>
+<li>
+<p><strong>Jailbreak</strong> is a process that enables the development menu and allows installing third-party apps.</p>
+</li>
+<li>
+<p><strong>Rooting</strong> is a process that allows root-level of <a class="is-internal-link is-invalid-page" href="/development/adb">ADB</a> console access (for more info visit the <a class="is-internal-link is-valid-page" href="/root">Root</a>" section).</p>
+</li>
+</ul>
+<h3 class="toc-header" id="privileged-mode"><a href="#privileged-mode" class="toc-anchor">¶</a> Privileged mode</h3>
+<p>The privileged mode, as the word itself says, is a boot mode in which the user has full control over the development tools and hidden components of the device, such as the "Developer" menu in the "Settings" app, you can also debug on the pre-installed applications and access the "Device Preferences" from WebIDE.</p>
+<p>This mode still allows you to obtain updates, and can be removed simply by performing a normal factory reset from the Settings app or from Recovery mode.</p>
+<h4 class="toc-header" id="using-webide-on-a-device-in-normal-mode"><a href="#using-webide-on-a-device-in-normal-mode" class="toc-anchor">¶</a> Using WebIDE on a device in "normal mode"</h4>
+<p><img alt="webide-in-normal-mode.png" src="/webide-in-normal-mode.png"></p>
+<h4 class="toc-header" id="using-webide-on-a-device-in-privileged-mode"><a href="#using-webide-on-a-device-in-privileged-mode" class="toc-anchor">¶</a> Using WebIDE on a device in "Privileged mode"</h4>
+<p><img alt="webide-in-privileged-mode.png" src="/webide-in-privileged-mode.png"></p>
+<h3 class="toc-header" id="developer-menu"><a href="#developer-menu" class="toc-anchor">¶</a> Developer menu</h3>
+<p>The "Developer" menu allows you to <a class="is-internal-link is-valid-page" href="/development/debug-mode">debug on a device</a>, in addition to accessing <a class="is-internal-link is-invalid-page" href="/development/adb">ADB</a> and <a class="is-internal-link is-valid-page" href="/development/webide">DevTools</a>, as well as various other utilities that can be consulted <a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Archive/B2GOS/Debugging/Developersettings">here</a>. It is hidden inside the "Settings" app, and is visible only when the device is in "privileged mode".</p>
+<h3 class="toc-header" id="how-jailbreak-works-on-kaios-diagram"><a href="#how-jailbreak-works-on-kaios-diagram" class="toc-anchor">¶</a> How jailbreak works on KaiOS (diagram)</h3>
+<blockquote class="is-info">
+<p><a class="is-external-link" href="https://youtu.be/WKZ4gFiO8a0">Related video on Youtube</a></p>
+</blockquote>
+<p>After two years of research, we have finally come to a precise pattern on how jailbreak works on different KaiOS devices. The approach is based on the type of processor used on the device, Qualcomm, Spreadtrum or Mediatek. Thanks to this study, <a class="is-internal-link is-valid-page" href="/devices">we managed to jailbreak many different KaiOS devices</a>. This diagram is provided by Luxferre, and here the five situations:</p>
+<p><img alt="kaios-jailbreak-diagram.jpg" src="/kaios-jailbreak-diagram.jpg"></p>
+<ul>
+<li>
+<p>SITUATION 1, typical of Qualcomm-based devices. If the code <code>*#*#33284#*#*</code> needed for debugging works, we must verify if we have access to ADB and WebIDE. If all goes well we can use OmniSD or Wallace Toolbox to get the jailbreak.</p>
+</li>
+<li>
+<p>SITUATION 2, typical of Spreadtrum-based devices. If the code <code>*#*#33284#*#*</code> needed for debugging works, we must verify if we have access to ADB and WebIDE. If the result is negative, enable debugging using the code <code>*#*#0574#*#*</code> and retry the access to ADB and WebIDE. If all goes well we can use Wallace-toolbox to get the jailbreak.</p>
+</li>
+<li>
+<p>SITUATION 3, typical of Mediatek-based devices. The debug code does not work, let's check if Fastboot is available. If we have it, let check if it is possible to flash the "cache" partition. If all goes well, use the so-called "cache injection" method, and we will get the "Developer" menu.</p>
+</li>
+<li>
+<p>SITUATION 4, typical for all the locked devices. The debug code does not work and Fastboot is not available even to flash the partitions. Let's check if we have other tools to flash the partitions. If yes, we can use the "cache injection" method, and we will get the "Developer" menu.</p>
+</li>
+<li>
+<p>SITUATION 5. The debug code does not work, Fastboot is not available and we don't even have tools to flash the partitions. Jailbreak is not possible yet.</p>
+</li>
+</ul>
+<p>As you can see, <a class="is-internal-link is-valid-page" href="/devices">not all KaiOS devices have the same possibilities</a>. To help users better understand which installation method is more suitable, have classified KaiOS devices. Learn more in <a class="is-internal-link is-valid-page" href="/devices">Devices</a> section.</p>
+<h3 class="toc-header" id="w2d-enable-the-developer-menu-from-the-browser"><a href="#w2d-enable-the-developer-menu-from-the-browser" class="toc-anchor">¶</a> W2D: Enable the Developer menu from the browser</h3>
+<blockquote class="is-info">
+<p><a class="is-external-link" href="https://youtu.be/p-LC7ZIeAVw">Related video on Youtube</a></p>
+</blockquote>
+<p>This new method was born on Discord from an idea of <strong>Luxferre and Tbrrss</strong> on September 22, 2020 and is ideal for temporarily bringing up the Developer menu, so that you can enable easily ADB and DevTools.</p>
+<p>This is probably the easiest and most versatile way of jailbreaking most existing KaiOS-based phones. We decided to call it <strong>W2D</strong> (<strong>web-to-dev</strong>) because it's based on the hidden but totally official (as confirmed by Fabrice, KaiOS architect) fact that <strong>MozActivity</strong> class is visible from the browser context.</p>
+<p>It just calls a hidden activity in the Settings app that opens the developer menu directly:</p>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">new MozActivity({name: "configure",
+                 data: {target: "device",
+                        section: "developer"}})
+</code></pre>
+<p>As for usage, it's very simple for most KaiOS phones:</p>
+<ol>
+<li>
+<p>Go to <strong><a class="is-external-link" href="https://w2d.bananahackers.net">https://w2d.bananahackers.net</a></strong> from the phone's browser and click "Launch Developer menu". Alternativelly use <strong><a class="is-external-link" href="https://dorime.surge.sh/">https://dorime.surge.sh/</a></strong> and click on the "DORIME 2" button, in both cases this will open the hidden Developer Menu;</p>
+</li>
+<li>
+<p>Enable first ADB, then "ADB &amp; DevTools" in the Debugger menu item. Check that the bug icon appears in the panel;</p>
+</li>
+<li>
+<p>Ensure that <a class="is-internal-link is-invalid-page" href="/development/adb">ADB</a> and <a class="is-internal-link is-valid-page" href="/development/webide">WebIDE</a> connection works, connect via WebIDE or gdeploy and install <a class="is-internal-link is-valid-page" href="/install-omnisd/cache-injection">Wallace Toolbox version 0.0.5 or higher</a> or <a class="is-internal-link is-valid-page" href="/install-omnisd/official-jailbreak">OmniSD</a>;</p>
+</li>
+<li>
+<p>Using Wallace Toolbox, just select <kbd>#</kbd> key ("Enable developer menu") and reboot the phone when prompted, or perform a privileged factory reset using OmniSD;</p>
+</li>
+<li>
+<p>After reboot, ensure that the Developer menu is still present in the Settings &gt; Device and you can connect to the phone in privileged mode.</p>
+</li>
+</ol>
+<p>NOTE that for the <a class="is-internal-link is-valid-page" href="/devices/doro-706070507070">Doro-branded KaiOS devices</a>, all installation can currently only be done in FFBM mode because of the way ADB server is launched there.</p>
+<h2 class="toc-header" id="what-is-omnisd-and-why-it-is-so-important"><a href="#what-is-omnisd-and-why-it-is-so-important" class="toc-anchor">¶</a> What is OmniSD and why it is so important?</h2>
+<blockquote class="is-info">
+<p><a class="is-external-link" href="https://youtu.be/uOiJLyz9T2Y">Related video on Youtube</a></p>
+</blockquote>
+<p>OmniSD is a third-party application for KaiOS, <a class="is-external-link" href="http://omnijb.831337.xyz/">developed by Luxferre in August 2018</a>, and like other applications it is written in HTML, JavaScript and CSS. The weight of the installation is approximately 58 kilobytes. You can download the standalone OmniSD package from <a class="is-external-link" href="https://groups.google.com/group/bananahackers/attach/21a2c79eb6524/OmniSD.zip?part=0.2&amp;authuser=0">here</a> (alternative links: <a class="is-external-link" href="https://cloud.disroot.org/s/QTC5oM4tZ9rWpAZ">1</a> and <a class="is-external-link" href="http://storage.minetest.ir/storage/download?name=OmniSD.zip">2</a>).</p>
+<p>OmniSD detects packaged applications in zip format present in the "downloads" or the "apps" folder of the sd card or the internal memory to then install them (<a class="is-internal-link is-valid-page" href="/install-omnisd/official-jailbreak"><strong>jailbreak</strong></a>).</p>
+<p>Another feature of this application is the ability to get a "Privileged Factory Reset" by pressing the <kbd>#</kbd> key while the app is running. This enable the "Developer" menu within the "Settings" application on the system, allowing the user to access <a class="is-internal-link is-invalid-page" href="/development/adb">ADB</a> and <a class="is-internal-link is-valid-page" href="/development/webide">DevTools</a> directly from the menu.</p>
+<p>OmniSD accepts app packages in the .zip format. An archive must contain three files:</p>
+<ol>
+<li>
+<p><code>application.zip</code> file (with the actual WebIDE-compatible KaiOS/FFOS app).</p>
+</li>
+<li>
+<p><code>update.webapp</code> file (can be empty but must be present).</p>
+</li>
+<li>
+<p><code>metadata.json</code> file in the following format:</p>
+</li>
+</ol>
+<p><code>{"version": 1, "manifestURL": "app://[your_app_id]/manifest.webapp"}</code></p>
+<p>where <code>[your_app_id]</code> has to be replaced with the actual ID (origin) of your app registered in the manifest, and manifest.webapp has to be renamed if it's called differently in the application.zip archive. Other than that, the application structure in application.zip must match the general KaiOS and Firefox OS app structure. Learn more here:</p>
+<ul>
+<li><a class="is-internal-link is-valid-page" href="/development/your-first-app">Your first app</a></li>
+</ul>
+<h3 class="toc-header" id="other-applications-similar-to-omnisd"><a href="#other-applications-similar-to-omnisd" class="toc-anchor">¶</a> Other applications similar to OmniSD</h3>
+<p>Luxferre has created various projects, including a custom privacy-oriented ROM (GerdaOS) and a real library of extensions and various tools for KaiOS. Here are some applications developed by him, containing some features in common with OmniSD:</p>
+<ul>
+<li>
+<p><a class="is-internal-link is-valid-page" href="/install-omnisd/gerda-filespkggab">GerdaOS File Manager</a>, a modified version of the stock File Manager for KaiOS, that installs omnisd packages by not limiting itself to the "download" and "app" folders, unlike OmniSD.</p>
+</li>
+<li>
+<p><a class="is-internal-link is-valid-page" href="/root/temporary-root">Wallace</a> (see <a class="is-internal-link is-valid-page" href="/root/temporary-root">Temporary Root</a>) is an application that enables root privileges and can perform "privileged reset". A classic version, a light version (without adbd binary file) and an optimized version for devices with Spreadtrum chipset are available for this app.</p>
+</li>
+<li>
+<p><a class="is-internal-link is-valid-page" href="/root/temporary-root">Wallace-Toolbox</a> is the evolution of Wallace, which includes the same functions and various tools, such as the call recorder (KaiOS 2.5.2) and an IMEI "repairman".</p>
+</li>
+</ul>
+<h2 class="toc-header" id="best-safe-jailbreak-methods"><a href="#best-safe-jailbreak-methods" class="toc-anchor">¶</a> Best safe Jailbreak methods</h2>
+<p>A safe jailbreak method consists in working exclusively on <code>/cache</code> or <code>/userdata</code>, the only two dynamic partitions, subject to various changes and events due to the use of the user from the first start. If these partitions are damaged, simply perform a factory reset to restore everything (when you perform "wipe data / factory reset" from recovery mode you are cleaning both <code>/cache</code> and <code>/userdata</code>).</p>
+<ul>
+<li>
+<p><a class="is-internal-link is-valid-page" href="/install-omnisd/official-jailbreak">Official jailbreak</a>, perform a "privileged factory reset" using OmniSD</p>
+</li>
+<li>
+<p><a class="is-internal-link is-valid-page" href="/install-omnisd/cache-injection">Cache injection</a>, the best method (without OmniSD)</p>
+</li>
+<li>
+<p><a class="is-internal-link is-valid-page" href="/install-omnisd/enable-adb-devtools">Manual jailbreak</a>, enable ADB &amp; DevTools on the /data partition (without OmniSD)</p>
+</li>
+<li>
+<p><a class="is-internal-link is-invalid-page" href="/install-omnisd/omnisd-manual-install">Manual data patch</a>, put OmniSD directly on the <code>/data</code> partition.</p>
+</li>
+</ul>
+<h2 class="toc-header" id="extreme-and-unsafe-jailbreak-method"><a href="#extreme-and-unsafe-jailbreak-method" class="toc-anchor">¶</a> Extreme and unsafe jailbreak method</h2>
+<blockquote class="is-warning">
+<p>This method modifies the <code>/system</code> partition, thus stopping OTA updates. USE AT YOUR OWN RISK.</p>
+</blockquote>
+<p>Also known as <a class="is-internal-link is-valid-page" href="/install-omnisd/extreme-jailbreak">Omnijb-final.zip</a> or <a class="is-internal-link is-valid-page" href="/install-omnisd/extreme-jailbreak">Smith.zip</a> , the extreme method means stopping updates permanently. This guide is obsolete, not recommended and for educational purposes only! <strong>Use at your own risk!</strong></p>
+<h2 class="toc-header" id="see-also"><a href="#see-also" class="toc-anchor">¶</a> See also</h2>
+<ul>
+<li><a class="is-internal-link is-invalid-page" href="/guides/omnisd/gerda-filespkggab">Gerda Files/PKG/GAB</a>: Install OmniSD packages from the file manager.</li>
+</ul>
+
+</body>
+</html>

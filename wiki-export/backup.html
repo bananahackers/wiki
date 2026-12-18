@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Back up or restore data, settings and device partitions</title>
+<meta name="description" content="In case something bad happens, you should always have a plan B.">
+<meta name="wikijs:path" content="backup">
+<meta name="wikijs:id" content="152">
+</head>
+<body>
+<div class="paragraph">
+<p>Before attempting any modifications on your KaiOS device, you should always back up your personal data, and/or the operating system itself; especially if you’re using it as a daily driver.</p>
+</div>
+<div class="paragraph">
+<p>In this section, you will find some guides and tools that may help you navigate and obtain a copy of your data, device settings, or entire partitions in case of any problems with your KaiOS devices. Depending on your need, the scope of a backup can vary between:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>your files, messages, contacts and any saved media;</p>
+</li>
+<li>
+<p>device partitions, in case you want to format or replace with custom images.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>With Wallace and ADBroot, we can easily extract or restore everything simply using a command from the device shell.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><a class="is-internal-link is-valid-page" href="/backup/connecting-and-transferring-files-between-kaios-and-macos">Connecting and transferring files between KaiOS and macOS</a></dt>
+<dd>
+<p>Send and receive files between the phone’s internal storage and a Mac over MTP, Bluetooth or through ADB commands.</p>
+</dd>
+<dt class="hdlist1"><a class="is-internal-link is-valid-page" href="/backup/data-and-configurations">Copy data and settings</a></dt>
+<dd>
+<p>Back up your files and device settings.</p>
+</dd>
+<dt class="hdlist1"><a class="is-internal-link is-valid-page" href="/backup/dump-all-partitions">Dump partition images</a></dt>
+<dd>
+<p>You can view a list of typical partitions on KaiOS devices <a class="is-internal-link is-valid-page" href="/backup/list-of-partitions">here</a>.</p>
+</dd>
+<dt class="hdlist1"><a class="is-internal-link is-valid-page" href="/backup/repair-everything">Restore from partition images using custom recovery</a></dt>
+<dd>
+<p>Restore the device from partition images.</p>
+</dd>
+</dl>
+</div>
+<hr>
+<div class="ulist">
+<ul>
+<li>
+<p>To export your contacts using the built-in Contacts app, go to <em>Contacts, Options, Settings, Export contacts</em>. The Contacts app allow you to: save a CSV file on your SD card, send the contacts via Bluetooth, or upload via Web services such as Google and Outlook.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Third-party apps are also available, such as <a class="is-external-link" href="https://www.kaiostech.com/store/apps/?bundle_id=com.phonecopy.phonecopy">PhoneCopy</a> in KaiStore, D3SXX’s <a class="is-external-link" href="https://github.com/D3SXX/kaios-backup">kaios-backup</a>, and Fiachra1993’s <a class="is-external-link" href="https://github.com/Fiachra1993/kaios-sms-backup">kaios-sms-backup</a>.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>The built-in Calendar app allows syncing events through Google, ActiveSync or CalDAV accounts. strukturart’s <a class="is-external-link" href="https://www.kaiostech.com/store/apps/?bundle_id=kaios.app.greg">greg</a> in KaiStore also allows syncing events with Nextcloud.</p>
+</li>
+<li>
+<p>Each note in the Notes app can be shared via SMS, Bluetooth or Email.</p>
+</li>
+<li>
+<p>Images and videos taken via the Camera app are stored under <code>DCIM</code>. Voice recordings are stored in the <code>audio</code> folder.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>You can change where to save files by going to <em>Settings, Storage, Default media location</em>.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</body>
+</html>

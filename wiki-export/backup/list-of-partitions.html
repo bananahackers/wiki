@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Partitions</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="backup/list-of-partitions">
+<meta name="wikijs:id" content="61">
+</head>
+<body>
+<h2 class="toc-header" id="list-of-partitions"><a href="#list-of-partitions" class="toc-anchor">¶</a> List of partitions</h2><div>
+</div><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Boot</td>
+<td>this is the partition that enables the phone to boot (hence the name). It includes the kernel and the ramdisk. Without this partition, the device will simply not be able to boot. Wiping this partition from recovery should only be done if absolutely required and once done, the device must NOT be rebooted before installing a new one, which can be done by installing a ROM that includes a /boot partition.</td>
+</tr>
+<tr>
+<td>System</td>
+<td>this partition basically contains the entire operating system, other than the kernel and the ramdisk. This includes the KaiOS user interface as well as all the system applications that come pre-installed on the device. Wiping this partition will remove KaiOS from the device without rendering it unbootable, and you will still be able to put the phone into recovery or bootloader mode to install a new ROM (if the latter have test keys).</td>
+</tr>
+<tr>
+<td>recovery</td>
+<td>it can be considered as an alternative boot partition that lets you boot the device into a recovery console for performing advanced recovery and maintenance operations on it. An entire page on this site is dedicated to it.</td>
+</tr>
+<tr>
+<td>data</td>
+<td>Also called "userdata", the data partition contains the user’s data (where your contacts, messages, settings and apps that you have installed). Wiping this partition essentially performs a factory reset on your device (from the Settings app or in Recovery Mode), restoring it to the way it was when you first booted it, or the way it was after the last official or custom ROM installation. When you perform a wipe data/factory reset from recovery, it is this partition that you are wiping.</td>
+</tr>
+<tr>
+<td>cache</td>
+<td>This is the partition where KaiOS stores frequently accessed data and app components. Wiping the cache doesn’t effect your personal data but simply gets rid of the existing data there, which gets automatically rebuilt as you continue using the device.</td>
+</tr>
+<tr>
+<td>misc</td>
+<td>This partition contains "miscellaneous" system settings in form of on/off switches. These settings may include CID (Carrier or Region ID), USB configuration and certain hardware settings. This is an important partition and if it is corrupt or missing, several of the device’s features will will not function normally.</td>
+</tr>
+<tr>
+<td>sdcard</td>
+<td>This is not a partition on the internal memory of the device but rather the SD card. In terms of usage, this is your storage space to use as you see fit, to store your media, documents, ROMs etc. on it. Wiping it is perfectly safe as long as you backup all the data you require from it, to your computer first. Though several user-installed apps save their data and settings on the SD card and wiping this partition will make you lose all that data.</td>
+</tr>
+</tbody>
+</table><div>
+</div><h3 class="toc-header" id="generic-list-of-partitions-how-to-read-the-partition-table-using-adb"><a href="#generic-list-of-partitions-how-to-read-the-partition-table-using-adb" class="toc-anchor">¶</a> Generic list of partitions &amp; how to read the partition table using ADB</h3><div>
+</div><p>*The purpose of this guide is to try to guide you towards the knowledge<br>
+of Android and KaiOS partitions.</p><div>
+</div><p>*If not in depth, I wanted to make you aware of what you will touch if<br>
+one day you decide to manipulate them by flashing your device.</p><div>
+</div><p>*We will begin by first discovering their position, their name and<br>
+finally their function.</p><div>
+</div><h2 class="toc-header" id="how-to-read-the-partition-table"><a href="#how-to-read-the-partition-table" class="toc-anchor">¶</a> How to read the partition table</h2><div>
+</div><p>*Being both based on linux, we can list them using some simple commands<br>
+from the adb shell.</p><div>
+</div><ul>
+<li>The command ls is useful to explore the content of our device,<br>
+to learn more about it. To list the our partitions "by name" on<br>
+Qualcomm-based KaiOS models we can use the command:</li>
+</ul><div>
+</div><p>ls /dev/block/bootdevice/by-name</p><div>
+</div><p>*In the example I performed this command on a Doro 7060. In this way we<br>
+can better understand what the output of the next command corresponds<br>
+to.</p><div>
+</div><p>*On Spreadtrum-based KaiOS devices the path is different, for example<br>
+you can try the command:</p><div>
+</div><p>ls /dev/block/platform/soc/by-name</p><div>
+</div><p><img alt="" src="https://lh3.googleusercontent.com/U6c39v-CDPJAV4275YX8ag3yQAGszTj0Z0j4pEjBhaEcpeN4zi_O3pMEGMQE0pS-8ZWnn545RggIsnXt-vQey93r4QgOHn4IViWTyr9wDZ9XRQXFaXo=w1280"></p><div>
+</div><ul>
+<li>The catcommand can be used to view text files, such as<br>
+/proc/mounts:</li>
+</ul><div>
+</div><p>cat /proc/mounts</p><div>
+</div><p>*In this way we have a list of all the partitions with more infos,<br>
+divided into six columns:</p><div>
+</div><ol>
+<li>
+<p>The devicethat is mounted.</p>
+</li>
+<li>
+<p>The mount point;</p>
+</li>
+<li>
+<p>The file-system type;</p>
+</li>
+<li>
+<p>The munt option, it can be read-only (ro) or read-write<br>
+(rw).</p>
+</li>
+<li>
+<p>The dumpvalue designed to match the format used in<br>
+/etc/mtab.</p>
+</li>
+<li>
+<p>The fsck ordervalue in /etc/mtab.</p>
+</li>
+</ol><div>
+</div><p>Example :</p><div>
+</div><p><em>rootfs / rootfs ro,seclabel,relatime 0 0</em></p><div>
+</div><p>rootfs(device), /(mount point), rootfs<br>
+<em>(file-system type), ro(mount option), 0(dump) and</em><br>
+0(fsck order).</p><div>
+</div><p>\</p><div>
+</div><p>[ This is what you can read on the Nokia 8110 4G using this<br>
+command: ]{.small}<br>
+<img alt="" src="https://lh6.googleusercontent.com/PZ1svZa5gHjW5l3vCoNy1KPIwf1W5gI2aYrHUjWjjH_eX29hC2MgGrA1FvIh_7Gu9imAa3J6ALFjv8TO7UW1Sqrjz9uOs6e9sWADHe5uLfzFsvNsiyBi=w1280"><br>
+[ On the Doro 7060 we can read this: ]{.small}<br>
+<img alt="" src="https://lh6.googleusercontent.com/QNSucPkYI3-YdYGt6i5UbcxxUBPnzpNes9RytIFGgIQbtgxr7Y84Upv-wCP1SjA9kwaaxVH130WOFchR3B1jj9VsBQKI_Au7pJcmjPe-9UJB6SnaeSk=w1280"></p><div>
+</div><h2 class="toc-header" id="know-the-partitions"><a href="#know-the-partitions" class="toc-anchor">¶</a> Know the partitions</h2><div>
+</div><p><a class="is-internal-link is-invalid-page" href="/backup/dump-all-partitions"></a>We can use a simple<br>
+command to extract all the partitions if we have*<br>
+<a class="is-internal-link is-valid-page" href="/root/temporary-root"></a>root privileges on our<br>
+device. But what role do all these dumps play in the functioning of the<br>
+system? Let's find out together:</p><div>
+</div><p><img alt="" src="https://lh3.googleusercontent.com/YcuLMIzrnbcvuoKi_Dl6bxhQTh1wqFKduQS64CQP0exejI9ob3fUFOIFOBKP5CIdBdZuWz2_VDUKbQzsqxSAof7H4mQJz2FmuBP2r485IRUf-Ubg-k0=w1280"></p><div>
+</div><h3 class="toc-header" id="the-main-partitions"><a href="#the-main-partitions" class="toc-anchor">¶</a> The main partitions</h3><div>
+</div><ul>
+<li>
+<p>boot : this is the partition that enables the phone to boot<br>
+(hence the name). It includes the kernel and the ramdisk. Without<br>
+this partition, the device will simply not be able to boot. Wiping<br>
+this partition from recovery should only be done if absolutely<br>
+required and once done, the device must NOT be rebooted before<br>
+installing a new one, which can be done by installing a ROM that<br>
+includes a /boot partition.</p>
+</li>
+<li>
+<p>system : this partition basically contains the entire<br>
+operating system, other than the kernel and the ramdisk. This<br>
+includes the KaiOS user interface as well as all the system<br>
+applications that come pre-installed on the device. Wiping this<br>
+partition will remove KaiOS from the device without rendering it<br>
+unbootable, and you will still be able to put the phone into<br>
+recovery or bootloader mode to install a new ROM (*<br>
+<a class="is-internal-link is-invalid-page" href="/root/recovery-mode"></a>if the latter have test<br>
+keys ).</p>
+</li>
+<li>
+<p><a class="is-internal-link is-invalid-page" href="/root/recovery-mode"></a> recovery<br>
+<a class="is-internal-link is-invalid-page" href="/root/recovery-mode"></a> : it can be considered<br>
+as an alternative boot partition that lets you boot the device into<br>
+a recovery console for performing advanced recovery and maintenance<br>
+operations on it. An entire page on this site is dedicated to it.</p>
+</li>
+<li>
+<p><code>data</code>: Also called <code>userdata</code>, the data partition<br>
+contains the user's data (where your contacts, messages, settings<br>
+and apps that you have installed). Wiping this partition essentially<br>
+performs a factory reset on your device (from the Settings app or in<br>
+Recovery Mode), restoring it to the way it was when you first booted<br>
+it, or the way it was after the last official or custom ROM<br>
+installation. When you perform a wipe data/factory reset from<br>
+recovery, it is this partition that you are wiping.</p>
+</li>
+<li>
+<p><code>cache</code>: This is the partition where KaiOS stores frequently<br>
+accessed data and app components. Wiping the cache doesn't effect<br>
+your personal data but simply gets rid of the existing data there,<br>
+which gets automatically rebuilt as you continue using the device.</p>
+</li>
+<li>
+<p><code>misc</code>: This partition contains "miscellaneous" system<br>
+settings in form of on/off switches. These settings may include CID<br>
+(Carrier or Region ID), USB configuration and certain hardware<br>
+settings. This is an important partition and if it is corrupt or<br>
+missing, several of the device's features will will not function<br>
+normally.</p>
+</li>
+<li>
+<p><code>sdcard</code>: This is not a partition on the internal memory of<br>
+the device but rather the SD card. In terms of usage, this is your<br>
+storage space to use as you see fit, to store your media, documents,<br>
+ROMs etc. on it. Wiping it is perfectly safe as long as you backup<br>
+all the data you require from it, to your computer first. Though<br>
+several user-installed apps save their data and settings on the SD<br>
+card and wiping this partition will make you lose all that data.</p>
+</li>
+</ul><div>
+</div><p class="small">[<em>(</em><br>
+<a class="is-external-link" href="https://www.addictivetips.com/mobile/android-partitions-explained-boot-system-recovery-data-cache-misc/"></a><br>
+<em>source )</em>]</p><div>
+</div><h3 class="toc-header" id="unique-to-your-phone"><a href="#unique-to-your-phone" class="toc-anchor">¶</a> Unique to your phone</h3><div>
+</div><ul>
+<li>
+<p><code>DDR</code>: this partition is related to the RAM memory cache.</p>
+</li>
+<li>
+<p><code>fsc</code>: submits Scala compilation jobs to a compilation daemon<br>
+(linux).</p>
+</li>
+<li>
+<p><code>fsg</code>: encrypted container in proprietary format.</p>
+</li>
+<li>
+<p><code>modemst1</code> and <code>modemst2</code>: these partitions act as caches for modems and other partitions related to sensitive data. Must be erased when you flash the Modem partition.</p>
+</li>
+<li>
+<p><code>pad</code>: ND</p>
+</li>
+</ul><div>
+</div><h3 class="toc-header" id="other-dumps"><a href="#other-dumps" class="toc-anchor">¶</a> Other dumps</h3><div>
+</div><ul>
+<li>
+<p><code>aboot</code>: "Application Bootloader" boots System or Recovery,*<br>
+abootbakrestores it.</p>
+</li>
+<li>
+<p>config : contains replication topology and other<br>
+configuration data.</p>
+</li>
+<li>
+<p>devinfo : device specific informations about disk devices on<br>
+standard out.</p>
+</li>
+<li>
+<p>keystore : provides digital signing and verification<br>
+operations.</p>
+</li>
+<li>
+<p>modem : it contains the necessary radio modules without which<br>
+it cannot connect to the network on the device.</p>
+</li>
+<li>
+<p>oem : where OEM customizations are preserved.</p>
+</li>
+<li>
+<p>persist : is responsible for WiFi (MAC address), Bluetooth,<br>
+device proximity sensors and other stuff.</p>
+</li>
+<li>
+<p>rpm : Ranish Partition Manager, rpmbakrestores it.</p>
+</li>
+<li>
+<p>sdl1 : Secondary BootLoader, it boots aboot (so phone will<br>
+not work without), sbl1bakrestores it.</p>
+</li>
+<li>
+<p>sec : ND*</p>
+</li>
+<li>
+<p>simlock : on an operator's SIM*</p>
+</li>
+<li>
+<p>splash : contains the device startup screen*</p>
+</li>
+<li>
+<p>ssd : solid-state drive*</p>
+</li>
+<li>
+<p>traceability : ND*</p>
+</li>
+<li>
+<p>tunning : contains IMEI and other sensitive data*</p>
+</li>
+<li>
+<p>tz : Time Zone database, tzbakrestores it.</p>
+</li>
+</ul><div>
+</div><blockquote class="is-info">
+<p>ND = Not Defined</p>
+</blockquote><div>
+</div><p>*If you have further reports to add about how partitions work, you can edit this page by creating an account on the Wiki.</p><div>
+</div>
+</body>
+</html>

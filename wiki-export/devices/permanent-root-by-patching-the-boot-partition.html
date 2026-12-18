@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Permanent root by patching the boot partition</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="devices/permanent-root-by-patching-the-boot-partition">
+<meta name="wikijs:id" content="176">
+</head>
+<body>
+<blockquote>
+<p>I last updated this guide in September 2025. Since then a couple of things have changed, and this guide needs to be updated:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled="" class="task-list-item-checkbox"> Python changed their installation method on Windows starting with Python 3.14</li>
+<li class="task-list-item"><input type="checkbox" disabled="" class="task-list-item-checkbox"> Discord reported the Debian image used by 8k-boot-patcher needs to be updated</li>
+<li class="task-list-item"><input type="checkbox" disabled="" class="task-list-item-checkbox"> May not work on newer versions of Python?</li>
+</ul>
+</blockquote>
+<p>Applies to:</p>
+<ul>
+<li>Nokia 8000 4G (nokia-sparkler);</li>
+<li>Nokia 6300 4G (nokia-leo, excluding the TA-1324 model);</li>
+<li>Nokia 2720 Flip (nokia-beatles, build version 30.00.17.05 and later);</li>
+<li>Nokia 800 Tough (nokia-coconut, build version 30.00.17.05 and later);</li>
+<li>Alcatel Go Flip 3/SMARTFLIP (alcatel-4052, all carrier variants)</li>
+</ul>
+<p>For other Qualcomm-based and Spreadtrum-based devices, see Devices with Qualcomm or Spreadtrum chipset.</p>
+<hr>
+<p>Back in 2020, WhatsApp and KaiOS Technologies announced that users on selected KaiOS versions would soon be able to securely make and receive voice calls within WhatsApp. To make encrypted calls possible, the work involved strengthening the security of the operating system. A kernel security module called SELinux would be set to Enforcing mode on <code>user</code> builds.</p>
+<p>SELinux operates in two modes, Enforcing and Permissive. In Enforcing mode, SELinux actively checks for and denies any system modifications, whether done by the user or system, that aren’t permitted in its predefined rules. This includes executing commands as root. Any changes you make to the system would be reverted once you restart your device. Permissive mode, on the other hand, tells SELinux to only log prohibited modifications but doesn't block them.<sup class="footnote-ref"><a id="fnref1" href="#fn1">[1]</a></sup></p>
+<p>Getting non-KaiStore apps to install on those versions is also heavily restricted. On devices running KaiOS 2.5.4, such as the Nokia 6300 4G and the Nokia 8000 4G, when you try to install apps that require <code>embed-apps</code>, <code>embed-widget</code> or <code>engmode-extension</code> permissions, WebIDE and gdeploy will throw an error<sup class="footnote-ref"><a id="fnref2" href="#fn2">[2]</a></sup>:</p>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-">~/Downloads/gdeploy$ gdeploy install ../wallace-toolbox/
+GDEPLOY
+-------
+installationFailed: Installing apps with any of these permissions is forbidden: embed-apps,engmode-extension,embed-widgets
+    at /home/bananahackers/Downloads/gdeploy/node_modules/node-firefox-connect/node_modules/firefox-client/lib/client-methods.js:70:19
+    at Client.handleMessage (/home/bananahackers/Downloads/gdeploy/node_modules/node-firefox-connect/node_modules/firefox-client/lib/client.js:161:7)
+    at Client.readMessage (/home/bananahackers/Downloads/gdeploy/node_modules/node-firefox-connect/node_modules/firefox-client/lib/client.js:220:10)
+    at Client.onData (/home/bananahackers/Downloads/gdeploy/node_modules/node-firefox-connect/node_modules/firefox-client/lib/client.js:186:16)
+    at Socket.emit (events.js:314:20)
+    at addChunk (_stream_readable.js:297:12)
+    at readableAddChunk (_stream_readable.js:272:9)
+    at Socket.Readable.push (_stream_readable.js:213:10)
+    at TCP.onStreamRead (internal/stream_base_commons.js:188:23)
+</code></pre>
+<p>BananaHackers apps, like Wallace Toolbox, telnetd and ADBroot, depend on those permissions for deeper system control. This permission block is defined by the <code>devtools.apps.forbidden-permissions</code> Device Preference flag, which SELinux checks and reset on each boot.</p>
+<p>On KaiOS 2.5.2.2 devices, the situation is worse as you cannot connect to WebIDE or DevTools at all.</p>
+<p>In this guide, you will go through the process of editing the boot partition where the kernel resides, setting SELinux to Permissive mode, and changing certain boot flags to allow full debugging access.</p>
+<p>Do set aside enough time for yourself to complete this guide; this will take around 15 minutes to an hour.</p>
+<blockquote class="is-warning">
+<p>Proceeding with this guide will set SELinux to Permissive mode, which in turn disables voice calls in WhatsApp, and may prevent you from receiving incremental over-the-air updates. If you keep a copy of the original boot image, you can overwrite the modified partition and revert all changes, as I'll explain in the last part of the guide. But you may still permanently brick your phone if you make any mistake during the process.</p>
+<p>Be sure to <a class="is-internal-link is-valid-page" href="/backup">back up your data</a> before proceeding.</p>
+<p>In most situations, you don't need to root your phone to remove preinstalled apps or change system settings. Instead, you can use <a class="is-external-link" href="https://github.com/bananahackers/AppBuster">this fork of Luxferre's AppBuster</a> to hide preinstalled apps from the launcher rather than deleting them. <a class="is-external-link" href="https://gitlab.com/suborg/crosstweak">CrossTweak</a> is an alternative to Wallace Toolbox that doesn't require <code>engmode-extension</code> and can be used on KaiOS 2.5.4 phones.</p>
+</blockquote>
+<h2 class="toc-header" id="what-we-need"><a href="#what-we-need" class="toc-anchor">¶</a> What we need</h2>
+<ul>
+<li>
+<p>a Nokia 6300 4G (excl. TA-1324), Nokia 8000 4G, Nokia 2720 Flip, Nokia 800 Tough or an Alcatel Go Flip 3/SMARTFLIP;</p>
+</li>
+<li>
+<p>a physical computer with working Internet connection, which you have administrator privileges;</p>
+<ul>
+<li>Setting up on a virtual machine, unless you can forward the USB connection of the device to the VM, is not encouraged.</li>
+</ul>
+</li>
+<li>
+<p>a USB cable capable of transferring data (EDL cables should also work);</p>
+</li>
+<li>
+<p>EDL loader for your phone: <a class="is-external-link" href="https://edl.bananahackers.net/loaders/8k.mbn">6300 4G and 8000 4G</a>, <a class="is-external-link" href="https://edl.bananahackers.net/loaders/2720.mbn">2720 Flip</a>, <a class="is-external-link" href="https://edl.bananahackers.net/loaders/800t.mbn">800 Tough</a>, or Go Flip 3 (<a class="is-external-link" href="https://github.com/programmer-collection/alcatel/blob/master/Gflip3_ATT/Gflip3_ATT_NPRG.mbn">AT&amp;T/Cricket</a>, <a class="is-external-link" href="https://github.com/programmer-collection/alcatel/blob/master/Gflip3_TMO/Gflip3_TMO_NPRG.mbn">T-Mobile/Metro/Rogers</a>);</p>
+</li>
+<li>
+<p><a class="is-external-link" href="http://edl.py">edl.py</a> to read and write system partitions in <a class="is-internal-link is-valid-page" href="/guides/boot/edl">EDL mode</a>:</p>
+<ul>
+<li>for the 6300 4G and 8000 4G: <a class="is-external-link" href="https://github.com/bkerler/edl/archive/refs/heads/master.zip">bkerler’s edl.py</a></li>
+<li>for the 2720 Flip, 800 Tough and Go Flip 3: <a class="is-external-link" href="https://github.com/andybalholm/edl/archive/refs/heads/master.zip">andybalholm's fork of bkerler's edl.py</a></li>
+<li>QFIL or Qualcomm Product Support Tools (QPST) won't be covered in this guide, however you can use those tools if you're more comfortable with them.</li>
+</ul>
+<p>Make sure to use the correct tool for your device to avoid errors when reading the different partition table format.</p>
+<p>For the sake of convenience, move the MBN file to the root of the <code>edl-master</code> folder. If you need to have the file in another folder, change the directory path for each command in this guide accordingly.</p>
+</li>
+<li>
+<p>Python 3 and <code>pip</code> for <a class="is-external-link" href="http://edl.py">edl.py</a> to work; setup guides can be found for each operating system below</p>
+<ul>
+<li>Python 2.7 bundled with macOS 10.8 to 12 is NOT recommended for following this guide.</li>
+<li>tip: On macOS and Linux, you can use Homebrew or your package manager of choice to set up Python, ADB, <code>libusb</code> and dependencies for <a class="is-external-link" href="http://edl.py">edl.py</a>.</li>
+</ul>
+</li>
+</ul>
+<p>Windows users using andybalholm’s <a class="is-external-link" href="http://edl.py">edl.py</a> also need to download/install:</p>
+<ul>
+<li>Qualcomm driver for your computer to see the phone in EDL mode (included in the Drivers folder when extracting the tool);</li>
+<li>latest version of <a class="is-external-link" href="https://github.com/pbatard/libwdi/releases/latest">Zadig</a> to configure <code>WinUSB</code> or <code>libusbK</code> drivers</li>
+</ul>
+<p><strong>If you’re going the Automatic patching with 8k-boot-patcher route (recommended for more recent computers):</strong></p>
+<ul>
+<li><a class="is-external-link" href="https://git-scm.com/book/en/v2/Getting-Started-Installing-Git">Git</a> to clone/download the repository of the patcher tool to your computer;</li>
+<li>Docker Compose to provide the environment for the patcher tool to work (included in <a class="is-external-link" href="https://docs.docker.com/compose/install">Docker Desktop</a>)</li>
+<li>Windows: 2nd version of Windows Subsystem for Linux with the <a class="is-external-link" href="https://learn.microsoft.com/en-us/windows/wsl/install-manual#step-4---download-the-linux-kernel-update-package">Linux kernel update package</a> installed (to install WSL2, turn on VT-x virtualization in BIOS, then open Command Prompt with administrative rights and run <code>wsl --install</code>)</li>
+</ul>
+<p><strong>If you’re going the Manual patching with Android Image Kitchen route:</strong></p>
+<ul>
+<li>Android Image Kitchen version 3.8 (<a class="is-external-link" href="https://forum.xda-developers.com/attachments/android-image-kitchen-v3-8-win32-zip.5300919">Windows</a>, <a class="is-external-link" href="https://forum.xda-developers.com/attachments/aik-linux-v3-8-all-tar-gz.5300923">macOS/Linux</a>)</li>
+<li>on Windows 10 pre-1809 and older versions of Windows: <a class="is-external-link" href="https://notepad-plus-plus.org/downloads">Notepad++</a> to edit files while preserving line endings</li>
+<li>(optional) <a class="is-external-link" href="https://www.java.com/en/download">Java Runtime Environment</a> to properly sign the boot image with AVBv1</li>
+</ul>
+<h2 class="toc-header" id="part-1-setting-up-the-environment-for-edlpy"><a href="#part-1-setting-up-the-environment-for-edlpy" class="toc-anchor">¶</a> Part 1: Setting up the environment for <a class="is-external-link" href="http://edl.py">edl.py</a></h2>
+<h3 class="toc-header" id="linux"><a href="#linux" class="toc-anchor">¶</a> Linux</h3>
+<blockquote class="is-info">
+<p><code>#</code> indicates the command must be run with elevated rights. Replace <code>#</code> with whatever command your system uses for elevated privileges (<code>sudo</code>, <code>doas</code>, <code>pkexec</code>, <code>su -c</code> etc.)</p>
+</blockquote>
+<p>Open a shell prompt and install the latest version of Python 3, <code>pip</code>, ADB and Git from your package manager of choice, then install the dependencies for <a class="is-external-link" href="http://edl.py">edl.py</a> from PyPI:</p>
+<ul>
+<li>
+<p>Debian/Ubuntu-based distributions:</p>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-"># apt install python3 python3-pip python3-venv android-sdk-platform-tools git liblzma
+</code></pre>
+</li>
+<li>
+<p>Fedora, CentOS, RHEL:</p>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-"># dnf install python3 python3-pip python3-virtualenv android-tools git xz
+</code></pre>
+</li>
+<li>
+<p>Arch-based distributions:</p>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-"># pacman -S python python-pip android-tools git xz
+</code></pre>
+</li>
+<li>
+<p>Gentoo:</p>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-"># emerge -aq dev-util/android-tools dev-vcs/git dev-python/pip
+</code></pre>
+</li>
+</ul>
+<p>Clone/download the content of bkerler's EDL or andybalholm's EDL tool repository, depending on your device:</p>
+<ul>
+<li>
+<p>bkerler's EDL:</p>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-bash">git clone https://github.com/bkerler/edl.git &amp;&amp; cd edl &amp;&amp; \
+git submodule update --init --recursive
+</code></pre>
+</li>
+<li>
+<p>andybalholm's EDL:</p>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-bash">git clone https://github.com/andybalholm/edl.git &amp;&amp; cd edl
+</code></pre>
+</li>
+</ul>
+<p>Per <a class="is-external-link" href="https://peps.python.org/pep-0668/">PEP 668</a>, Python 3.11 and later now enforce using virtual environments to install packages with <code>pip</code>. If you try to install PyPI packages with <code>pip install</code> at this point, it will <a class="is-external-link" href="https://stackoverflow.com/questions/75608323/how-do-i-solve-error-externally-managed-environment-every-time-i-use-pip-3">cause an <code>externally-managed-environment</code> error</a>. To install the dependencies for <a class="is-external-link" href="http://edl.py">edl.py</a>, create a <code>.venv</code> directory to host a new virtual environment, then activate it:</p>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-shell">python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+</code></pre>
+<p>Download and install the dependencies for <a class="is-external-link" href="http://edl.py">edl.py</a> from PyPI, using <code>pip</code>:</p>
+<ul>
+<li>
+<p>bkerler's EDL:</p>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-">pip3 install -r requirements.txt
+</code></pre>
+</li>
+<li>
+<p>andybalholm's EDL:</p>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-">pip3 install pyusb pyserial keystone-engine capstone docopt setuptools
+</code></pre>
+</li>
+</ul>
+<blockquote class="is-info">
+<p>If you were following an older revision of this guide and stuck at <code>ModuleNotFoundError: No module named 'distutils'</code>, starting with Python 3.12, <code>distutils</code>, which is a dependency of <code>capstone</code>, has been deprecated and removed (see Python documentation page <a class="is-external-link" href="https://docs.python.org/3.10/whatsnew/3.10.html#distutils">What’s New In Python 3.10</a>). It has now been superceded by the third-party package <code>setuptools</code>, which you can install from PyPI with <code>pip3 install setuptools</code>.</p>
+</blockquote>
+<p>If you have any problems seeing your phone on Debian/Ubuntu-based distros, append <code>blacklist qcserial</code> in <code>/etc/modprobe.d/blacklist.conf</code>, and copy <code>51-edl.rules</code> and <code>50-android.rules</code> from the Drivers folder (root of the edl directory if you have andybalholm’s <a class="is-external-link" href="http://edl.py">edl.py</a>) to <code>/etc/udev/rules.d</code>:</p>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-"># echo "blacklist qcserial" &gt; /etc/modprobe.d/blacklist.conf &amp;&amp; \
+  cp Drivers/51-edl.rules Drivers/50-android.rules /etc/udev/rules.d
+</code></pre>
+<p>On some Linux distributions, you may need to <a class="is-external-link" href="https://www.96boards.org/documentation/consumer/guides/qdl.md.html#make-sure-that-modemmanager-is-not-running">temporarily disable ModemManager</a> before connecting your phone. ModemManager is a tool which handles mobile broadband connections. When you connect your phone in EDL mode, it might identify the phone as a Qualcomm modem and try to configure the device, which might interfere with <a class="is-external-link" href="http://edl.py">edl.py</a>.</p>
+<ul>
+<li>
+<p>systemd-based systems (try this first):</p>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-"># systemctl stop ModemManager.service
+</code></pre>
+</li>
+<li>
+<p>OpenRC-based systems:</p>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-"># rc-service modemmanager stop
+</code></pre>
+</li>
+</ul>
+<p>For bkerler's edl, build and install the <code>edl</code> executable within the virtual environment:</p>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-bash">python3 setup.py build &amp;&amp; sudo python3 setup.py install
+</code></pre>
+<p>Switch your phone to EDL mode and connect it to your computer. Either:</p>
+<ul>
+<li>if your phone is on, dial <code>*#*#33284#*#*</code> to turn on debugging mode, and run <code>adb reboot edl</code> at the shell prompt;</li>
+<li>if your phone is off, press and hold <kbd>*</kbd> and <kbd>#</kbd> (6300 4G and 8000 4G), both volume buttons (2720 Flip, Go Flip 3/SMARTFLIP) or <kbd>D-Pad Up</kbd> and <kbd>D-Pad Down</kbd> (800 Tough) at the same time while inserting the USB cable to the phone.</li>
+</ul>
+<p>In both cases, the screen should flash the 'enabled by KaiOS' logo then become blank. This is normal behaviour letting you know your phone is in EDL mode and you can proceed.</p>
+<h3 class="toc-header" id="macos"><a href="#macos" class="toc-anchor">¶</a> macOS</h3>
+<p>Follow the instructions to install <a class="is-external-link" href="https://brew.sh">Homebrew</a> on its homepage.</p>
+<p>Download and install the Android SDK Platform Tools package, latest version of Python 3, <code>libusb</code> and Git formulae:</p>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-">brew install python android-platform-tools libusb git
+</code></pre>
+<p>Clone/download the content of bkerler's EDL or andybalholm's EDL tool repository, depending on your device:</p>
+<ul>
+<li>
+<p>bkerler's EDL:</p>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-bash">git clone https://github.com/bkerler/edl.git &amp;&amp; cd edl &amp;&amp; \
+git submodule update --init --recursive
+</code></pre>
+</li>
+<li>
+<p>andybalholm's EDL:</p>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-bash">git clone https://github.com/andybalholm/edl.git &amp;&amp; cd edl
+</code></pre>
+</li>
+</ul>
+<p>Per <a class="is-external-link" href="https://peps.python.org/pep-0668/">PEP 668</a>, Python 3.11 and later now enforce using virtual environments to install packages with <code>pip</code>. If you try to install PyPI packages with <code>pip install</code> at this point, it will <a class="is-external-link" href="https://stackoverflow.com/questions/75608323/how-do-i-solve-error-externally-managed-environment-every-time-i-use-pip-3">cause an <code>externally-managed-environment</code> error</a>. To install the dependencies for <a class="is-external-link" href="http://edl.py">edl.py</a>, create a <code>.venv</code> directory to host a new virtual environment, then activate it:</p>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-shell">python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+</code></pre>
+<p>Download and install the dependencies for <a class="is-external-link" href="http://edl.py">edl.py</a> from PyPI, using <code>pip</code>:</p>
+<ul>
+<li>
+<p>bkerler's EDL:</p>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-">pip3 install -r requirements.txt
+</code></pre>
+</li>
+<li>
+<p>andybalholm's EDL:</p>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-">pip3 install pyusb pyserial keystone-engine capstone docopt setuptools
+</code></pre>
+</li>
+</ul>
+<p>For bkerler's edl, build and install the <code>edl</code> executable within the virtual environment:</p>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-bash">python3 setup.py build &amp;&amp; sudo python3 setup.py install
+</code></pre>
+<p>Switch your phone to EDL mode and connect it to your computer. Either:</p>
+<ul>
+<li>if your phone is on, dial <code>*#*#33284#*#*</code> to turn on debugging mode, and run <code>adb reboot edl</code> at the shell prompt;</li>
+<li>if your phone is off, press and hold <kbd>*</kbd> and <kbd>#</kbd> (6300 4G and 8000 4G), both volume buttons (2720 Flip, Go Flip 3/SMARTFLIP) or <kbd>D-Pad Up</kbd> and <kbd>D-Pad Down</kbd> (800 Tough) at the same time while inserting the USB cable to the phone.</li>
+</ul>
+<p>In both cases, the screen should flash the 'enabled by KaiOS' logo then become blank. This is normal behaviour letting you know your phone is in EDL mode and you can proceed.</p>
+<h3 class="toc-header" id="windows"><a href="#windows" class="toc-anchor">¶</a> Windows</h3>
+<ol>
+<li>
+<p>Head over to <a class="is-external-link" href="https://www.python.org/downloads/windows">Python's official download page for Windows</a> and download the correct installer for your architecture (if you’re in doubt select amd64/x86_64), or download the latest version of Python from <a class="is-external-link">Microsoft Store</a>.</p>
+<p>If you're downloading from Microsoft Store, skip to step 4.</p>
+</li>
+<li>
+<p>Proceed with installing Python as usual. If you choose to customise your installation, include <code>pip</code> and tick <em>Add Python to environment variables</em>. Don’t forget to tick the box next to "Add python.exe to PATH" to add Python as a global <a class="is-external-link" href="https://en.wikipedia.org/wiki/Environment_variable">environment variable</a>, otherwise you'll have a hard time using Python to run scripts later on.</p>
+</li>
+<li>
+<p>On Windows 10/11, typing <code>python</code> or <code>python3</code> within Command Prompt/Windows Terminal will run the Microsoft Store version. To override this default, toggle off App Installer (python.exe) and App Installer (python3.exe) under:</p>
+<ul>
+<li>Windows 10: Settings → Apps → <a class="is-internal-link is-invalid-page" href="/devices/permanent-root-by-patching-the-boot-partition/ms-settings:appsfeatures">Apps &amp; features</a> → App execution aliases</li>
+<li>Windows 11: Settings → Apps → Advanced app settings → App execution aliases</li>
+</ul>
+</li>
+<li>
+<p>Download and install <a class="is-external-link" href="https://git-scm.com/book/en/v2/Getting-Started-Installing-Git">Git</a> so we can clone/download the EDL tool repository (default configuration is good). If you're using Windows 10 or later and have <a class="is-external-link">App Installer</a> installed, you can do so with <code>winget</code>:</p>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-">winget install --id Git.Git -e --source winget
+</code></pre>
+</li>
+<li>
+<p>Clone/download the content of bkerler's EDL or andybalholm's EDL tool repository, depending on your device, then create a Python virtual environment and install the dependencies for <a class="is-external-link" href="http://edl.py">edl.py</a> from PyPI:</p>
+<p>bkerler's EDL:</p>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-shell">git clone https://github.com/bkerler/edl.git &amp;&amp; cd edl &amp;&amp; ^
+    git submodule update --init --recursive &amp;&amp; ^
+    python3 -m venv .venv &amp;&amp; .\.venv\Scripts\activate.bat &amp;&amp; ^
+    pip3 install -r requirements.txt &amp;&amp; ^
+    pip3 install setuptools
+</code></pre>
+<p>andybalholm's EDL:</p>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-shell">git clone https://github.com/andybalholm/edl.git &amp;&amp; cd edl &amp;&amp; ^
+    python3 -m venv .venv &amp;&amp; .\.venv\Scripts\activate.bat &amp;&amp; ^
+    pip3 install pyusb pyserial capstone keystone-engine docopt setuptools
+</code></pre>
+<p>Please see above for the explanation on why a Python virtual environment is now necessary.</p>
+</li>
+<li>
+<p>Extract the previously downloaded EDL package, open Drivers, Windows and run <a class="is-external-link" href="https://raw.githubusercontent.com/andybalholm/edl/refs/heads/master/Drivers/Qualcomm_Diag_QD_Loader_2016_driver.exe"><code>Qualcomm_Diag_QD_Loader_2016_driver.exe</code></a> with administrator rights. Proceed with installation and leave everything as default, restart the computer if it prompts you to do so.</p>
+</li>
+<li>
+<p>Switch your phone to EDL mode and connect it to your computer. Either:</p>
+<ul>
+<li>if your phone is on, dial <code>*#*#33284#*#*</code> to turn on debugging mode, and run <code>adb reboot edl</code> at the shell prompt;</li>
+<li>if your phone is off, press and hold <kbd>*</kbd> and <kbd>#</kbd> (6300 4G and 8000 4G), both volume buttons (2720 Flip, Go Flip 3/SMARTFLIP) or <kbd>D-Pad Up</kbd> and <kbd>D-Pad Down</kbd> (800 Tough) at the same time while inserting the USB cable to the phone.</li>
+</ul>
+<p>In both cases, the screen should flash the 'enabled by KaiOS' logo then become blank. This is normal behaviour letting you know your phone is in EDL mode and you can proceed.</p>
+</li>
+<li>
+<p>To replace the installed <code>qcusbser</code> driver with the WinUSB (libusb) driver for use with <a class="is-external-link" href="http://edl.py">edl.py</a>, download and open <a class="is-external-link" href="https://github.com/pbatard/libwdi/releases/latest">Zadig</a> (do NOT use the version included in the EDL package). Select Options in the menu bar, tick List All Devices and select <code>QHSUSB__BULK</code> (your device in EDL mode) in the main dropdown menu.</p>
+<p>In the target driver box, to which the green arrow is pointing, click the up/down arrows until you see <code>WinUSB (v6.1.7600.16385)</code> (for bkerler’s <a class="is-external-link" href="http://edl.py">edl.py</a>) or <code>libusbK (v3.2.0.0)</code> (for andybalholm’s <a class="is-external-link" href="http://edl.py">edl.py</a>), then click Replace Driver.</p>
+</li>
+</ol>
+<blockquote class="is-info">
+<p>Windows will automatically create restore points on driver installation, as Zadig suggests in its tooltip. On older computers, this might cause issues with driver configuration process being lengthened past the 5-minute mark. If Zadig aborts the process and hangs, kill Zadig with Task Manager, remove and re-insert the battery on the phone to exit and re-enter EDL mode, then try to install again. (seems to be improved with Zadig 2.9)</p>
+<p>A previous version of this guide recommended using <code>libusb-win32 (v1.2.7.3)</code> or <code>libusb0 (v1.2.5.0)</code> as the target driver, both of which are later considered less reliable and may cause errors such as <code>'usb.core.USBError: [Errno None] b'libusb0-dll:err [_usb_reap_async] timeout error\n'</code></p>
+</blockquote>
+<ol start="9">
+<li>If you’re configuring the driver for the first time, a "USB Device Not Recognised" pop-up may appear. Exit EDL mode by removing and re-inserting the battery, then turn on the phone in EDL mode again.</li>
+</ol>
+<h2 class="toc-header" id="part-2-obtaining-the-boot-partition"><a href="#part-2-obtaining-the-boot-partition" class="toc-anchor">¶</a> Part 2: Obtaining the boot partition</h2>
+<h3 class="toc-header" id="nokia-8000-4g-and-nokia-6300-4g-with-bkerlers-edlpy"><a href="#nokia-8000-4g-and-nokia-6300-4g-with-bkerlers-edlpy" class="toc-anchor">¶</a> Nokia 8000 4G and Nokia 6300 4G with bkerler's <a class="is-external-link" href="http://edl.py">edl.py</a></h3>
+<h3 class="toc-header" id="nokia-2720-flip-nokia-800-tough-and-alcatel-go-flip-3smartflip-with-andybalholms-edlpy"><a href="#nokia-2720-flip-nokia-800-tough-and-alcatel-go-flip-3smartflip-with-andybalholms-edlpy" class="toc-anchor">¶</a> Nokia 2720 Flip, Nokia 800 Tough and Alcatel Go Flip 3/SMARTFLIP with andybalholm's <a class="is-external-link" href="http://edl.py">edl.py</a></h3>
+<blockquote class="is-info">
+<p>If you experience errors such as</p>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-">AttributeError: 'gpt' object has no attribute 'partentries'. Did you mean: 'num_part_entries'?
+</code></pre>
+<p>or</p>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-">TypeError: a bytes-like object is required, not 'str'
+</code></pre>
+<p>make sure you have used the correct EDL tool!</p>
+</blockquote>
+<h2 class="toc-header" id="part-3-patching-the-boot-partition"><a href="#part-3-patching-the-boot-partition" class="toc-anchor">¶</a> Part 3: Patching the boot partition</h2>
+<h3 class="toc-header" id="automatic-patching-with-8k-boot-patcher"><a href="#automatic-patching-with-8k-boot-patcher" class="toc-anchor">¶</a> Automatic patching with <code>8k-boot-patcher</code></h3>
+<h3 class="toc-header" id="manual-patching-with-android-image-kitchen"><a href="#manual-patching-with-android-image-kitchen" class="toc-anchor">¶</a> Manual patching with Android Image Kitchen</h3>
+<h2 class="toc-header" id="part-4-flashing-the-modified-boot-partition"><a href="#part-4-flashing-the-modified-boot-partition" class="toc-anchor">¶</a> Part 4: Flashing the modified boot partition</h2>
+<h2 class="toc-header" id="next-steps"><a href="#next-steps" class="toc-anchor">¶</a> Next steps</h2>
+<hr class="footnotes-sep">
+<section class="footnotes">
+<ol class="footnotes-list">
+<li class="footnote-item" id="fn1"><p>You can read more about SELinux on <a class="is-external-link" href="https://lineageos.org/engineering/HowTo-SELinux/">LineageOS's engineering blog</a>. <a class="footnote-backref" href="#fnref1">↩︎</a></p>
+</li>
+<li class="footnote-item" id="fn2"><p>Kudos to @saanaito in r/KaiOS Discord server for the console snippet. <a class="footnote-backref" href="#fnref2">↩︎</a></p>
+</li>
+</ol>
+</section>
+
+</body>
+</html>

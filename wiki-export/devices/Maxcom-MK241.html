@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Maxcom MK241</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="devices/Maxcom-MK241">
+<meta name="wikijs:id" content="73">
+</head>
+<body>
+<blockquote>
+<p>MaxCom provides classic phones for the home and office. For their latest classics series, they chose KaiOS to revamp their devices. They support 4G and wi-fi, as well as the KaiStore and all the apps that come with it. The MK241 will be a midrange model, while the MK281 will come with a better camera and bigger screen. --<code>KaiosTech.com</code>(<a class="is-external-link" href="https://www.kaiostech.com/explore/devices/">https://www.kaiostech.com/explore/devices/</a>)</p>
+</blockquote><div>
+</div><figure>
+	<img width="400px" src="/maxcom_mk241.png">
+</figure><div>
+</div><p>The Maxcom MK241 was released December 2018 by the polish company Maxcom. It comes with KaiOS 2.5 but can be immediately updated to 2.5.1. The phone is Qualcomm based (MSM8909) and only comes in the black colour.</p><div>
+</div><h2 class="toc-header" id="jailbreak-and-temporary-root"><a href="#jailbreak-and-temporary-root" class="toc-anchor">¶</a> Jailbreak and Temporary Root</h2><div>
+</div><p>This phone was for a very long time considered to be a locked device,  there was no way to interact with it via ADB.  Luckily the firehose loader compatibe with most Nokia phones <a class="is-external-link" href="https://edl.bananahackers.net/">(0x000940e100420050)</a> is also compatible with the MK241 so EDL is still available. There are two ways to go about the jailbreak: <a class="is-internal-link is-valid-page" href="/install-omnisd/manual-data-patch">Manual Data Patch</a> (safe) and Manual Boot Patch (loss of updates). To enter EDL mode use an EDL cable, since the keypad shortcut has not been found yet. You can download the custom data and boot partitions <a class="is-external-link" href="https://www.mediafire.com/file/1ocpkyl0ce7c5k4/MK241_Patch.rar/file">here</a> or perform the patches yourself. To enable ADB it is necessary to flash a custom boot which disables official updates, this can be easily reversed however by keeping a backup of the stock boot and flashing it when needed.</p><div>
+</div><p>After flashing the custom boot rooting can be done with Wallace Toolbox.</p><div>
+</div><h2 class="toc-header" id="boot-modes"><a href="#boot-modes" class="toc-anchor">¶</a> Boot modes</h2><div>
+</div><h3 class="toc-header" id="recovery-mode"><a href="#recovery-mode" class="toc-anchor">¶</a> Recovery mode</h3><div>
+</div><p>The recovery menu can be accessed with the "adb reboot recovery" command. It allows you to install patches from both sideload interface and SD card, view recovery logs, wipe data and cache partitions, reboot to bootloader and mount /system. If you want to access all of these features, you have to make and flash a custom recovery.</p><div>
+</div><h3 class="toc-header" id="edl-mode"><a href="#edl-mode" class="toc-anchor">¶</a> EDL mode</h3><div>
+</div><p>EDL mode is a Qualcomm-specific "emergency download" mode that can be entered by using an EDL cable or with the "adb reboot edl" command.</p><div>
+</div><h3 class="toc-header" id="fastboot-mode"><a href="#fastboot-mode" class="toc-anchor">¶</a> Fastboot mode</h3><div>
+</div><p>Fastboot mode can be accesed with the "adb reboot bootloader" command or via the "reboot to bootloader" option in recovery mode.</p><div>
+</div><h2 class="toc-header" id="secret-codes"><a href="#secret-codes" class="toc-anchor">¶</a> Secret Codes</h2><div>
+</div><ul>
+<li><code>*#06#</code>: displays IMEI</li>
+<li><code>*#07#</code>: SAR information</li>
+<li><code>*#2886#</code>: KaiOS MMI Test</li>
+<li><code>*#0606#</code>: Displays MEID (just zeros)</li>
+<li><code>*#8378269#</code>: Testbox Tools</li>
+<li><code>*#*#0574#*#*</code>: Log Manager</li>
+<li><code>*#*#33284#*#*</code>: Enable ADB and Debug (after flashing custom boot)</li>
+<li><code>*#*#2637643#*#*</code>: Testbox Tools</li>
+</ul><div>
+</div><h2 class="toc-header" id="codes-that-exist-but-dont-work"><a href="#codes-that-exist-but-dont-work" class="toc-anchor">¶</a> Codes That Exist But Don't Work</h2><div>
+</div><p>These codes don't do anything:</p><div>
+</div><ul>
+<li><code>*99#</code></li>
+<li><code>*123#</code></li>
+<li><code>*133#</code></li>
+<li><code>*#31#</code></li>
+<li><code>*#33#</code></li>
+<li><code>*#43#</code></li>
+</ul><div>
+</div><h2 class="toc-header" id="stock-firmware"><a href="#stock-firmware" class="toc-anchor">¶</a> Stock Firmware</h2><div>
+</div><p><a class="is-external-link" href="https://www.mediafire.com/file/zv5s7ff3cxi1li8/Stock_Rom_MK241.rar/file">KaiOS 2.5.1 - Firmware Version: LTE_D0208120_190426_</a></p><div>
+</div>
+</body>
+</html>

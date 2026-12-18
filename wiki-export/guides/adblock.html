@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AdBlock</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="guides/adblock">
+<meta name="wikijs:id" content="56">
+</head>
+<body>
+<blockquote class="is-info">
+<p>This guide has been written originally by <a class="is-external-link" href="https://bananahackers.net">Ivan Alex HC</a></p>
+</blockquote>
+<blockquote class="is-warning">
+<p>This method modifies the <code>/system</code> partition, even on a factory reset written data will stay, this also stops OTA updates.<br>
+USE AT YOUR OWN RISK.</p>
+</blockquote>
+<blockquote class="is-warning">
+<p>Before making applying any changes on <code>/system</code> partition <a class="is-internal-link is-invalid-page" href="/Backup/backup-to-restore-system-partition">take a backup of it</a> so that you can restore back to original state with a custom recovery</p>
+</blockquote>
+<blockquote class="is-info">
+<p><a class="is-external-link" href="https://youtu.be/s5-zStOmQ2g">Video on Youtube</a></p>
+</blockquote>
+<ol>
+<li>
+<p>Make a backup of your existing hosts file: <code>adb pull /system/etc/hosts</code></p>
+</li>
+<li>
+<p>Copy and paste the content of <a class="is-external-link" href="https://github.com/StevenBlack/hosts/blob/master/hosts">this page</a> into a file named hosts(<code>wget URL -O hosts</code> if you have got wget). This is the official StevenBlacks file from the hosts project, the more complete and updated blacklist of unwanted websites. For more details visit the official project <a class="is-external-link" href="https://github.com/StevenBlack/hosts">https://github.com/StevenBlack/hosts</a></p>
+</li>
+<li>
+<p>(optional) If you want, you can edit the list by just adding unwanted sites into the following space:</p>
+</li>
+</ol>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-"># Custom host records are listed here.
+
+
+# End of custom host records.
+
+# Start StevenBlack
+</code></pre>
+<p>By adding the line <code>0.0.0.0 ssp.kaiads.com</code> you can remove annoyng ads from the official KaiOSs store, but this <strong>can cause problems installing many apps, like WhatsApp</strong>. Use this extension at your own risk. The author personally don't need it, they doesn't use official KaiOSs apps <img src="/_assets/svg/twemoji/1f603.svg" alt="😃" draggable="false" class="emoji"> Visit the BananaHackers Store(accessible from the menu of this wiki which is on the left side if you are on Computer or top on small screens or <a class="is-external-link" href="https://store.bananahackers.net">this link if you are too lame</a>) for so many alternative apps which number of them are growing.</p>
+<ol start="4">
+<li>
+<p>Put the file on your SD card</p>
+</li>
+<li>
+<p>Enable <a class="is-internal-link is-valid-page" href="/development/debug-mode">the debug mode</a></p>
+</li>
+<li>
+<p>Get a <a class="is-internal-link is-valid-page" href="/root/temporary-root">temporary root access</a>. Remember, the following commands are written if you use <em>Telnetd</em> app, but you can get root in a easier way using <em>Wallace</em> and <em>ADBRoot</em>. Using them you dont need to write <code>busybox</code> or <code>busybox telnet localhost</code> and just write <code>exit</code> one time:</p>
+</li>
+</ol>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">adb shell
+busybox telnet localhost
+mount -o remount,rw /system
+cp -f /sdcard/hosts /system/etc
+exit
+exit
+adb reboot
+</code></pre>
+<ol start="7">
+<li>Done! Now your web pages are faster... and (almost) without ADs!</li>
+</ol>
+<h2 class="toc-header" id="external-links"><a href="#external-links" class="toc-anchor">¶</a> External links</h2>
+<ul>
+<li><a class="is-external-link" href="https://github.com/StevenBlack/hosts">StevenBlack Hosts</a></li>
+<li><a class="is-external-link" href="https://gerda.tech/">GerdaOS Project</a></li>
+</ul>
+
+</body>
+</html>

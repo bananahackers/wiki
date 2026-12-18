@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Recovery mode</title>
+<meta name="description" content="part of Special boot modes">
+<meta name="wikijs:path" content="guides/boot/recovery">
+<meta name="wikijs:id" content="79">
+</head>
+<body>
+<p><img class="align-right" alt="8110-recovery-mode.png" src="/devices/bananaphone/8110-recovery-mode.png"></p>
+<p>Originally written by Ivan Alex HC on <a class="is-external-link" href="http://BananaHackers.net">BananaHackers.net</a></p>
+<h2 class="toc-header" id="what-is-the-recovery-mode"><a href="#what-is-the-recovery-mode" class="toc-anchor">¶</a> What is the Recovery Mode?</h2>
+<p>Recovery Mode is a way of starting a device from which it is possible to manage various operations on the system partition as well as from root. When <strong>test keys</strong> are active, the user has endless possibilities between flashing partitions, restoring and installing various parts of the system or, more safely, direct intervention on the user's data partition.</p>
+<p>To access it through ADB use the command:</p>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">adb reboot recovery
+</code></pre>
+<p>In many cases this partition is patched by the device manufacturer so as to prevent the end user from being able to perform operations such as de-branding and installing third-party software, or even installing a new operating system on the device.</p>
+<p>The partition integrity check is managed in most cases by a file on the system partition which, through a script, reinstalls the original partition at the first boot: <code>/system/bin/install-recovery.sh</code></p>
+<p>By disabling the aforementioned file the warranty is lost, but in<br>
+return you will be able to permanently get your customized Recovery.</p>
+<p>However it is possible to use a personalized Recovery also temporarily, and then restore it automatically at the first start, just in time to perform the operations necessary to the user.</p>
+<h3 class="toc-header" id="why-is-so-important-to-replace-the-stock-recovery"><a href="#why-is-so-important-to-replace-the-stock-recovery" class="toc-anchor">¶</a> Why is so important to replace the stock Recovery?</h3>
+<ul>
+<li>
+<p>With a <strong>dev-key recovery</strong> we have no permissions to execute zips. Only signed updates are accepted on a stock recovery.</p>
+</li>
+<li>
+<p>With a <strong>custom Recovery</strong> we can flashing every other zip we need on our devices or to be able to use ADB from Recovery Mode.</p>
+</li>
+</ul>
+<h2 class="toc-header" id="get-a-copy-of-your-stock-recovery"><a href="#get-a-copy-of-your-stock-recovery" class="toc-anchor">¶</a> Get a copy of your stock Recovery</h2>
+<p>Use <a class="is-internal-link is-valid-page" href="/root/temporary-root">temporary root access</a> on your device and perform <code>dd</code> from ADB shell:</p>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">dd if=/dev/block/bootdevice/by-name/recovery of=/sdcard/recovery.img bs=2048
+</code></pre>
+<p>the <code>recovery.img</code> file will be saved on the SD card. And you can pull it via <code>adb pull</code>:</p>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">adb pull /sdcard/recovery.img
+</code></pre>
+<h2 class="toc-header" id="how-to-make-your-custom-recovery"><a href="#how-to-make-your-custom-recovery" class="toc-anchor">¶</a> How to make your custom recovery</h2>
+<blockquote class="is-info">
+<p>This part has been written by <a class="is-external-link" href="https://www.paypal.me/speeduploop">Speeduploop</a></p>
+</blockquote>
+<h3 class="toc-header" id="add-the-test-keys-for-kaios-and-android"><a href="#add-the-test-keys-for-kaios-and-android" class="toc-anchor">¶</a> Add the test-keys: for KaiOS and Android</h3>
+<p>This guide will allow you to add test keys to your stock Recovery. It<br>
+should also work for Android smartphones.</p>
+<p>All we need are <a class="is-external-link" href="https://github.com/ggrandou/abootimg">abootimg</a> installed (on linux it should be already installed, if not install it from the repository) and a <strong>test-key</strong>, <a class="is-external-link" href="https://drive.google.com/open?id=1JwAqTg3ve3O937q9jT1D2aaxPTghQIDx">here the one from Nokia 8110 4G with Firmware v12</a>.</p>
+<p>In addition, ADB root support can also be implemented using a ADBD rooted binary file, but this is optional, only if you want to permanently replace the Recovery:</p>
+<p><a class="is-external-link" href="https://drive.google.com/open?id=1t3-FeJ9dG84BLUAXzm1v7NlzrnNN8KiS">Download rooted ADBD</a></p>
+<ol>
+<li>
+<p>Create a new folder and put your <strong>recovery.img</strong> there,<br>
+with the <a class="is-external-link" href="https://drive.google.com/open?id=1JwAqTg3ve3O937q9jT1D2aaxPTghQIDx"><strong>keys.v12</strong></a> file;</p>
+</li>
+<li>
+<p>Open a terminal into the new folder and perform the following<br>
+commands, we will do the operation in three <strong>blocks</strong>:</p>
+</li>
+</ol>
+<ul>
+<li>
+<p>a. in this way you extract the recovery.img and the internal <code>initrd.img</code> that contains the essential files</p>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">abootimg -x recovery.img
+abootimg-unpack-initrd
+</code></pre>
+</li>
+<li>
+<p>b. with these commands you remove the stock dev-keys in<br>
+/ramdisk/res/ and replace them with the keys from the keys.v12 file</p>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">rm ramdisk/res/keys
+cp keys.v12 ramdisk/res/keys
+</code></pre>
+<p><strong>Normally only the</strong> <code>adb sideload</code> <strong>command can be used,but<br>
+only packages signed by OEMs can be flashed. In case you want to use ADB<br>
+as root in recovery mode, you can proceed in this way (OPTIONAL):</strong></p>
+</li>
+<li>
+<p>b1. with these commands you remove the stock ADBD binary in /ramdisk/sbin/ and replace it with the new one</p>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">rm ramdisk/sbin/adbd
+cp adbd ramdisk/sbin/adbd
+</code></pre>
+</li>
+<li>
+<p>b2. now you have to edit the default.prop file in this main folder</p>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">cp ramdisk/default.prop ./
+</code></pre>
+<p>use a text editor and change the following values:</p>
+<ul>
+<li>
+<p><code>ro.debuggable</code> must be <strong>1</strong> (in this way the device is<br>
+able to use debug);</p>
+</li>
+<li>
+<p><code>ro.adb.secure</code> must be <strong>0</strong> (needed to enable ADB, it is<br>
+often enabled by default).</p>
+</li>
+</ul>
+<p>now push again the default.prop file in its place:</p>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">rm ramdisk/default.prop
+cp default.prop ramdisk/default.prop
+</code></pre>
+</li>
+<li>
+<p>c. with these commands you remove initrd.img from the main folder, repack the new one end rewrite it in recovery.img</p>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">rm initrd.img
+abootimg-pack-initrd
+abootimg -u recovery.img -r initrd.img
+</code></pre>
+</li>
+</ul>
+<p>Now your custom <code>recovery.img</code> is ready to be flashed!</p>
+<h2 class="toc-header" id="how-to-replace-the-recovery"><a href="#how-to-replace-the-recovery" class="toc-anchor">¶</a> How to replace the Recovery</h2>
+<p>In this part of the guide we will follow two steps, everything depends on whether your custom recovery will be a <strong>temporary</strong> (from point 1 to 5) or a <strong>permanent</strong> (point 6) replacement.</p>
+<h3 class="toc-header" id="temporary-replacement"><a href="#temporary-replacement" class="toc-anchor">¶</a> Temporary replacement</h3>
+<ol>
+<li>
+<p>Use your custom recovery (if you have a Nokia 8110 4G you can<br>
+check the dumps <a class="is-internal-link is-valid-page" href="/devices/nokia-8110-4g">here</a>);</p>
+</li>
+<li>
+<p>Rename the file as <strong>recovery.img</strong> to simplify the<br>
+operation;</p>
+</li>
+<li>
+<p>Put the file on the SDcard;</p>
+</li>
+<li>
+<p>Chose a way to <a class="is-internal-link is-valid-page" href="/root/temporary-root">get a temporary root shell</a>;</p>
+</li>
+<li>
+<p>Replace the Recovery with the following commands:</p>
+</li>
+</ol>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">adb shell
+dd if=/dev/block/bootdevice/by-name/recovery of=/sdcard/recovery-backup.img bs=2048
+dd if=/sdcard/recovery.img of=/dev/block/bootdevice/by-name/recovery
+</code></pre>
+<p>Now your recovery is temporarily replaced. If your system is clean, an<br>
+internal script will reinstall the recovery stock on the next reboot. In<br>
+the meantime you can use, for example, the backup tools, such as<br>
+<a class="is-external-link" href="https://groups.google.com/g/bananahackers/c/cxazc_z1lL4">dumpall.zip</a>, and once finished, just start the phone normally to<br>
+restore the recovery to the stock.</p>
+<p><a class="is-internal-link is-invalid-page" href="/Backup">Learn more about backup</a></p>
+<p>Repeat steps 1 to 5 every time you need to temporarily resort to a custom recovery.</p>
+<p><strong>If, however, you want to permanently replace your custom recovery, go<br>
+to the next step.</strong></p>
+<h3 class="toc-header" id="permanent-replacement"><a href="#permanent-replacement" class="toc-anchor">¶</a> Permanent replacement</h3>
+<p><strong>Now we made a backup of the stock Recovery and have replaced it with<br>
+a custom one</strong>. This passage is important if you want temporary use<br>
+the new recovery without loosing the OTA updates, because you can use<br>
+the custom one just one time, it will be replaced with the stock one at<br>
+the first boot because the file <code>/system/bin/install-recovery.sh</code>.</p>
+<ol start="6">
+<li>
+<ul>
+<li>
+<p>a. Now we need to disable integrity checking from the system<br>
+partition. This will block official updates, but you can always restore it if you first backup your system partition, in this way:</p>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">dd if=/dev/block/bootdevice/by-name/system of=/sdcard/system-backup.img
+bs=2048
+</code></pre>
+</li>
+<li>
+<p>b. Now that we have the system's backup we can disable the file<br>
+that reinstalls the stock version of Recovery,<br>
+/system/bin/install-recovery.sh</p>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-bash">mount -o remount,rw /system
+echo '#!/system/bin/sh' &gt; /system/bin/install-recovery.sh
+echo 'exit 0' &gt;&gt; /system/bin/install-recovery.sh
+chown root:root /system/bin/install-recovery.sh
+chmod 750 /system/bin/install-recovery.sh
+sync
+mount -o remount,ro /system
+reboot
+</code></pre>
+</li>
+</ul>
+</li>
+</ol>
+
+</body>
+</html>

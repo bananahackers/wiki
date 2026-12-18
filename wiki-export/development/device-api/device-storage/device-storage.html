@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Device Storage</title>
+<meta name="description" content="Access files on a specific storage area available on the device.">
+<meta name="wikijs:path" content="development/device-api/device-storage/device-storage">
+<meta name="wikijs:id" content="47">
+</head>
+<body>
+<p>Getting hands on the storage with:</p><div>
+</div><ul>
+<li><code>navigator.getDeviceStorage()</code>: will return the <code>.default = true</code>. User can change it on <em>Settings App</em> &gt; <em>Media Storage</em> &gt; <em>Default media location</em>.</li>
+<li><code>navigator.getDeviceStorages()</code>: will return an array of <a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Archive/B2G_OS/API/DeviceStorage"><code>DeviceStorage</code></a> instances.</li>
+</ul><div>
+</div><h2 class="toc-header" id="storage-sdcard"><a href="#storage-sdcard" class="toc-anchor">¶</a> Storage "sdcard"</h2><div>
+</div><p>This is the storage area that grants access to the device's SD card or internal memory. Depends on the user settings.</p><div>
+</div><blockquote class="warning">
+<p><code>sdcard</code> is also used as the name of the device's default internal storage, which is a bit unfortunate and potentially confusing; be aware.</p>
+</blockquote><div>
+</div><h2 class="toc-header" id="operations"><a href="#operations" class="toc-anchor">¶</a> Operations</h2><div>
+</div><p>Methods of <code>DataStorage</code> will return a <a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Archive/B2G_OS/API/DOMRequest"><code>DOMRequest</code></a> where you will attach callbacks for <code>onsuccess</code> and <code>onerror</code>, then having <code>this.result</code> and <code>this.error</code> in return.</p><div>
+</div><p>To help the flow or you app, could be useful to wrap it in a <code>Promise</code>:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-js">function op(request) {
+  return new Promise(function(resolve, reject) {
+    request.onsuccess = function() {
+      resolve(this.result);
+    };
+    request.onerror = function() {
+      reject(this.error);
+    };
+  });
+}
+</code></pre><div>
+</div><h3 class="toc-header" id="listing-files"><a href="#listing-files" class="toc-anchor">¶</a> Listing files</h3><div>
+</div><p>Listing will use a <a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Archive/B2G_OS/API/DOMCursor"><code>DOMCursor</code></a> that handles the lopping using <code>this.continue</code> function and <code>this.end</code> when done.</p><div>
+</div><p>Operation <code>enumerate</code> gives instances of <a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Web/API/File"><code>File</code></a> objects and <code>enumerateEditable</code> of <a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Web/API/IDBMutableFile"><code>IDBMutableFile</code></a>.</p><div>
+</div><p>The following example retrieve a list of files:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-js">function load(storage, directory) {
+  if (!storage) {
+    return Promise.reject(new Error("No device storage found."));
+  }
+
+  return new Promise(function(resolve, reject) {
+    let request = storage.enumerate(directory);
+
+    request.onerror = function() {
+      reject(this.error);
+    };
+
+    let files = [];
+
+    request.onsuccess = function() {
+      if (this.result) {
+        files.push(this.result);
+
+        if (!this.done) {
+          this.continue();
+        }
+      } else {
+        resolve(files);
+      }
+    };
+  });
+}
+</code></pre><div>
+</div><h3 class="toc-header" id="writing-file"><a href="#writing-file" class="toc-anchor">¶</a> Writing file</h3><div>
+</div><p>If the file doesn't exists yet, we could use <code>addNamed</code> operation. If it does, <code>getEditable</code> operation will return an <code>IDBMutableFile</code> instance where we could do a <code>.getFile()</code> operation to retrieve the original <a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Web/API/File"><code>File</code></a> object.</p><div>
+</div><p>Here is an example code that writes a JSON file:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-js">function save(storage, filename, data) {
+  if (!storage) {
+    return Promise.reject(new Error("No device storage found."));
+  }
+
+  return new Promise(function(resolve, reject) {
+    let request = storage.getEditable(filename);
+
+    request.onerror = function() {
+      if (this.error.name === 'NotFoundError') {
+        let json = JSON.stringify(data, null, 2);
+        let file = new Blob([json], {type: "application/json"});
+        let creating = storage.addNamed(file, filename);
+        creating.onerror = function (err) {
+          reject(this.error);
+        };
+        creating.onsuccess = function() {
+          resolve(file);
+        };
+      } else {
+        reject(this.error);
+      }
+    };
+
+    request.onsuccess = function() {
+      let handle = this.result;
+      if (handle instanceof IDBMutableFile) {
+        let lockedFile = handle.open('readwrite');
+        lockedFile.location = 0;
+        let truncating = lockedFile.truncate();
+        truncating.onerror = function() {
+          reject(this.error);
+        };
+        truncating.onsuccess = function() {
+          let json = JSON.stringify(data, null, 2);
+          let writing = lockedFile.write(json);
+          writing.onerror = function() {
+            reject(this.error);
+          };
+          writing.onsuccess = function() {
+            let flushing = lockedFile.flush();
+            flushing.onerror = function() {
+              reject(this.error);
+            };
+            flushing.onsuccess = function() {
+              resolve(lockedFile);
+            };
+          };
+        };
+      } else if (handle instanceof File) {
+        let deleting = storage.delete(filename);
+        deleting.onerror = function () {
+          reject(this.error);
+        };
+        deleting.onsuccess = function() {
+          let json = JSON.stringify(data, null, 2);
+          let file = new Blob([json], {type: "application/json"});
+          let creating = storage.addNamed(file, filename);
+          creating.onerror = function () {
+            reject(this.error);
+          };
+          creating.onsuccess = function() {
+            resolve(file);
+          };
+        };
+      } else {
+        reject(new Error("File cannot be saved."));
+      }
+    };
+  });
+}
+</code></pre><div>
+</div><h2 class="toc-header" id="external-links"><a href="#external-links" class="toc-anchor">¶</a> External links</h2><div>
+</div><ul>
+<li><a class="is-external-link" href="https://developer.kaiostech.com/api/device-storage">KaiOS Tech</a> documentation.</li>
+<li><a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Archive/B2G_OS/API/Device_Storage_API">MDN</a> documentation.</li>
+</ul><div>
+</div>
+</body>
+</html>

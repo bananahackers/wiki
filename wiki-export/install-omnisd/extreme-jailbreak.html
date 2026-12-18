@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Extreme jailbreak</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="install-omnisd/extreme-jailbreak">
+<meta name="wikijs:id" content="30">
+</head>
+<body>
+<blockquote class="is-warning">
+<p>This method modifies the <code>/system</code> partition, thus stopping OTA updates. USE AT YOUR OWN RISK.</p>
+</blockquote><div>
+</div><p><strong>NOTE: installing OmniSD with this method means stopping updates permanently. This guide is for educational purposes only, I do not take any responsibility for damage to your device. Use at your own risk!</strong></p><div>
+</div><p>Before the discovery of the safe method for installing OmniSD, there was <strong>an unsafe Jailbreak method that directly patched the system partition, breaking the official updates.</strong></p><div>
+</div><p>If the Recovery Mode is capable of installing zip packages, just select the <a class="is-external-link" href="https://drive.google.com/open?id=1mQo8iFf4q5JdtHana56fMlQqvK9Q-GtX">omnijb-final.zip</a> file from the "Apply update from SD card" menu. This method is also known for the fact that it is the only Jailbreak method that does not require the use of a computer.</p><div>
+</div><blockquote>
+<p><a class="is-external-link" href="https://youtu.be/TNl5pK2U3X4">Video on Youtube</a></p>
+</blockquote><div>
+</div><p>Here is the content of the executable archive:</p><div>
+</div><p><img class="align-center" alt="omnijb-content.jpg" src="/omnijb-content.jpg"></p><div>
+</div><ul>
+<li><code>META-INF</code>, the folder containing flash instructions for Android executable zips;</li>
+<li><code>omnijb-distribution</code>, omnijb-distribution, the folder containing the <code>application.zip</code> and the <code>manifest.webapp</code> file of OmniSD;</li>
+<li><code>busybox</code>, <code>unzip</code> and <code>zip</code> binary files</li>
+<li><code>decl.patch</code>, text file containing the patch intended for the <code>webapps.json</code> file in <code>/system/b2g/webapps</code></li>
+<li><code>omnirun.sh</code> the main installtion script containing:</li>
+</ul><div>
+</div><pre class="prismjs line-numbers"><code class="language-bash"> #!/tmp/busybox sh
+
+# OmniJB package
+
+# SMITH-omnirun by Luxferre
+
+SETTINGSFILE='/system/b2g/defaults/settings.json'
+PREFFILE='/system/b2g/defaults/pref/user.js'
+OMNIJA='/system/b2g/omni.ja'
+WEBAPPS='/system/b2g/webapps/webapps.json'
+
+# mount /system and /sdcard
+/tmp/busybox mount -t ext4 -o rw /dev/block/bootdevice/by-name/system /system
+/tmp/busybox mount -t vfat -o rw /dev/block/mmcblk1p1 /sdcard
+
+# create backup files on memory card
+TIMESTAMP=`date +%s`
+/tmp/busybox cp $SETTINGSFILE /sdcard/b2g-settings-backup.${TIMESTAMP}.json
+/tmp/busybox cp $PREFFILE /sdcard/b2g-pref-backup.${TIMESTAMP}.json
+/tmp/busybox cp $OMNIJA /sdcard/b2g-omni.${TIMESTAMP}.ja
+/tmp/busybox cp $WEBAPPS /sdcard/b2g-webapps-backup.${TIMESTAMP}.json
+
+# unmount /sdcard after creating the backup
+/tmp/busybox umount /sdcard
+
+# replace the developer menu setting entries
+/tmp/busybox sed -i 's/"developer.menu.enabled":false/"developer.menu.enabled":true/g' $SETTINGSFILE
+/tmp/busybox sed -i 's/"debug.console.enabled":false/"debug.console.enabled":true/g' $SETTINGSFILE
+echo "pref('developer.menu.enabled', true);" &gt;&gt; $PREFFILE
+echo "pref('debug.console.enabled', true);" &gt;&gt; $PREFFILE
+
+# try to unpack current omni.ja version
+
+/tmp/busybox mkdir /tmp/omnipatch
+/tmp/busybox cp /system/b2g/omni.ja /tmp/omnipatch
+cd /tmp/omnipatch
+/tmp/unzip -q omni.ja
+/tmp/busybox rm omni.ja
+
+# patch the ImportExport module
+
+/tmp/busybox sed -i 's/_openPackage(appFile,meta,false);/_openPackage(appFile,meta,true);isSigned=true;devMode=true;/g' modules/ImportExport.jsm
+
+# try to repack omni.ja file
+
+/tmp/zip -qr9XD omni.ja * &gt; /sdcard/zip_logs.txt
+
+# replace omni.ja with the jailbreak-patched version
+
+/tmp/busybox cp omni.ja $OMNIJA
+
+# place OmniSD package into system installation
+
+/tmp/busybox cp -r /tmp/omnisd.831337.xyz /system/b2g/webapps/omnisd.831337.xyz
+
+# patch webapps.json registry
+
+MANCONT=$(/tmp/busybox cat $WEBAPPS)
+echo -n ${MANCONT%?} &gt; /tmp/webapps.json
+/tmp/busybox cat /tmp/webapps.json /tmp/decl.patch &gt; $WEBAPPS
+
+# unmount /system
+/tmp/busybox umount /system
+echo "Changes applied"
+</code></pre><div>
+</div><blockquote>
+<p><a class="is-external-link" href="https://youtu.be/QpKHR-uV9gs">Video on Youtube</a></p>
+</blockquote><div>
+</div><p>This method (also known as "Smith method", see Youtube above) is not recommended, unless it is in your complete interest to stop future updates. It is widely used in India, for reasons ranging from the unavailability of a computer for many users to the voluntary blocking of updates that Jio periodically releases to guarantee the exclusivity of its services on its device.</p><div>
+</div><p>In fact, for Jio Phone users it's often necessary to downgrade the firmware and voluntarily block updates, in order to have all the services that Jio notoriously does not want to guarantee to its users (extra applications, hotspot activation or SIM unlocking in favor of other operators through apps with root privileges).</p><div>
+</div><h2 class="toc-header" id="see-also"><a href="#see-also" class="toc-anchor">¶</a> See also</h2><div>
+</div><ul>
+<li><a class="is-internal-link is-invalid-page" href="/root/recovery-mode">Custom recovery</a></li>
+<li><a class="is-internal-link is-invalid-page" href="/backup/">Backup</a></li>
+</ul><div>
+</div>
+</body>
+</html>

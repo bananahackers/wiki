@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Geolocation</title>
+<meta name="description" content="An object able to programmatically obtain the position of the device">
+<meta name="wikijs:path" content="development/device-api/geolocation">
+<meta name="wikijs:id" content="44">
+</head>
+<body>
+<p>An object with this interface is obtained using the <code>navigator.geolocation</code> property.</p><div>
+</div><h2 class="toc-header" id="permissions"><a href="#permissions" class="toc-anchor">¶</a> Permissions</h2><div>
+</div><p>Before using <code>Geolocation</code> the following permission need to be added to the <code>manifest.webapp</code>:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-json">  "permissions": {
+    "geolocation": {
+      "description": "Get/watch your current position."
+    }
+  }
+</code></pre><div>
+</div><p><img class="align-right" alt="geolocation-permission.png" src="/development/device-api/geolocation-permission.png"></p><div>
+</div><p>On the first usage of the API, a dialog will ask the user to allow or deny the permission.</p><div>
+</div><div style="clear:right"></div><div>
+</div><h2 class="toc-header" id="get-current-position"><a href="#get-current-position" class="toc-anchor">¶</a> Get current position</h2><div>
+</div><p>To add something else to the many examples on Internet, the <code>Promise</code> API is also available in KaiOS and might be useful to use them together.</p><div>
+</div><p>For example:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-js">function locate(enableHighAccuracy, retryTimeout) {
+  return new Promise(function(resolve, reject) {
+    navigator.geolocation.getCurrentPosition(
+      function(position) {
+        resolve(position);
+      },
+      function(error) {
+        if (error.code === 3 &amp;&amp; retryTimeout + 1 &lt;= maxTimeouts) {
+          locate(enableHighAccuracy, retryTimeout + 1).then(resolve).catch(reject);
+        } else {
+          reject(error);
+        }
+      },
+      {
+        maximumAge: 0,
+        timeout: 30000 + (retryTimeout * 30000),
+        enableHighAccuracy: true,
+      }
+    );
+  });
+}
+</code></pre><div>
+</div><p>To be used like:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-js">locate(false, 0)
+.then(function(position) {
+  const lat = position.coords.latitude;
+  const lng = position.coords.longitude;
+  console.log(`You're at ${lat.toFixed(4)}, ${lng.toFixed(4)}`);
+})
+.catch(function(error) {
+  if (error.code === 1) {
+    console.log('Please allow geolocation permissions');
+  } else if (error.code === 2) {
+    console.log('Geolocation failed');
+  } else if (error.code === 3) {
+    console.log('Geolocation took too long');
+  }
+});
+</code></pre><div>
+</div><blockquote class="info">
+<p>Remember that <code>Geolocation</code> API cannot be request on page load and must be triggered by an user action.</p>
+</blockquote><div>
+</div><h3 class="toc-header" id="success-position"><a href="#success-position" class="toc-anchor">¶</a> Success Position</h3><div>
+</div><p>Once the success function is called, is given a <a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Web/API/GeolocationPosition"><code>GeolocationPosition</code></a> object which has the position <code>timestamp</code> and <code>coords</code>.</p><div>
+</div><p><a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Web/API/GeolocationCoordinates"><code>GeoLocationCoordinates</code></a> object will have many juicy items to work with:</p><div>
+</div><ul>
+<li><strong>longitude</strong> and <strong>latitude</strong> are the actual coordinates. This position can be off by <strong>accuracy</strong> meters.</li>
+<li><strong>altitude</strong> and <strong>altitudeAccuracy</strong> both in meters.</li>
+<li><strong>speed</strong> and <strong>heading</strong> are the data from the GPS, in which direction are you heading and to what speed. If <code>speed === 0</code>, then you are still. Heading is an angle in degrees and speed meters by seconds.</li>
+</ul><div>
+</div><h3 class="toc-header" id="options"><a href="#options" class="toc-anchor">¶</a> Options</h3><div>
+</div><p>For functions of this API that accept options, the following are expected:</p><div>
+</div><ul>
+<li><strong>enableHighAccuracy</strong>: mostly about power usage, check before if the user is low on battery to pass <code>true</code>, as it might be enabling wifi even is it off.</li>
+<li><strong>timeout</strong>: time (in milliseconds) before failing. Notice that this is <code>Infinity</code> by default, so no error with code <code>3</code> will ever be thrown.</li>
+<li><strong>maximumAge</strong>: time (in milliseconds) to keep the last returned value. Default to <code>0</code>. Recommended to keep it like this.</li>
+</ul><div>
+</div><p>Read <a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Web/API/PositionOptions"><code>GeolocationPositionOptions</code></a> for more info.</p><div>
+</div><h3 class="toc-header" id="errors"><a href="#errors" class="toc-anchor">¶</a> Errors</h3><div>
+</div><p>There are three reasons that an error could be thrown with this API:</p><div>
+</div><ul>
+<li><strong>Permission denied</strong>: the user deny/cancelled the permission dialog.</li>
+<li><strong>Position unavailable</strong>: the information is not there.</li>
+<li><strong>Timeout</strong>: time allowed to acquire the geolocation was reached before the information was obtained.</li>
+</ul><div>
+</div><p>Read <a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Web/API/GeolocationPositionError"><code>GeolocationPositionError</code></a> for more info.</p><div>
+</div><h2 class="toc-header" id="external-links"><a href="#external-links" class="toc-anchor">¶</a> External links</h2><div>
+</div><ul>
+<li><a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API">MDN Guide</a>: show more details on the API and a non-basic example.</li>
+<li><a class="is-external-link" href="https://developer.kaiostech.com/api/geolocation/getposition">Basic example</a> on KaiOS Tech.</li>
+<li>References on <a class="is-external-link" href="https://developer.kaiostech.com/api/geolocation">KaiOS</a> and <a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Web/API/Geolocation">MDN</a>.</li>
+</ul><div>
+</div>
+</body>
+</html>

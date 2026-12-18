@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Call recorder on KaiOS 2.5.2 and other newer devices</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="Customizations/call-recorder-on-kaios-2-5-2">
+<meta name="wikijs:id" content="71">
+</head>
+<body>
+<h1 class="toc-header" id="function-call-recorder"><a href="#function-call-recorder" class="toc-anchor">¶</a> Function: Call Recorder</h1><div>
+</div><blockquote class="is-info">
+<p>This guide has been written originally by <a class="is-external-link" href="https://groups.google.com/g/bananahackers/c/WpZBR4a06WA">Luxferre</a>, expanded by <a href="mailto:anthrox@thecompany.pl">Anthrox</a>.</p>
+</blockquote><div>
+</div><blockquote class="is-success">
+<p>This hack is safe meaning no changes are made to <code>/system</code> partition and changes are reverted back after factory reset or after an OTA update.</p>
+</blockquote><div>
+</div><blockquote class="is-warning">
+<p>Minimum KaiOS 2.5.2 required.<br>
+<em>(This feature works properly on KaiOS 2.5.2 version and is not supported on earlier versions)</em></p>
+</blockquote><div>
+</div><h1 class="toc-header" id="activation-methods"><a href="#activation-methods" class="toc-anchor">¶</a> Activation methods</h1><div>
+</div><h2 class="toc-header" id="method-1-wallace-toolbox"><a href="#method-1-wallace-toolbox" class="toc-anchor">¶</a> Method 1: Wallace Toolbox</h2><div>
+</div><ol>
+<li>Install <a class="is-external-link" href="https://gitlab.com/suborg/wallace-toolbox/-/releases">Wallace Toolbox</a> on the phone (you can use the <strong>WebIDE</strong> for this<sup class="footnote-ref"><a id="fnref1" href="#fn1">[1]</a></sup>).</li>
+<li>Run the program on the phone, on the screen you are interested in the option:<br>
+<code>2: Call record ON/AUTO/OFF</code><br>
+<img alt="wallace-0-0-6-toolbox-menu.png" src="/wallace-0-0-6-toolbox-menu.png"></li>
+<li>Press the <kbd>2</kbd> key to select recording mode.</li>
+<li><em>(Optionally step)</em> you can change more settings in <strong>WebIDE</strong>:<br>
+4.1 Run <strong>WebIDE</strong> and connect to your phone.<br>
+4.2 Go to <strong>OTHER</strong> -&gt; <strong>Device Settings</strong>.<br>
+4.3 Now take a look at the screenshot:<br>
+<img alt="webide-call-record-settings-20201119-anthrox.png" src="/webide-call-record-settings-20201119-anthrox.png"></li>
+</ol><div>
+</div><blockquote class="is-info">
+<p>A new version of the versatile Wallace Toolbox utility, allows to activate call recording from the standard menu.</p>
+<p>All the changes can be reverted with a simple factory reset.<br>
+<a class="is-external-link" href="https://www.youtube.com/embed/Rki__I6Zkac">Video on Youtube</a></p>
+<p>Tested on <strong>Nokia 2720 Flip</strong> &amp; <strong>Nokia 800 Tough</strong> but can work on any KaiOS device with Busybox present (and even where it isn't present, it can be easily installed with OmniBB or similar utility program).</p>
+</blockquote><div>
+</div><h2 class="toc-header" id="method-2-webide"><a href="#method-2-webide" class="toc-anchor">¶</a> Method 2: WebIDE</h2><div>
+</div><blockquote class="is-info">
+<p><strong>Hint:</strong> If you have used <strong>Method #1: Wallace Toolbox</strong> before, you do not need to manually enter the following values.</p>
+</blockquote><div>
+</div><ol>
+<li>Connect with WebIDE, go to the "Device Settings" and set the following:</li>
+</ol><div>
+</div><blockquote>
+<p>callrecording.mode = <kbd>on</kbd> or <kbd>auto</kbd> <em>(manual or automatic recording)</em><br>
+callrecording.notification.enabled = <kbd>false</kbd> <em>(popup message with start/stop status)</em><br>
+callrecording.vibration.enabled = <kbd>true</kbd> <em>(discreetly vibrate when starting recording)</em><br>
+callrecording.file.format = <code>wav</code>&gt; <em>(other file formats: <code>3gpp</code>, <code>ogg</code>, <code>opus</code>)</em></p>
+</blockquote><div>
+</div><p>Now, if your KaiOS phone has a Camera button, recording will be toggled with it. If there's no Camera button, recording can be toggled by pressing Left arrow, a "REC" icon will appear.<br>
+The resulting files will be stored in the "callrecording" directory of your main storage (internal or sdcard).</p><div>
+</div><h1 class="toc-header" id="known-issues"><a href="#known-issues" class="toc-anchor">¶</a> Known issues</h1><div>
+</div><p>Call Recorder feature is under development, not all functions work properly. Here are some ways to fix known issues temporarily.</p><div>
+</div><h2 class="toc-header" id="cutting-off-conversations"><a href="#cutting-off-conversations" class="toc-anchor">¶</a> Cutting off conversations</h2><div>
+</div><blockquote class="is-danger">
+<p><strong>Problem:</strong> If the display will be extinguished, we can only record ~ 2:00 - 4:00 minutes of conversation. We will also hear an ugly clicking effect.</p>
+</blockquote><div>
+</div><p><strong>Repair method:</strong><br>
+Don't let the display turn off while calling.<br>
+<kbd>Settings</kbd> -&gt; <kbd>Personalization</kbd> -&gt; <kbd>Display</kbd> -&gt; <kbd>Screen Timeout</kbd> -&gt; <kbd>Never</kbd></p><div>
+</div><blockquote class="is-warning">
+<p><strong>Warning:</strong> This repair method is not perfect, but it partially solves the problem.<br>
+If the keypad is locked when someone calls us, the display will turn off during an incoming call <img src="/_assets/svg/twemoji/1f626.svg" alt="😦" draggable="false" class="emoji"></p>
+</blockquote><div>
+</div><h2 class="toc-header" id="missing-callrecording-folder"><a href="#missing-callrecording-folder" class="toc-anchor">¶</a> Missing "callrecording" folder</h2><div>
+</div><blockquote class="is-danger">
+<p><strong>Problem:</strong> Recording function is enabled, but after calling I can't see the "callrecording" directory in internal location in File Manager.</p>
+</blockquote><div>
+</div><p>The phone automatically creates a "callrecording" folder, but in internal location is <code>HIDDEN</code>.</p><div>
+</div><p><strong>Repair method #1:</strong><br>
+Use the search engine in the File Manager to show the missing folder in internal memory.</p><div>
+</div><p><strong>Repair method #2</strong> <em>(microSD card is required)</em><strong>:</strong><br>
+Change default save location in <kbd>Settings</kbd> from <kbd>Internal</kbd> to <kbd>SDCard</kbd>.</p><div>
+</div><p><strong>Repair method #3:</strong><br>
+Install <a class="is-external-link" href="https://thecompany.pl/anthrox/kaios/filemanager.gaiamobile.org_modded_by_anthrox_thecompanypl.zip">File Manager modded by Anthrox/TheCompanyPL</a> with unlocked visibility "callrecording" folder in internal memory.</p><div>
+</div><h2 class="toc-header" id="unable-to-delete-files-in-callrecording-folder"><a href="#unable-to-delete-files-in-callrecording-folder" class="toc-anchor">¶</a> Unable to delete files in "callrecording" folder</h2><div>
+</div><blockquote class="is-danger">
+<p><strong>Problem:</strong> Cannot delete any files inside the '<strong>callrecording</strong>' folder if save location is set to "SDCard".</p>
+</blockquote><div>
+</div><p><strong>Repair method #1:</strong><br>
+Change default save location in <kbd>Settings</kbd> from <kbd>SDCard</kbd> to <kbd>Internal</kbd>.</p><div>
+</div><p><strong>Repair method #2:</strong><br>
+Delete the "callrecording" folder.</p><div>
+</div><blockquote class="is-warning">
+<p><strong>Warning:</strong> This repair method is not perfect, but it partially solves the problem.</p>
+</blockquote><div>
+</div><h1 class="toc-header" id="faq"><a href="#faq" class="toc-anchor">¶</a> FAQ</h1><div>
+</div><h2 class="toc-header" id="can-i-save-files-to-subfolders"><a href="#can-i-save-files-to-subfolders" class="toc-anchor">¶</a> Can I save files to subfolders?</h2><div>
+</div><blockquote class="is-info">
+<p><strong>Question:</strong> Could the phone save files to subfolders?<br>
+e.g.:<br>
+<code>/callrecording/MOM/*.wav</code><br>
+<code>/callrecording/GIRL/*.wav</code></p>
+<p><kbd>MOM</kbd>, <kbd>GIRL</kbd> sub-directiory names read by phone automatically from the Contact.</p>
+<p>or/and change <code>*.wav</code> file name template e.g.<br>
+NUMBER_TIMENUMBER_OUTGONING_0_1.wav<br>
+to<br>
+NUMBER_TIMENUMBER.wav</p>
+</blockquote><div>
+</div><p><strong>Answer:</strong></p><div>
+</div><blockquote class="is-danger">
+<p>We currently don't know the answer.</p>
+</blockquote><div>
+</div><hr class="footnotes-sep"><div>
+</div><section class="footnotes">
+<ol class="footnotes-list">
+<li class="footnote-item" id="fn1"><p><a class="is-internal-link is-valid-page" href="/development/webide">How to install Wallace Toolbox</a> on KaiOS using WebIDE <a class="footnote-backref" href="#fnref1">↩︎</a></p>
+</li>
+</ol>
+</section><div>
+</div>
+</body>
+</html>

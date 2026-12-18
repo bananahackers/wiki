@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How to create a custom ROM?</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="Customizations/create-custom-rom">
+<meta name="wikijs:id" content="55">
+</head>
+<body>
+<blockquote class="is-success">
+<p>This hack is safe meaning no changes are made to <code>/system</code> partition and changes are reverted back after factory reset or after an OTA update</p>
+</blockquote><div>
+</div><h2 class="toc-header" id="your-custom-rom"><a href="#your-custom-rom" class="toc-anchor">¶</a> Your custom ROM</h2><div>
+</div><blockquote class="is-info">
+<p>This guide is by Vivek.</p>
+</blockquote><div>
+</div><blockquote class="is-info">
+<p><a class="is-external-link" href="https://youtu.be/oviQ7zZD-Wg">Video on Youtube</a></p>
+</blockquote><div>
+</div><p><em>Would you like to customize your stock ROM without loosing OTA updates? This guide is for you!</em></p><div>
+</div><p>Waiting for future improvements, we can customize our ROM by editing the <code>/data/local/webapps</code> folder and the <code>/data/local/permissions.sqlite</code> file more securely. In case of problems select Wipe data / Factory reset from Recovery to restore all factory settings.</p><div>
+</div><p>In the past, to change the default configuration, we had to change the system ROM, which compromised the new updates and improvements made possible by the official software development of KaiOS. Working on the data partition allows you to make these changes temporary. Upon arrival of a new update, all our customizations will be deleted again, so it is important to know how to move in the event of future changes.</p><div>
+</div><h2 class="toc-header" id="how-to-create-your-rom-on-the-phone"><a href="#how-to-create-your-rom-on-the-phone" class="toc-anchor">¶</a> How to create your ROM on the phone</h2><div>
+</div><blockquote class="is-info">
+<p>This guide is by AdvancedHACKERniV1</p>
+</blockquote><div>
+</div><h3 class="toc-header" id="add-edit-and-configure-the-stock-apps"><a href="#add-edit-and-configure-the-stock-apps" class="toc-anchor">¶</a> Add, edit and configure the stock apps</h3><div>
+</div><p>We can copy the pre-installed applications from the system ROM and modify them as we prefer, then reinsert them in the data partition and set the <code>webapps.json</code> file in order to recognize the path that we will attribute to our customized stock app. This could be compatible with many different models of KaiOS devices, regardless of the form factor and the firmwares version.</p><div>
+</div><ol>
+<li>Get a <a class="is-internal-link is-valid-page" href="/root/temporary-root">temporary root access</a> on your phone, then get a copy of the webapps folders of both <code>/system</code> and <code>/data</code>:</li>
+</ol><div>
+</div><pre class="prismjs line-numbers"><code class="language-">adb pull /system/b2g/webapps webapps-system
+adb pull /data/local/webapps
+</code></pre><div>
+</div><p>In this way the systems version will be saved as webapps-system and we can work on the version of the data partition without troubles.</p><div>
+</div><ol start="2">
+<li>Copy the system folders that you want to customize to the webapps one and start customizing it as you want. For example, here are listed other improvements:</li>
+</ol><div>
+</div><ul>
+<li><a class="is-internal-link is-invalid-page" href="/customizations/change-icon-theme">Change icon theme</a></li>
+<li><a class="is-internal-link is-invalid-page" href="/customizations/fix-the-keypad-speed">Fix the keypad speed</a></li>
+<li><a class="is-internal-link is-invalid-page" href="/customizations/screenshots-on-8110">Screenshots on 8110</a></li>
+</ul><div>
+</div><p><strong>At the webapp level you can make any changes you want.</strong></p><div>
+</div><ol start="3">
+<li>Edit the* webapps.json file and change the <code>basePath</code> value of the applications that you want to modify</li>
+</ol><div>
+</div><ul>
+<li><code>basePath: /system/b2g/webapps,</code></li>
+</ul><div>
+</div><p>in this way</p><div>
+</div><ul>
+<li><code>basePath: /data/local/webapps,</code></li>
+</ul><div>
+</div><p>Use the <a class="is-external-link" href="https://jsonlint.com/?code=">JSONLint</a> website to verify that the format is correct for any json file you want to modify.</p><div>
+</div><ol start="4">
+<li>Afther this change push the webapps folder in its place and reboot the phone:</li>
+</ol><div>
+</div><pre class="prismjs line-numbers"><code class="language-">adb push webapps /data/local/
+adb reboot
+</code></pre><div>
+</div><p>After rebooting your changes will be applied. Them will be restored after a factory reset or after the future updates.</p><div>
+</div><h3 class="toc-header" id="manually-add-apps-that-are-not-installed"><a href="#manually-add-apps-that-are-not-installed" class="toc-anchor">¶</a> Manually add apps that are not installed</h3><div>
+</div><p>If you want to add other apps that were not installed on your phone to share a custom rom to your friends, you must edit the <code>/data/local/permissions.sqlite</code> file to add the permissions. An example is <a class="is-internal-link is-valid-page" href="/install-omnisd/omnisd-manual-install">the manual installation guide of OmniSD</a>.</p><div>
+</div><p>The simplest method is to install the desired application directly on the phone, before sharing it. Otherwise we can proceed in this way:</p><div>
+</div><ol>
+<li>
+<p>Put the app folder in* <code>/data/local/webapps</code>.</p>
+</li>
+<li>
+<p>Edit the <code>webapps.json</code> file and add the applications settings, checking that the format is valid, for example using the <a class="is-external-link" href="https://jsonlint.com/?code=">JSONLint</a> website.</p>
+</li>
+<li>
+<p>Use <a class="is-external-link" href="https://sqlitebrowser.org/">DB Browser for SQLite</a> to change the permissions in <code>/data/local/permissions.sqlite</code>, with the right permissions.</p>
+</li>
+<li>
+<p>In the tab Browse Data select <code>moz_perms</code> and start adding the strings.</p>
+</li>
+</ol><div>
+</div><p>For more details, find out more here:</p><div>
+</div><p><a class="is-internal-link is-valid-page" href="/install-omnisd/omnisd-manual-install">OmniSD: Manual install</a></p><div>
+</div><h2 class="toc-header" id="how-to-share-your-custom-rom"><a href="#how-to-share-your-custom-rom" class="toc-anchor">¶</a> How to share your custom ROM</h2><div>
+</div><p>As we have already seen, all we have to patch are the <code>webapps</code> folder and the <code>permissions.sqlite</code> file contained in <code>/data/local</code>.</p><div>
+</div><h3 class="toc-header" id="extraction-of-the-custom-rom"><a href="#extraction-of-the-custom-rom" class="toc-anchor">¶</a> Extraction of the custom ROM</h3><div>
+</div><p><a class="is-internal-link is-valid-page" href="/root/temporary-root">Using a root access</a> we can easily extract all this into a folder called local with this command:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-">mkdir local &amp;&amp;
+cd ./local &amp;&amp;
+adb pull /data/local/webapps &amp;&amp;
+adb pull /data/local/permissions.sqlite &amp;&amp;
+cd
+</code></pre><div>
+</div><h3 class="toc-header" id="installation-of-local-on-other-phones"><a href="#installation-of-local-on-other-phones" class="toc-anchor">¶</a> Installation of local on other phones</h3><div>
+</div><p>To install it on another device simply use the command (<a class="is-internal-link is-valid-page" href="/root/temporary-root">always with root access</a>):</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-">adb push local /data/
+adb reboot
+</code></pre><div>
+</div><h2 class="toc-header" id="see-also"><a href="#see-also" class="toc-anchor">¶</a> See also</h2><div>
+</div><ul>
+<li><a class="is-internal-link is-valid-page" href="/devices/">Devices</a></li>
+<li><a class="is-internal-link is-valid-page" href="/root/temporary-root">Temporary Root</a></li>
+<li><a class="is-internal-link is-valid-page" href="/install-omnisd/enable-adb-devtools">Enable ADB &amp; DevTools</a></li>
+<li><a class="is-internal-link is-valid-page" href="/development/debug-mode">Debug mode</a></li>
+</ul><div>
+</div>
+</body>
+</html>

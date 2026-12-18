@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Developing for KaiOS wirelessly</title>
+<meta name="description" content="In this guide by Luxferre you will be able to use some Android tablet or something to develop for KaiOS without using any wire">
+<meta name="wikijs:path" content="development/developing-for-kaios-wirelessly">
+<meta name="wikijs:id" content="109">
+</head>
+<body>
+<blockquote class="is-info">
+<p>This guide has been written originally by <a class="is-external-link" href="https://groups.google.com/g/bananahackers/c/hZkJEDa9JvM/m/2aK9IjX4CQAJ">Luxferre</a></p>
+</blockquote>
+<blockquote class="is-success">
+<p>This hack is safe meaning no changes are made to <code>/system</code> partition and changes are reverted back after factory reset or after an OTA update</p>
+</blockquote>
+<p>Sometimes you need to test apps on your KaiOS device without any regular PC or such these nearby. So you cannot connect your device with a cable and run <code>adb tcpip 5555</code>. Fortunately there is a known security vulnerebility in KaiOS which allows changing Android property set directly from the browser.</p>
+<h3 class="toc-header" id="step-1"><a href="#step-1" class="toc-anchor">¶</a> Step 1</h3>
+<p>Create a public page, a page your KaiOS phone can access, with a button which does this on click:</p>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-js">var masterExt = navigator.engmodeExtension || navigator.jrdExtension || navigator.kaiosExtension
+var propSet = {
+  'service.adb.tcp.port': 5555,
+  'ctl.stop': 'adbd',
+  'ctl.start': 'adbd'
+};
+for(var key in propSet) {
+  masterExt.setPropertyValue(key, propSet[key])
+}
+</code></pre>
+<p>Essentially, what it does is setting the Android property service.adb.tcp.port and restarting adbd via the predefined ctl.* property hooks. Yes, I know that these hooks aren't present in KitKat-based systems, so for those, manual ADB restart will be required.</p>
+<h3 class="toc-header" id="step-2for-android-as-host"><a href="#step-2for-android-as-host" class="toc-anchor">¶</a> Step 2(for Android as host)</h3>
+<p>You must prepare necessary parts on your Android phone/tablet:</p>
+<ul>
+<li>Install Termux, preferrably from <a class="is-external-link" href="https://f-droid.org">F-droid</a>;</li>
+<li>Within Termux, install a customized ADB binary (<a class="is-external-link" href="https://github.com/MasterDevX/Termux-ADB">recommended</a>) and verify it launches correctly;</li>
+<li>Within Termux, Install NodeJS(by running <code>pkg install nodejs</code> for example) and after that install <a class="is-external-link" href="https://gitlab.com/suborg/gdeploy">Luxferre's gdeploy</a>:</li>
+</ul>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-shell">git clone https://gitlab.com/suborg/gdeploy.git
+cd gdeploy
+npm i --global
+</code></pre>
+<h3 class="toc-header" id="step-3"><a href="#step-3" class="toc-anchor">¶</a> Step 3</h3>
+<p>Make sure your KaiOS device and your host device(Android device in this example) are connected to the same network.</p>
+<h3 class="toc-header" id="step-4"><a href="#step-4" class="toc-anchor">¶</a> Step 4</h3>
+<p>On KaiOS side, <a class="is-internal-link is-valid-page" href="/en/development/debug-mode">enable debugging</a> and  also <a class="is-internal-link is-valid-page" href="/en/root/temporary-root">root the phone</a> if needed.</p>
+<h3 class="toc-header" id="step-5"><a href="#step-5" class="toc-anchor">¶</a> Step 5</h3>
+<p>On Android side, run adb connect [your_phone_ip]:5555 and then ensure you see the device in adb devices command.</p>
+<h3 class="toc-header" id="step-5-1"><a href="#step-5-1" class="toc-anchor">¶</a> Step 5</h3>
+<p>Now you can manage the apps on the device with the <code>gdeploy &lt;command&gt;</code> (gdeploy list/install/uninstall/start/stop/evaluate) fully wirelessly. Use Vim or other convenient editor for the development process on your Android and Termux + gdeploy for actual device testing.</p>
+<h2 class="toc-header" id="notes-and-limitations"><a href="#notes-and-limitations" class="toc-anchor">¶</a> Notes and limitations</h2>
+<blockquote class="is-warning">
+<p>The <code>5555</code> TCP/IP port will remain open on the device till you reboot it. You might consider this if you connect your KaiOS device to an untrusted WiFi network.</p>
+</blockquote>
+<ul>
+<li>You'll need to re-enable the remote ADB port via web page exploit every time your reboot your KaiOS device.</li>
+<li>On KaiOS devices with Gonk layer based on Android version less than 6 (most MediaTek or Unisoc devices), you'll need to manually restart adbd via developer menu (Debugger - None and then Debugger - ADB &amp; DevTools) after enabling the remote port.</li>
+<li>Android doesn't have a full-featured B2G-compatible WebIDE, as it's only usually viewed as a target, not as a development host. However, alternatives like gdeploy may usually be sufficient for most of our purposes.</li>
+</ul>
+
+</body>
+</html>

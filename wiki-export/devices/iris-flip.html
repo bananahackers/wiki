@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IRIS Flip</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="devices/iris-flip">
+<meta name="wikijs:id" content="141">
+</head>
+<body>
+<p><em>ytagger in BananaHackers Matrix space contributed to this documentation.</em></p>
+<h1 class="toc-header" id="iris-flip-sh3320"><a href="#iris-flip-sh3320" class="toc-anchor">¶</a> IRIS Flip (SH3320)</h1>
+<p>This was the first KaiOS device to feature eSIM support and 1GB RAM. Network-locked to Consumer Cellular (US).</p>
+<h2 class="toc-header" id="known-issues"><a href="#known-issues" class="toc-anchor">¶</a> Known issues</h2>
+<ul>
+<li>On some occasions the phone would freeze up on boot and stuck on the Consumer Cellular logo. Many users were forced to factory reset their phone in Recovery mode to fix this.</li>
+<li>KaiVA initially <a class="is-external-link" href="https://www.reddit.com/r/dumbphones/comments/1c4sh7w/iris_flip_voice_assistance_issues/">does not work at all</a>. Consumer Cellular has since issued an software update, but the phone now no longer sets predictive T9 as default.</li>
+<li>To see contacts on the external screen, they must be <a class="is-external-link" href="https://www.reddit.com/r/dumbphones/comments/1bnou7o/comment/kwkl1mw/">saved in international format</a> e.g. +1 for US.</li>
+</ul>
+<h2 class="toc-header" id="special-boot-modes"><a href="#special-boot-modes" class="toc-anchor">¶</a> Special boot modes</h2>
+<h3 class="toc-header" id="fastboot-mode"><a href="#fastboot-mode" class="toc-anchor">¶</a> Fastboot mode</h3>
+<p>With the phone powered off, press and hold Power and Volume down at the same time until the screen lights up.</p>
+<p>Use the volume buttons to navigate between options and Power key to select.</p>
+<h3 class="toc-header" id="recovery-mode"><a href="#recovery-mode" class="toc-anchor">¶</a> Recovery mode</h3>
+<p>Boot into Fastboot mode, then select Recovery mode. Once you land at the "No command" screen, hold the Power key and press the Volume up button, then release.</p>
+<p>Use the volume buttons to navigate between options and Power key to select.</p>
+<h2 class="toc-header" id="getting-adb-to-work"><a href="#getting-adb-to-work" class="toc-anchor">¶</a> Getting ADB to work</h2>
+<p>Dial <code>*#*#9527#*#*</code> to turn on debugging mode and ADB access. When connected to ADB the phone will show up as <code>unauthorized</code>, but still allow debugging.</p>
+<p>To "authorize" the phone, copy the verified ADB fingerprint keys from a debug-enabled device (see <a class="is-external-link" href="https://git.abscue.de/affe_null/weeknd-toolbox">https://git.abscue.de/affe_null/weeknd-toolbox</a>).</p>
+<p>On KaiOS 3, DevTools socket is re-located at <code>/data/local/firefox-debugger-socket</code>.</p>
+
+</body>
+</html>

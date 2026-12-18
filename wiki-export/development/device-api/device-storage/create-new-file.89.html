@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Create a new file</title>
+<meta name="description" content="How to create a new file">
+<meta name="wikijs:path" content="development/device-api/device-storage/create-new-file">
+<meta name="wikijs:id" content="89">
+</head>
+<body>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-js">let add_file = function(filename, filepath, blob, filetype) {
+  var sdcard = navigator.getDeviceStorage("sdcard");
+  var file = new Blob(['+blob+'], {
+    type: filetype,
+  });
+  var request = sdcard.addNamed(file, filepath + "/" + filename);
+  request.onsuccess = function() {
+    var name = this.result;
+  };
+
+  // An error typically occur if a file with the same name already exist
+  request.onerror = function() {
+    alert("Unable to write the file: " + this.error);
+  };
+};
+</code></pre>
+
+</body>
+</html>

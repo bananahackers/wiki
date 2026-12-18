@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Doro Devices</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="devices/doro-706070507070">
+<meta name="wikijs:id" content="15">
+</head>
+<body>
+<p>Three different variants: Doro 7060 (DFC-0190) in Europe, 7070 (DFC-0190) in Scandinavia and 7050 (DFC-0180) in the USA. The latter is without the KaiStore. This were one of the most difficult devices to hack. Below is everything we know about this damn device, the worst among all KaiOS phones.</p><div>
+</div><h2 class="toc-header" id="how-to-jailbreak-on-doro-branded-kaios-devices"><a href="#how-to-jailbreak-on-doro-branded-kaios-devices" class="toc-anchor">¶</a> How to jailbreak on Doro-branded KaiOS devices</h2><div>
+</div><h3 class="toc-header" id="step-1-enter-in-ffbm-mode"><a href="#step-1-enter-in-ffbm-mode" class="toc-anchor">¶</a> Step 1: Enter in FFBM Mode</h3><div>
+</div><p>FFBM, or "Fast Factory Boot Mode" is the only way to gain unauthorized ADB access on these devices, but without USB debugging or root permissions:</p><div>
+</div><ul>
+<li>
+<p>Turn off your Doro and hold Power + Volume Down simultaneously to boot, on the screen The Doro logo appears with the words "Powered by KaiOS" and a small green line with the words "FFBM Mode";</p>
+</li>
+<li>
+<p>Connect the phone to the PC using an USB cable;</p>
+</li>
+<li>
+<p>Boot the phone using the ADB command: <code>adb shell start b2g</code></p>
+</li>
+</ul><div>
+</div><p><a class="is-external-link" href="https://www.youtube-nocookie.com/embed/GDHJH9sKTEI">Youtube video</a></p><div>
+</div><p>Compared to normal startup, FFBM is much slower. If you unplug the cable, your device will shut down showing the low battery indicator, but nothing is true and don't worry. Everything you can do with a normal adb shell is described in the locked devices page, a category to which the Doro no longer belongs.</p><div>
+</div><h3 class="toc-header" id="step-2-enable-the-developer-menu-using-the-browser"><a href="#step-2-enable-the-developer-menu-using-the-browser" class="toc-anchor">¶</a> Step 2: Enable the Developer Menu using the browser</h3><div>
+</div><div>
+</div><p>Connect the browser of your phone to <a class="is-external-link" href="https://w2d.bananahackers.net/">https://w2d.bananahackers.net/</a> to open the Developer Menu from any KaiOS phone, or use <a class="is-external-link" href="https://dorime.surge.sh/">https://dorime.surge.sh/</a> and click on the "DORIME 2" button, this will open the hidden Developer Menu.</p><div>
+</div><p>Either way, select "Debugger" and enable "ADB and DevTools", a bug icon should appear in the system tray above.</p><div>
+</div><p>Debug mode will remain until you turn it off from the Developer menu or after a factory reset.</p><div>
+</div><p>This new method, born on Discord from an idea of ​​Luxferre and Tbrrss, consists of a function that communicates via WebAPI directly with the Settings app locally, and is ideal for temporarily bringing up the Developer menu on any KaiOS phone.</p><div>
+</div><figure>
+	<img src="https://i.postimg.cc/wxFBNVVp/dorime.png">
+</figure><div>
+</div><p>It also works in normal mode, but on Doro-branded devices is totally useless without those permissions only available in FFBM.</p><div>
+</div><h3 class="toc-header" id="step-3-perform-the-jailbreak"><a href="#step-3-perform-the-jailbreak" class="toc-anchor">¶</a> Step 3: perform the Jailbreak</h3><div>
+</div><p>To permanently activate the Developer menu, you can use both the <a class="is-external-link" href="https://next.bananahackers.net/docs/install-omnisd/">classic Jailbreak method with OmniSD</a> (pressing the # key for the "Privileged Factory Reset"), and the new <a class="is-external-link" href="https://sites.google.com/view/bananahackers/install-omnisd/cache-injection">Cache Injection method using Wallace Toolbox</a>(pressing the # key, does not require a factory reset).</p><div>
+</div><figure>
+	<img src="https://i.postimg.cc/fTGQSt6s/dorojb.jpg">
+</figure><div>
+</div><div>
+</div><h3 class="toc-header" id="warnings-and-contraindications"><a href="#warnings-and-contraindications" class="toc-anchor">¶</a> Warnings and contraindications</h3><div>
+</div><ul>
+<li>
+<p>The installation of applications through WebIDE is only possible in FFBM mode, while OmniSD and bHacker app install applications normally other apps also in normal mode;</p>
+</li>
+<li>
+<p>It is not possible to use ADB except in FFBM. In normal mode only the "adb devices" command works;</p>
+</li>
+<li>
+<p>It is not possible to use any application to get root, even using OmniBB (busybox is absent on the Doro). The Doro's ADBD binary (in the boot partition) uses permissions that are still too superficial to allow the user to make changes to the system and various customizations.</p>
+</li>
+</ul><div>
+</div><h2 class="toc-header" id="other-curiosities-about-the-doro"><a href="#other-curiosities-about-the-doro" class="toc-anchor">¶</a> Other Curiosities about the Doro</h2><div>
+</div><h3 class="toc-header" id="boot-modes"><a href="#boot-modes" class="toc-anchor">¶</a> Boot Modes</h3><div>
+</div><ul>
+<li>
+<p>Recovery Mode (Power+Volume Up), secured;</p>
+</li>
+<li>
+<p>EDL (Power+Volume Up &amp; Down combo), no firehoses available;</p>
+</li>
+<li>
+<p>Fastboot (Power+<code>*</code>), not much commands work;</p>
+</li>
+<li>
+<p>FFBM (Power+Volume Down).</p>
+</li>
+</ul><div>
+</div><h3 class="toc-header" id="secret-codes"><a href="#secret-codes" class="toc-anchor">¶</a> Secret Codes</h3><div>
+</div><ul>
+<li><code>*#06#</code>: IMEI</li>
+<li><code>*#07#</code>: SAR</li>
+<li><code>*#2100#</code>: test number for Doro's emergency response service</li>
+<li><code>*#*#664#*#*</code>: MMI Test app</li>
+<li><code>*#*#258#*#*</code>: firmware build number</li>
+<li><code>*#18375#</code>: additional version info</li>
+<li><code>*#235543#</code>: LAC and Cell ID</li>
+<li><code>*#*#76389273#*#*</code> (<code>*#*#SOFTWARE#*#*</code>): firmware version</li>
+<li><code>*#610000#*</code>: product information app</li>
+<li><code>*#13646633#</code>: EngMode app</li>
+<li><code>*#787464#</code>: turn STR function on/off</li>
+<li><code>*#*#0704#*#*</code>: factory reset (asks for confirmation)</li>
+<li><code>*#*#0574#*#*</code>: LogManager app</li>
+<li><code>*#73776673#</code>: toggles debug for the "Doro's emergency response service"</li>
+<li><code>*#34247678#</code>: toggles diag-mode for USB</li>
+</ul><div>
+</div><h4 class="toc-header" id="disabled-codes"><a href="#disabled-codes" class="toc-anchor">¶</a> Disabled Codes</h4><div>
+</div><ul>
+<li><code>*#0606#</code>: MEID</li>
+<li><code>*#8378269#</code>(<code>*#TESTBOX#</code>): It should open engmode activity</li>
+<li><code>*#*#2637643#*#*</code>: same as TESTBOX</li>
+<li><code>*#*#33284#*#*</code>(<code>*#*#DEBUG#*#*</code>): debug code, it wouldn't work anyway</li>
+</ul><div>
+</div><p><a class="is-external-link" href="https://groups.google.com/d/msg/bananahackers/ABLbPYa8Nho/DmI2jloKCgAJ">Just click here for other useless codes "incl. themes &amp; languages"</a></p><div>
+</div><h2 class="toc-header" id="how-to-use-xpcshell"><a href="#how-to-use-xpcshell" class="toc-anchor">¶</a> How to use xpcshell</h2><div>
+</div><p>xpcshell is an XPConnect-enabled JavaScript Shell. It is a console application that lets you run JavaScript code. Unlike the ordinary JS shell (js), xpcshell lets the scripts running in it access XPCOM functionality.</p><div>
+</div><ul>
+<li>Turn on your Doro in FFBM (Power + Volume Down) run the "b2g" process:</li>
+</ul><div>
+</div><pre class="prismjs line-numbers"><code class="language-">adb shell start b2g
+</code></pre><div>
+</div><ul>
+<li>Once the phone have finished the boot, run the following commands:</li>
+</ul><div>
+</div><pre class="prismjs line-numbers"><code class="language-">adb pull /system/b2g
+cd /b2g
+adb push libnss3.so run-mozilla.sh xpcshell /data/local/tmp
+adb shell
+cd /data/local/tmp
+chmod 0777 ./libnss3.so ./run-mozilla.sh ./xpcshell
+LD_LIBRARY_PATH=/system/b2g ./xpcshell
+</code></pre><div>
+</div><ul>
+<li>Now you can launch commands in Javascript.</li>
+</ul><div>
+</div><p><a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Mozilla/Tech/XPCOM/Language_bindings/XPConnect/xpcshell">developer.moziila.org/xpcshell</a></p><div>
+</div><h2 class="toc-header" id="conclusions-why-you-shouldnt-buy-the-doro"><a href="#conclusions-why-you-shouldnt-buy-the-doro" class="toc-anchor">¶</a> Conclusions: why you shouldn't buy the Doro</h2><div>
+</div><p>The Doro is a device geared for elderly people, yes, to lead them to suicide ahead of time. No KaiOS device has such a different system ROM, heavily customized by the manufacturer, and totally bad:</p><div>
+</div><ul>
+<li>
+<p>It is not possible to change the arrangement of the icons in the menu;</p>
+</li>
+<li>
+<p>It is not possible to set a ringtone other than the stock ones (all horrible);</p>
+</li>
+<li>
+<p>The applications are grouped into submenus, in order to complicate your life;</p>
+</li>
+<li>
+<p>If you start the music player, you cannot close the flip otherwise the app closes in the background, and you have to reopen it from the Multimedia apps submenu;</p>
+</li>
+<li>
+<p>If you write a message, the notifications cover the text field;</p>
+</li>
+<li>
+<p>The settings menu has 5 different themes, that have in common that they all suck.</p>
+</li>
+</ul><div>
+</div><p>In the end, you cannot get root privileges to remedy all this crap (for now), but on the other hand jailbreak has been made possible (September 2020), yes, after two years from the official release on the market (September 2018) of this device that I myself am ashamed to call it such!</p><div>
+</div><p>Just take a Nokia 2720 Flip, it's a thousand times better!</p><div>
+</div>
+</body>
+</html>

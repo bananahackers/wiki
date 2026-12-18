@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Screenshots &amp; Task Manager Minimize / close apps on Nokia 8110 4G </title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="Customizations/screenshots-on-8110">
+<meta name="wikijs:id" content="66">
+</head>
+<body>
+<blockquote class="is-info">
+<p>This guide has been written originally by Luxferre and <a class="is-external-link" href="https://groups.google.com/forum/?oldui=1#!topic/bananahackers/AiPsrMzokmQ%5B1-25%5D">Nokia Tips</a></p>
+</blockquote>
+<blockquote class="is-success">
+<p>This hack is safe meaning no changes are made to <code>/system</code> partition and changes are reverted back after factory reset or after an OTA update</p>
+</blockquote>
+<p>Waiting for the KaiOS 2.5.2 update, on Nokia 8110 4G we can use a third party modification. Everything is based on how it is positioned on the slider:</p>
+<ul>
+<li>
+<p>With <strong>wide-open slider + Power</strong> = minimizes the app (If you exit an app by pressing Back-button, now the app closes completely).</p>
+</li>
+<li>
+<p>With <strong>half opened slider + Power</strong> = takes a screenshot.</p>
+</li>
+<li>
+<p>With <strong>full closed slider + Power</strong> = normal function.</p>
+</li>
+<li>
+<p>With <strong>wide-open slider + Power long pressed</strong> = an Android-like task manager will appear!</p>
+</li>
+</ul>
+<h3 class="toc-header" id="example-of-screenshot-function"><a href="#example-of-screenshot-function" class="toc-anchor">¶</a> Example of "screenshot" function</h3>
+<blockquote class="is-info">
+<p><a class="is-external-link" href="https://youtu.be/BS1x5mFXysw">Video on Youtube</a></p>
+</blockquote>
+<ol>
+<li>Get a copy of the <a class="is-external-link" href="http://system.gaiamobile.org">system.gaiamobile.org</a> application's folder from the system:</li>
+</ol>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">adb pull /system/b2g/webapps/system.gaiamobile.org
+</code></pre>
+<ol start="2">
+<li>Open the <code>/js/hardware_buttons.js</code> file in the <code>application.zip</code> using a text editor. Use a website like <a class="is-external-link" href="http://beautifier.io">beautifier.io</a> to read javascript in a more understandable format. Search for <code> this._haveKeydown = true;</code>.<br>
+Then copy this function:</li>
+</ol>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-javascript">              if (ScreenManager.screenEnabled &amp;&amp; navigator.SlideStatus &gt; 0) {
+                    /* Home button is back from the dead */
+                    if (navigator.SlideStatus === 2) {
+                        /* Home logic when slider is open to the end */
+                        this.publish('home');
+                        this.setState('base', 'home-button-release');
+                    } else {
+                        /* Screenshot logic when slider is slightly closed */
+                        this.publish('volumedown+sleep');
+                        this.setState('base', 'sleep-button-release');
+                    }
+                }
+</code></pre>
+<p>and paste it between the following lines:</p>
+<ul>
+<li>
+<p><code>this._haveKeydown = true</code>.</p>
+</li>
+<li>
+<p><code>this._initStatus = ScreenManager.screenEnabled</code>.</p>
+</li>
+</ul>
+<p>The result must be this:</p>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-javascript">                this._haveKeydown = true;
+                if (ScreenManager.screenEnabled &amp;&amp; navigator.SlideStatus &gt; 0) {
+                    /* Home button is back from the dead */
+                    if (navigator.SlideStatus === 2) {
+                        /* Home logic when slider is open to the end */
+                        this.publish('home');
+                        this.setState('base', 'home-button-release');
+                    } else {
+                        /* Screenshot logic when slider is slightly closed */
+                        this.publish('volumedown+sleep');
+                        this.setState('base', 'sleep-button-release');
+                    }
+                }
+                this._initStatus = ScreenManager.screenEnabled;
+</code></pre>
+<p>Use a website like <a class="is-external-link" href="http://jshint.com">jshint.com</a> to read "critical" errors.</p>
+<h2 class="toc-header" id="quick-guide-with-downloads"><a href="#quick-guide-with-downloads" class="toc-anchor">¶</a> Quick guide with downloads</h2>
+<h3 class="toc-header" id="requirements"><a href="#requirements" class="toc-anchor">¶</a> Requirements</h3>
+<p>Just download <code>task_manager.js</code>, <code>hardware_buttons.js</code> and <code>app_window_manager.js</code> from GerdaOS:</p>
+<p><a class="is-external-link" href="https://drive.google.com/file/d/1GOatLqWvmze1Drc_ILWOVAc6lfY1YAda/view?usp=sharing">Download from Google Drive</a></p>
+<h3 class="toc-header" id="proceedings"><a href="#proceedings" class="toc-anchor">¶</a> Proceedings</h3>
+<ol>
+<li>Get a copy of the <code>system.gaiamobile.org</code> application's folder from the system:</li>
+</ol>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">adb pull /system/b2g/webapps/system.gaiamobile.org
+</code></pre>
+<ol start="2">
+<li>
+<p>Drag the three downloaded js files to the internal js folder of the <code>application.zip</code> file.  If you are curious to know what changes between the three existing files and the modified ones, you can use the <a class="is-external-link" href="https://www.diffchecker.com/">https://www.diffchecker.com/</a> website, or just read from the official <a class="is-external-link" href="https://gitlab.com/project-pris/system/-/tree/master/src/system/b2g/webapps/system.gaiamobile.org/src/js">GerdaOS repository</a>.</p>
+</li>
+<li>
+<p>Push the app and its folder on the data partition, exactly in <code>/data/local/webapps</code> using a <a class="is-internal-link is-valid-page" href="/root/temporary-root">temporary root access</a>:</p>
+</li>
+</ol>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">adb push system.gaiamobile.org /data/local/webapps
+</code></pre>
+<ol start="4">
+<li>Get the <code>webapps.json</code> file:</li>
+</ol>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">adb pull /data/local/webapps/webapps.json
+</code></pre>
+<p>And change the value of the <code>system.gaiamobile.org</code> app</p>
+<ul>
+<li><code>"basePath": "/system/b2g/webapps",</code></li>
+</ul>
+<p>in this way</p>
+<ul>
+<li><code>"basePath": "/data/local/webapps",</code></li>
+</ul>
+<p>Use the <a class="is-external-link" href="https://jsonlint.com/?code=">JSONLint</a>  website to verify that the format is correct for any json file you want to modify.</p>
+<ol start="5">
+<li>Afther this change push the <code>webapps.json</code> file in its place and reboot the phone:</li>
+</ol>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">adb push webapps.json /data/local/webapps/
+adb reboot
+</code></pre>
+<p>After rebooting you will be able to take screenshots just like on GerdaOS, and in addition you will be able to close apps or minimize them on your liking... and an amazing Task Manager function is also available with this mod (<a class="is-external-link" href="https://youtu.be/pSR0-fe5Klo">video</a>):</p>
+<ul>
+<li>
+<p>switch between the apps opened with the left/right buttons.</p>
+</li>
+<li>
+<p>close the app by pushing the "up" button.</p>
+</li>
+</ul>
+<p>All these changes will be restored after a factory reset or after the update.</p>
+
+</body>
+</html>

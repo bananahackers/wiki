@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Minifying Javscript, CSS and HTML files</title>
+<meta name="description" content="A brief guide on minifying files of web applications">
+<meta name="wikijs:path" content="minifying-files">
+<meta name="wikijs:id" content="110">
+</head>
+<body>
+<p>For minifying Javascript, CSS and/or HTML files to optimize and compress them so that loading or launching them become faster you can use various offline or online tools available.</p>
+<p>If you already have NodeJS installed, you can simply install <a class="is-external-link" href="https://www.npmjs.com/package/uglify-js">uglify-js</a> and use it to minify any Javascript file:</p>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">npm i uglify-js -g
+npx uglifyjs input.js -c -m -o output.js
+</code></pre>
+<p>This is the prefered method if you want to do a lot of minifying(i.e. because you are a developer or because you want to do a lot of customizations on your KaiOS device web apps).</p>
+<p>As for online tools, just search for "javascript minifier"(Bonus: DuckDuckGo has a builtin one once you search this!)</p>
+
+</body>
+</html>

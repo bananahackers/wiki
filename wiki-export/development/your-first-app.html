@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your first app</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="development/your-first-app">
+<meta name="wikijs:id" content="6">
+</head>
+<body>
+<p>In this page I will try to explain in an extremely basic form the functions of the<br>
+components of an application for KaiOS / Firefox OS:</p><div>
+</div><ul>
+<li>
+<p><strong>KaiOS is based on Firefox OS</strong> and as such <strong>it supports applications in HTML,<br>
+JavaScript, and CSS. Just like the current webpages</strong> that we have get used to using on a daily<br>
+basis. We can see in certain respects KaiOS as a browser transformed into an operating system.</p>
+</li>
+<li>
+<p>The name <strong>Boot2Gecko</strong> or <strong>B2G</strong> suggests that in fact the engine is<br>
+<a class="is-external-link" href="https://en.wikipedia.org/wiki/Gecko_(software)">Gekco</a> used in all versions of Firefox<br>
+prior to 57. When you open Settings app and look in the "tab" more information, you can see<br>
+<strong>the platform is 48.0a2</strong>. This confirms the hypothesis that in reality it is a browser,<br>
+<strong>Firefox 48</strong>, as also suggested by certain webpages that we explore, <strong>identifying ourselves<br>
+with the Mozilla's browser</strong>.</p>
+</li>
+</ul><div>
+</div><p>Having said that we can assume that the applications we are using are nothing more than the<br>
+tabs of the navigation of a normal browser. This also makes us understand that any website<br>
+can become a webapp. So being able to move a website offline on your device makes it a full<br>
+fledged webapp.</p><div>
+</div><h2 class="toc-header" id="the-structure-of-a-kaios-app"><a href="#the-structure-of-a-kaios-app" class="toc-anchor">¶</a> The structure of a KaiOS app</h2><div>
+</div><ul>
+<li>
+<p>The <strong>HTML</strong> file is the central nervous system of an application. In it all elements that<br>
+are part of that page are connected. In other words, all elements which make<br>
+parameter, <strong><code>launch_path</code></strong> which requires an HTML file(usually named <code>index.html</code>) in the<br>
+specified path (usually in the main folder/directory) and in which the functions and calls<br>
+to the individual components of the application are indexed. Using this rule you know how<br>
+to start with the structure.</p>
+</li>
+<li>
+<p><strong>CSS</strong> lists the styles and the rendering of the page and its verious HTML elements that<br>
+will be displayed to the final user. Basically it is the GUI of the application and sometimes<br>
+is not needed for more simple and basic applications(it can be replaced from pictures).</p>
+</li>
+<li>
+<p><strong>Javascript</strong> or <strong>JS</strong> is practically the musculoskeletal system of the application, and<br>
+is used to make all elements move according to the instructions provided inside them. It really<br>
+is the workforce of the application.</p>
+</li>
+<li>
+<p>The <strong>Manifest</strong> is the heart and lymphatic system of the application. It contains instructions<br>
+for moving the whole structure of the "webpage". Without it the application has no "life".</p>
+</li>
+</ul><div>
+</div><h2 class="toc-header" id="about-the-manifestwebapp-file"><a href="#about-the-manifestwebapp-file" class="toc-anchor">¶</a> About the manifest.webapp file</h2><div>
+</div><h3 class="toc-header" id="what-are-the-permissions-in-manifest"><a href="#what-are-the-permissions-in-manifest" class="toc-anchor">¶</a> What are the permissions in manifest</h3><div>
+</div><p>The <strong>permissions</strong> field in the <a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Archive/B2G_OS/Firefox_OS_apps/Building_apps_for_Firefox_OS/Manifest">app manifest</a><br>
+controls the app's access to various sensitive APIs on the device(sometimes called <a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Web/API">Web APIs</a>).<br>
+Apps based on the permissions they have are in 3 groups:</p><div>
+</div><ul>
+<li>
+<p><strong>Web apps</strong>: These only have a basic level of permissions and don't have access to privileged<br>
+or internal APIs.</p>
+</li>
+<li>
+<p><strong>Privileged apps</strong>: These have all permissions of web apps and more.<br>
+<a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Archive/Mozilla/Marketplace/Options/Hosted_apps">Hosted apps</a><br>
+can't be privileged apps and they must be <a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Archive/Mozilla/Marketplace/Options/Packaged_apps">packaged apps</a>.</p>
+</li>
+<li>
+<p><strong>Internal (certified) apps</strong>: These have all permissions of privileged and web apps plus more.<br>
+Certified/internal apps can only be installed on a device by Mozilla or a device vendor;<br>
+not third party developers.</p>
+</li>
+</ul><div>
+</div><p>For more information on app types, see <a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Archive/Mozilla/Marketplace/Options/Packaged_apps#Types_of_packaged_apps">Types of packaged apps</a><br>
+(source <a class="is-external-link" href="http://developer.mozilla.org/">http://developer.mozilla.org/</a>)</p><div>
+</div><h3 class="toc-header" id="difference-between-hosted-and-offline-or-packaged-app"><a href="#difference-between-hosted-and-offline-or-packaged-app" class="toc-anchor">¶</a> Difference between "hosted" and "offline" or "packaged app"</h3><div>
+</div><p>As we have seen, to start an offline app we have to set an HTML file in <code>launch_path</code>.<br>
+To start an hosted app it's sufficient the <code>manifest.webapp</code>file, in wich you have to<br>
+replace the <code>launch_path</code> line with a <code>start_url</code>, that requires the link of the website<br>
+(<strong>EXAMPLE1</strong>).</p><div>
+</div><p>That said, this idea that I suggested to you should guarantee more courage to those<br>
+who want to start at a more advanced level for the first time, which is the compilation<br>
+of the aforementioned files (for the OmniSD zip package format take a look to the<br>
+<strong>EXAMPLES 2 and 3</strong> at the end of this page).</p><div>
+</div><p>Related video: <a class="is-external-link" href="https://youtu.be/NlGlam9edgQ">https://youtu.be/NlGlam9edgQ</a></p><div>
+</div><h2 class="toc-header" id="best-sources-where-you-can-learn-about-app-development"><a href="#best-sources-where-you-can-learn-about-app-development" class="toc-anchor">¶</a> Best sources where you can learn about app development</h2><div>
+</div><ul>
+<li><a class="is-external-link" href="http://www.w3schools.com">http://www.w3schools.com</a></li>
+<li><a class="is-external-link" href="http://developer.kaiostech.com">http://developer.kaiostech.com</a></li>
+<li><a class="is-external-link" href="http://developer.mozilla.org">http://developer.mozilla.org</a></li>
+</ul><div>
+</div><h2 class="toc-header" id="the-app-format-accepted-by-omnisd"><a href="#the-app-format-accepted-by-omnisd" class="toc-anchor">¶</a> The app format accepted by OmniSD</h2><div>
+</div><p>OmniSD accepts app packages in the ZIP format. An archive must contain three files:</p><div>
+</div><ul>
+<li><code>application.zip</code>: The file with the actual WebIDE compatible KaiOS/FFOS app.</li>
+<li><code>metadata.json</code>: This file should be in the following format:</li>
+</ul><div>
+</div><pre class="prismjs line-numbers"><code class="language-json">{
+    "version": 1,
+    "manifestURL": "app://[your_app_id_here]/manifest.webapp"
+}
+</code></pre><div>
+</div><p>where <code>[your_app_id]</code> has to be replaced with the actual <code>ID</code> (origin) of your app registered<br>
+in the manifest, and <code>manifest.webapp</code> has to be renamed if it is called differently in<br>
+application.zip archive. The version number  <code>"version": 1,</code> must be always <code>1</code>.</p><div>
+</div><p>Other than that, the application structure in application.zip must<br>
+match the general KaiOS and Firefox OS app structure.</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-">── myapp.zip
+    ├── application.zip
+    │&nbsp;&nbsp; ├── index.html
+    │&nbsp;&nbsp; └── manifest.webapp
+    └── metadata.json
+</code></pre><div>
+</div><p><strong>See <a class="is-external-link" href="http://developer.kaiostech.com">http://developer.kaiostech.com</a> for more details.</strong></p><div>
+</div><p>Related video: <a class="is-external-link" href="https://youtu.be/eTrcJh3Dt0A">https://youtu.be/eTrcJh3Dt0A</a></p><div>
+</div><p>Some models are ready to be downloaded and completed by you (you can find the<br>
+links that refer to video tutorials in the description):</p><div>
+</div><ol>
+<li>
+<p><strong>Example 1</strong>: <strong>Webwrapper</strong> or <strong>hosted app</strong>, simple, lightweight with cursor function<br>
+but not a complete app. It needs to work online. Here's a <a class="is-external-link" href="https://www.youtube.com/watch?v=1lc_fJROv8c">video tutorial</a><br>
+on how it works.</p>
+</li>
+<li>
+<p><strong>Example 2</strong>: <strong>Shortcut</strong>, this opens a website using the built in browser.<br>
+It includes a Javascript file (main.js) that will be called from the index.html file,<br>
+that is called from the "launch_path" of the manifest.webapp file. This is a basic<br>
+example to start learning about Javascript and starting to create an offline app.<br>
+A <a class="is-external-link" href="https://www.youtube.com/watch?v=Bz2cMrpRmiY">video tutorial</a>.</p>
+</li>
+<li>
+<p><strong>Example 3</strong>: <strong>Offline</strong>, This is a basic structure (empty enough!) to<br>
+complete with a complete app to make it work on OmniSD. A<br>
+<a class="is-external-link" href="https://www.youtube.com/results?search_query=how+to+compile+css+js+html">video tutorial</a>.</p>
+</li>
+</ol><div>
+</div>
+</body>
+</html>

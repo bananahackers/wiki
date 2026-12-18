@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Notifications</title>
+<meta name="description" content="Notify the user outside the app">
+<meta name="wikijs:path" content="development/device-api/notification">
+<meta name="wikijs:id" content="62">
+</head>
+<body>
+<p><a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Web/API/Notifications_API">Web Notifications</a> allow to notice the user outside the application.</p><div>
+</div><h2 class="toc-header" id="permissions"><a href="#permissions" class="toc-anchor">¶</a> Permissions</h2><div>
+</div><p>Need <code>desktop-notification</code> permission in <code>manifest.webapp</code>, which for an installed application will be <strong>allowed</strong> by default and doesn't need to request for current origin permission to display system notifications.</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-json">    "desktop-notification": {
+      "description": "Explain the user that you want to annoy him/her."
+    }
+</code></pre><div>
+</div><h2 class="toc-header" id="send-a-notification"><a href="#send-a-notification" class="toc-anchor">¶</a> Send a notification</h2><div>
+</div><p><a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Web/API/Notification">Notification</a> object accept a title and many other options. See <a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Web/API/Notification/Notification">constructor</a>.</p><div>
+</div><p>Simple example:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-js">if (Notification &amp;&amp; Notification.permission === 'granted') {
+  const title = "Hello World";
+  const body = "The quick brown fox jumps over the lazy dog";
+  const notification = new Notification(title, { body });
+  notification.addEventListener('click', () =&gt; {
+    notification.close();
+  });
+}
+</code></pre><div>
+</div><h2 class="toc-header" id="external-links"><a href="#external-links" class="toc-anchor">¶</a> External links</h2><div>
+</div><ul>
+<li><a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Web/API/Notifications_API/Using_the_Notifications_API">Using Notifications</a> on MDN.</li>
+</ul><div>
+</div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Repair everything using a Custom Recovery</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="backup/repair-everything">
+<meta name="wikijs:id" content="93">
+</head>
+<body>
+<blockquote class="is-info">
+<p>This guide was originally written <a class="is-external-link" href="https://sites.google.com/view/bananahackers/backup/repair-everything">here</a> and is likely written by Ivan-HC.</p>
+</blockquote><div>
+</div><blockquote class="is-warning">
+<p>At the time when the contents of this article was written, custom recovery was very new to KaiOS.... but as of now (2021) only a few devices has a Custom Recovery (Nokia 8110 4G and a few JioPhone Models). This is likely because Jailbreaking and Rooting(Temporary) no longer needed to modify system partitions because of new discoveries(aka Wallace Toolbox is now invented and does not need to modify partitions other than userdata and cache).... Though, with new restrictions in newer KaiOS versions we might see a comeback to custom recoveries to root our devices in the mere future.<br><br>If you actually broke everything and you need to repair your phone, a custom recovery may not be available. Instead please use your CPU/Chipset's Flash tool(<a class="is-internal-link is-valid-page" href="/development/edl">edl</a> for Qualcomm, <a class="is-external-link" href="https://spdflashtool.com/">SPD Tools</a> for Spreadtrum, <a class="is-external-link" href="https://spflashtool.com/">SPF Tools</a> for Mediatek and etc.) or use fastboot(if the device has it of course).</p>
+</blockquote><div>
+</div><p>An error that often occurs when you don't have a "pure" KaiOS device with clean and untouched partitions is <strong>the OTA update that returns an error in the form of a log.</strong></p><div>
+</div><p>Most of the time the error concerns a faulty partition like this in the picture. This is because the update package detects the integrity of the system, and often the error corresponds to a detection that does not meet expectations.<br>
+<img class="align-right" alt="hewo here's a picture of a broken system" src="https://cdn.discordapp.com/attachments/813030840526569472/866372925196075027/jSalekzFjnlXGX4kr0xs6SS1gaViNYUI_FgU2dNoYxe9RcLeXeG8_0-OB2a4R_come17cFk02_Ig105O1QY5KCKkG4iTZlF6_AiX.png"><br>
+As it's written on the internal licenses:</p><div>
+</div><p>"THIS SOFTWARE IS PROVIDED AS IS".</p><div>
+</div><p>Modifying the system to your liking interrupts the warranty, therefore the update interrupts its action in order not to further compromise the stability of the system and damages that may require user compensation.</p><div>
+</div><p>This is why it's so important to keep a copy of your clean partitions, and since there are some "backup partitions" in the structure (which generally contain the word "<code>bak</code>" in the name) it becomes even more difficult to make the device comply with the integrity standards dictated by the OTA update.</p><div>
+</div><p>For example, if the damaged partition is <code>/aboot</code> and we replace it, there may be a difference on the checksum when we try to update again, because in the meantime the <code>/aboot</code>bak will replace again <code>/aboot</code> with its own regenerated copy, just as it does <code>/system</code> with <code>/recovery</code>.</p><div>
+</div><blockquote class="is-info">
+<p>NOTE: using these commands we must be careful to distinguish the directory structure in a KaiOS system installed on one chipset compared to another chipset:<br>
+• <strong>Qualcomm and Mediatek</strong> are quite similar, their structure should be always <code>/dev/block/bootdevice/by-name</code><br>
+• <strong>Spreadtrum-based</strong> models have are structured like this, <code>/dev/block/platform/soc/by-name</code>.</p>
+</blockquote><div>
+</div><p>Our clean dumps, combined with the tools that massively restore the partitions, are enhanced by our ability to read the logs, which are stored in the cache.</p><div>
+</div><h2 class="toc-header" id="how-to-read-logs-that-are-stored-in-the-cache"><a href="#how-to-read-logs-that-are-stored-in-the-cache" class="toc-anchor">¶</a> How to read logs that are stored in the cache</h2><div>
+</div><p>You can read the logs in three ways:</p><div>
+</div><p>1.) From adb shell, as root, we can read the logs list with the following command:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-">ls /cache/recovery
+</code></pre><div>
+</div><p>Usually the errors are listed in the last_log file, you can read it in this way:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-">more /cache/recovery/last_log
+</code></pre><div>
+</div><p>2.) From Recovery Mode select "<code>view recovery logs</code>";</p><div>
+</div><p>3.) Copy the cache partition with this command, as root:</p><div>
+</div><ul>
+<li>On Qualcomm-based phones</li>
+</ul><div>
+</div><pre class="prismjs line-numbers"><code class="language-">dd if=/dev/block/bootdevice/by-name/cache of=/sdcard/cache.img bs=2048
+</code></pre><div>
+</div><ul>
+<li>On Spreadtrum-based phones</li>
+</ul><div>
+</div><pre class="prismjs line-numbers"><code class="language-">dd if=/dev/block/platform/soc/by-name/cache of=/sdcard/cache.img bs=2048
+</code></pre><div>
+</div><h2 class="toc-header" id="how-to-replace-the-recovery"><a href="#how-to-replace-the-recovery" class="toc-anchor">¶</a> How to replace the Recovery</h2><div>
+</div><p>The use of a Custom Recovery is important to speed up the backup and restore operations, wherever and whenever you want, so before you read about our tools you must know:</p><div>
+</div><p>1.) how to get a copy of the recovery;</p><div>
+</div><p>2.) how to made a custom recovery for your device (because they can be different);</p><div>
+</div><p>3.) how to replace it temporarily;</p><div>
+</div><p>4.) above all you need to know why it is necessary to replace it only temporarily!</p><div>
+</div><blockquote class="is-info">
+<p>NOTE: the use of a Recovery with ADB root is recommended!</p>
+</blockquote><div>
+</div><h2 class="toc-header" id="restore-partitions"><a href="#restore-partitions" class="toc-anchor">¶</a> Restore partitions</h2><div>
+</div><p>With the two attached files you can restore the partition.</p><div>
+</div><p><a class="is-asset-link" href="/4bash.zip">4bash.zip</a><br>
+<a class="is-asset-link" href="/bash4zip.sh">bash4zip.sh</a></p><div>
+</div><ol>
+<li>Copy "clean" partitions to the sd card of your phone</li>
+<li>Edit the paths in the file: <a class="is-external-link" href="http://bash4zip.sh">bash4zip.sh</a></li>
+<li>copy at here attached files to your sd card</li>
+<li>put your phone in recovery mode</li>
+<li>run the file 4bash.zip</li>
+</ol><div>
+</div>
+</body>
+</html>

@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Customize shortcuts and enable the Silent Mode</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="Customizations/customize-shortucts">
+<meta name="wikijs:id" content="48">
+</head>
+<body>
+<h2 class="toc-header" id="how-to-customize-shortcuts"><a href="#how-to-customize-shortcuts" class="toc-anchor">¶</a> How to customize shortcuts</h2><div>
+</div><blockquote class="is-info">
+<p><a class="is-external-link" href="https://groups.google.com/forum/#!topic/bananahackers/tvWQvrteplY%5B1-25%5D">By Sylvain BLOT</a> and improved by Vivek... a big thanks to <a class="is-external-link" href="https://www.youtube.com/channel/UCqaDC73aEkfR02v3hbYvMBQ">Mathero11 from YouTube for their tutorial</a></p>
+</blockquote><div>
+</div><blockquote class="is-success">
+<p>This hack is safe meaning no changes are made to <code>/system</code> partition and changes are reverted back after factory reset or after an OTA update</p>
+</blockquote><div>
+</div><p>This was tested on a Nokia 8110 4G with the old launcher version:</p><div>
+</div><ol>
+<li>Get a copy of the launcher application's folder from the system:</li>
+</ol><div>
+</div><p><code>adb pull /system/b2g/webapps/launcher.gaiamobile.org</code></p><div>
+</div><ol start="2">
+<li>extract the application.zip, open the<br>
+<code>/dist/app.bundle.js</code> file and use a website like <a class="is-external-link" href="https://beautifier.io/">Beautifier</a> to read in a more detailed way<br>
+the content of the js file. After line 4200 (at least on Nokia 8110) you<br>
+should find something like this:</li>
+</ol><div>
+</div><pre class="prismjs line-numbers"><code class="language-json">{
+name: "volume",
+icon: "sound-max",
+isShortcut: !0,
+title: "volume",
+order: {
+portrait: 1,
+landscape: 1
+},
+click: function(t) {
+return e.volumeManagerTimer ? void("ArrowUp" !== t &amp;&amp; "ArrowDown" !== t || (e.enterVolumeManagerMode(), navigator.volumeManager["request" + t.slice(5)]())) : (e.enterVolumeManagerMode(), void navigator.volumeManager.requestShow())
+}
+}, {
+name: "brightness",
+icon: "brightness",
+isShortcut: !0,
+title: "brightness",
+subtitle: "percentage-number",
+order: {
+portrait: 2,
+landscape: 2
+},
+cskType: "toggle",
+click: e.toggleBrightness.bind(e)
+}, {
+name: "flashlight",
+icon: "flashlight-on",
+iconInactived: "flashlight-off",
+title: "flashlight",
+removed: !0,
+order: {
+portrait: 4,
+landscape: 3
+},
+cskType: "toggle",
+click: v.default.toggle.bind(v.default)
+}, {
+name: "camera",
+icon: "camera",
+isShortcut: !0,
+title: "camera",
+order: {
+portrait: 7,
+landscape: 6
+},
+cskType: "launch",
+click: function() {
+y.default.launch("manifestURL", "app://camera.gaiamobile.org/manifest.webapp")
+}
+}, {
+name: "store",
+icon: "calculator",
+isShortcut: !0,
+title: "calculator",
+order: {
+portrait: 5,
+landscape: -1
+},
+cskType: "launch",
+click: function() {
+y.default.launch("manifestURL", "app://calculator.gaiamobile.org/manifest.webapp")
+}
+}, {
+name: "settings",
+icon: "settings",
+isShortcut: !0,
+title: "settings",
+order: {
+portrait: 8,
+landscape: 7
+},
+cskType: "launch",
+click: function() {
+y.default.launch("manifestURL", "app://settings.gaiamobile.org/manifest.webapp")
+}
+}, {
+name: "wifi",
+icon: "wifi-32px",
+iconInactived: "wifi-off-32px",
+title: "wifi",
+observerSetting: "wifi.enabled",
+removed: !0,
+order: {
+portrait: 0,
+landscape: 0
+},
+cskType: "toggle"
+}, {
+name: "network",
+icon: "network-activity",
+iconInactived: "network-activity-off",
+title: "cellular-data",
+observerSetting: "ril.data.enabled",
+order: {
+portrait: 3,
+landscape: 4
+},
+cskType: "toggle"
+}, {
+name: "bluetooth",
+icon: "bluetooth-32px",
+iconInactived: "bluetooth-off-32px",
+title: "bluetooth",
+removed: !0,
+observerSetting: "bluetooth.enabled",
+order: {
+portrait: 6,
+landscape: 5
+},
+cskType: "toggle"
+}
+</code></pre><div>
+</div><p>You have to edit this, for example (as suggested from our friend*<br>
+<a class="is-external-link" href="https://www.youtube.com/channel/UCqaDC73aEkfR02v3hbYvMBQ">Mathero11 on Youtube</a>), to replace Bluetooth with GPS and Airplane mode with<br>
+Vibration on Nokia 8110:</p><div>
+</div><ul>
+<li>For Geolocation:</li>
+</ul><div>
+</div><pre class="prismjs line-numbers"><code class="language-json">name: "geolocation",
+icon: "route",
+iconInactived: "location",
+title: "gps",
+observerSetting: "geolocation.enabled",
+order: {
+portrait: 6,
+landscape: 5
+},
+cskType: "toggle"
+</code></pre><div>
+</div><ul>
+<li>For Vibration:</li>
+</ul><div>
+</div><pre class="prismjs line-numbers"><code class="language-json">name: "vibration",
+icon: "vibrate-32px",
+iconInactived: "mute-32px",
+title: "vibrate",
+observerSetting: "vibration.enabled",
+order: {
+portrait: 8,
+landscape: 7
+},
+cskType: "toggle"
+</code></pre><div>
+</div><ul>
+<li>and find flashlight, if useless, because by holding FORWARD in the homescreen it will also enabled:</li>
+</ul><div>
+</div><pre class="prismjs line-numbers"><code class="language-json">name: "airplane-mode",
+icon: "airplane-mode",
+iconInactived: "airplane-mode-off",
+title: "airplane-mode",
+observerSetting: "airplaneMode.enabled",
+//removed: !0, this was flashlight
+order: {
+portrait: 4,
+landscape: 3
+},
+cskType: "toggle",
+//click: v.default.toggle.bind(v.default)
+</code></pre><div>
+</div><ul>
+<li>For USB tethering (suggested by Aronno on Discord):</li>
+</ul><div>
+</div><pre class="prismjs line-numbers"><code class="language-json">name: "tethering-usb",
+icon: "usb",
+iconInactived: "usb",
+title: "usb-tethering",
+observerSetting: "tethering.usb.enabled",
+order: {
+portrait: 5,
+landscape: -1
+},
+cskType: "toggle"
+add locale: {"$i":"usb-tethering","$v":"USB tethering"},
+</code></pre><div>
+</div><p><img alt="customized-shortcut-menu.png" src="/customized-shortcut-menu.png"></p><div>
+</div><p>To add the new created names you've to edit your locales language, for<br>
+example, in case this you use Dutch the file is nl.json, for Italy is<br>
+it.json, and so on. The locales files are located in <code>/locales-obj/(your language).json</code> of the Launcher's app. In my case of nl.json, open a<br>
+text editor (Notepad++ on Windows, any editor on Linux), then find the<br>
+line <code>{"$i":"airplane-mode","$v":</code></p><div>
+</div><p>Now take a note at the begin of the bracket <code>{</code> to the end of the bracket <code>}</code> including the comma, in my case this is:<br>
+<code>{\$i:airplane-mode,\$v:Vliegtuigmodus},</code> then create two new options (change <code>"Trillen"</code> to your language for <code>"vibrate"</code>, in Dutch), then:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-javascript">{"$i":"vibrate","$v":"Trillen"},
+{"$i":"gps","$v":"GPS"},
+</code></pre><div>
+</div><p>then we place them like this:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-javascript">{"$i":"airplane-mode","$v":"Vliegtuigmodus"},
+{"$i":"vibrate","$v":"Trillen"},{"$i":"gps","$v":"GPS"},
+</code></pre><div>
+</div><blockquote class="is-success">
+<p>To better understand all this, just watch this video:  <a class="is-external-link" href="https://youtu.be/FK_EJa_iSho">https://youtu.be/FK_EJa_iSho</a></p>
+</blockquote><div>
+</div><p>This was only an example, you can set the path of any application you need on the launcher menu.</p><div>
+</div><ol start="3">
+<li>Push the app and its folder on the data partition, exactly in <code>/data/local/webapps</code> with a <a class="is-internal-link is-valid-page" href="/root/temporary-root">temporary root access</a>:</li>
+</ol><div>
+</div><p><code>adb push launcher.gaiamobile.org /data/local/webapps</code></p><div>
+</div><ol start="4">
+<li>Get the <code>webapps.json</code> file: <code>adb pull /data/local/webapps/webapps.json</code></li>
+</ol><div>
+</div><p>And change the value of the <code>launcher.gaiamobile.org</code> app</p><div>
+</div><ul>
+<li><code>"basePath": "/system/b2g/webapps",</code></li>
+</ul><div>
+</div><p>in this way</p><div>
+</div><ul>
+<li><code>"basePath": "/data/local/webapps",</code></li>
+</ul><div>
+</div><p>Use the <a class="is-external-link" href="https://jsonlint.com/?code=">JSONLint</a>  website to<br>
+verify that the format is correct for any json file you want to modify.</p><div>
+</div><ol start="5">
+<li>Afther this change push the webapps.json file in its place and<br>
+reboot the phone:</li>
+</ol><div>
+</div><pre class="prismjs line-numbers"><code class="language-">adb push webapps.json /data/local/webapps/
+adb reboot
+</code></pre><div>
+</div><p>After rebooting your launcher will be ready to "launch" your<br>
+favourite apps. All the changes will be restored after a factory reset or after the update.</p><div>
+</div><h2 class="toc-header" id="how-to-enable-the-silent-mode"><a href="#how-to-enable-the-silent-mode" class="toc-anchor">¶</a> How to enable the Silent Mode</h2><div>
+</div><blockquote class="is-info">
+<p>This guide is by <a class="is-external-link" href="https://groups.google.com/forum/?oldui=1#!topic/bananahackers/qDQF0kxya7c">Nokia Tips</a></p>
+</blockquote><div>
+</div><p>After enabling vibration shortcut (read above) come back here. This is what we are going to get at last:</p><div>
+</div><ul>
+<li>
+<p>Long press <kbd># </kbd>button = silent mode on</p>
+</li>
+<li>
+<p>Long press <kbd>#</kbd> button, then switch on vibration shortcut = vibrate only mode</p>
+</li>
+<li>
+<p>Long press <kbd>*</kbd> button = silent mode off</p>
+</li>
+</ul><div>
+</div><h3 class="toc-header" id="proceedings"><a href="#proceedings" class="toc-anchor">¶</a> Proceedings</h3><div>
+</div><ol>
+<li>Get a copy of the <code>system.gaiamobile.org</code> application's folder from the system:</li>
+</ol><div>
+</div><pre class="prismjs line-numbers"><code class="language-">adb pull /system/b2g/webapps/
+system.gaiamobile.org
+</code></pre><div>
+</div><ol start="2">
+<li>
+<p>Open the <code>/js/sound_manager.js</code> file in the application.zip using a text editor. Use a website like <a class="is-external-link" href="http://beautifier.io">beautifier.io</a> to read javascript in a more understandable format.</p>
+</li>
+<li>
+<p>Search for "hash", you will see this line:</p>
+</li>
+</ol><div>
+</div><pre class="prismjs line-numbers"><code class="language-javascript">window.addEventListener('holdhash', this);
+</code></pre><div>
+</div><p>add this new line below it:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-">window.addEventListener('holdstar', this);
+</code></pre><div>
+</div><ol start="4">
+<li>continue the search, you will see this:</li>
+</ol><div>
+</div><pre class="prismjs line-numbers"><code class="language-javascript">case 'holdhash':
+</code></pre><div>
+</div><p>below it you will see this:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-javascript">this.toggleVibrate();
+</code></pre><div>
+</div><p>change <code>this.toggleVibrate();</code> like this:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-javascript">this.enterSilentMode('notification');
+</code></pre><div>
+</div><ol start="5">
+<li>Now just copy these lines from <code>case 'holdhash':</code> to <code>break;</code> and paste those lines just below <code>break;</code></li>
+</ol><div>
+</div><p>It will be look like this:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-javascript">case 'holdhash':
+    if (Service.query('getTopMostWindow').isHomescreen &amp;&amp; Service.query('getTopMostUI').name === 'AppWindowManager' &amp;&amp; document.activeElement.tagName.toLowerCase() === 'iframe') {
+    this.enterSilentMode('notification');
+    }
+    break;
+</code></pre><div>
+</div><p>now change holdhash to <code>case 'holdstar':</code> and change<br>
+<code>this.enterSilentMode('notification');</code> as like:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-javascript">this.leaveSilentMode('notification');
+</code></pre><div>
+</div><p><strong>Check attached images if you have confusion.</strong></p><div>
+</div><p><img class="align-center" alt="enable-silent-mode-pic-1.png" src="/enable-silent-mode-pic-1.png"></p><div>
+</div><p><img class="align-center" alt="enable-silent-mode-pic-2.png" src="/enable-silent-mode-pic-2.png"></p><div>
+</div><ol start="6">
+<li>Push the app and its folder on the data partition, exactly in<br>
+<code>/data/local/webapps</code> using a <a class="is-internal-link is-valid-page" href="/root/temporary-root">temporary root access</a>:</li>
+</ol><div>
+</div><p><code>adb push system.gaiamobile.org /data/local/webapps</code></p><div>
+</div><ol start="7">
+<li>Get the <code>webapps.json</code> file:</li>
+</ol><div>
+</div><p><code>adb pull /data/local/webapps/webapps.json</code></p><div>
+</div><p>And change the value of the <code>system.gaiamobile.org</code> app</p><div>
+</div><ul>
+<li><code>"basePath": "/system/b2g/webapps",</code></li>
+</ul><div>
+</div><p>in this way</p><div>
+</div><ul>
+<li><code>"basePath": "/data/local/webapps",</code></li>
+</ul><div>
+</div><ol start="8">
+<li>After this change push the webapps.json file in its place and<br>
+reboot the phone:</li>
+</ol><div>
+</div><pre class="prismjs line-numbers"><code class="language-">adb push webapps.json /data/local/webapps/
+adb reboot
+</code></pre><div>
+</div>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Connecting to a proxy server</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="guides/connecting-to-a-proxy-server">
+<meta name="wikijs:id" content="144">
+</head>
+<body>
+<p>KaiOS has basic support for setting up connection to a proxy server, but there's no user interface to do so on the phone itself; you must modify some Device Preferences flags by hand. Before you start, make sure you have <a class="is-internal-link is-valid-page" href="/devices">a debug-enabled KaiOS 2.5 phone</a> with debugging mode turned on, and that you have set up <a class="is-internal-link is-valid-page" href="/development/webide">ADB and WebIDE</a>.</p>
+<h2 class="toc-header" id="for-browser-app-only-systemgaiamobileorg"><a href="#for-browser-app-only-systemgaiamobileorg" class="toc-anchor">¶</a> For Browser app only (<code>system.gaiamobile.org</code>)</h2>
+<p>Connect your phone to WebIDE if you haven't done so, and sideload <a class="is-external-link" href="https://gitlab.com/suborg/crosstweak">CrossTweak</a> or <a class="is-external-link" href="https://gitlab.com/suborg/wallace-toolbox">Wallace Toolbox</a>. In the main menu, press 8 to configure the host address and port number, which the app will validate for you. Press 7 to turn the connection on or off.</p>
+<p>Alternatively, open Device Preferences in the right sidebar, and search for these keys. If they don't exist, create them with the appropriate types:</p>
+<div class="table-container"><table>
+<thead>
+<tr>
+<th>name</th>
+<th>type</th>
+<th>default</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>network.proxy.browsing.enabled</code></td>
+<td>Boolean</td>
+<td>N/A</td>
+<td>Turn proxy connection on or off</td>
+</tr>
+<tr>
+<td><code>network.proxy.browsing.host</code></td>
+<td>String</td>
+<td>N/A</td>
+<td>Host address of the proxy server, e.g. <code>192.168.1.25</code></td>
+</tr>
+<tr>
+<td><code>network.proxy.browsing.port</code></td>
+<td>Integer</td>
+<td>N/A</td>
+<td>Port number of the proxy server, e.g. <code>8080</code></td>
+</tr>
+<tr>
+<td><code>network.proxy.browsing.app_origins</code></td>
+<td>String</td>
+<td><code>app://system.gaiamobile.org</code></td>
+<td>Config which apps can use this proxy; <code>app</code> URIs are separated by commas</td>
+</tr>
+</tbody>
+</table></div>
+<p>A proxy connection should start up immediately without you having to reboot your phone.</p>
+<h2 class="toc-header" id="for-all-apps-system-wide"><a href="#for-all-apps-system-wide" class="toc-anchor">¶</a> For all apps (system-wide)</h2>
+<p>Open Device Preferences in the right sidebar, search and fill in these keys:</p>
+<div class="table-container"><table>
+<thead>
+<tr>
+<th>name</th>
+<th>type</th>
+<th>default</th>
+<th>description</th>
+<th>ref</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>network.proxy.(protocol)</code></td>
+<td>String</td>
+<td>""</td>
+<td>Host address of the proxy server, e.g. <code>192.168.1.25</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>network.proxy.(protocol)_port</code></td>
+<td>Integer</td>
+<td>0</td>
+<td>Port number of the proxy server, e.g. <code>8080</code></td>
+<td><a class="is-external-link" href="https://kb.mozillazine.org/Network.proxy.(protocol)_port">a</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>On KaiOS, protocol can be either <code>http</code>, <code>ftp</code>, <code>socks</code> or <code>ssl</code>. When I used <code>mitmproxy</code> to monitor the Internet traffic over SOCKS5, I set <code>network.proxy.socks</code> to my computer's IPv4 address on the local network, and <code>network.proxy.socks_port</code> to whatever port <code>mitmproxy</code> opened, 8080 by default.</p>
+<p>Once you're done, reboot the phone (or restart B2G by doing a Deep Memory Cleaning) for the changes to take effect.</p>
+<h2 class="toc-header" id="configuration"><a href="#configuration" class="toc-anchor">¶</a> Configuration</h2>
+<h3 class="toc-header" id="domain-whitelist"><a href="#domain-whitelist" class="toc-anchor">¶</a> Domain whitelist</h3>
+<div class="table-container"><table>
+<thead>
+<tr>
+<th>name</th>
+<th>type</th>
+<th>default</th>
+<th>description</th>
+<th>ref</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>network.proxy.no_proxies_on</code></td>
+<td>String</td>
+<td><code>localhost, 127.0.0.1</code></td>
+<td>Domains and addresses to connect directly instead of through proxy; separated by commas</td>
+<td><a class="is-external-link" href="https://kb.mozillazine.org/Network.proxy.no_proxies_on">b</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="toc-header" id="automatic-proxy-configuration"><a href="#automatic-proxy-configuration" class="toc-anchor">¶</a> Automatic proxy configuration</h3>
+<div class="table-container"><table>
+<thead>
+<tr>
+<th>name</th>
+<th>type</th>
+<th>default</th>
+<th>description</th>
+<th>ref</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>network.proxy.type</code></td>
+<td>Integer</td>
+<td>2</td>
+<td>0: no proxy<br>1: manual proxy configuration<br>2: automatic proxy configuration<br>4: auto-detect proxy settings<br>5: use system proxy settings</td>
+<td><a class="is-external-link" href="https://kb.mozillazine.org/Network.proxy.type">c</a></td>
+</tr>
+<tr>
+<td><code>network.proxy.autoconfig_url</code></td>
+<td>String</td>
+<td><em>(see below)</em></td>
+<td>Points to a central PAC file which you can use to flexibly set up proxy or administer proxy settings for a network or organization</td>
+<td><a class="is-external-link" href="https://kb.mozillazine.org/Network.proxy.autoconfig_url">d</a></td>
+</tr>
+</tbody>
+</table></div>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">data:text/plain,function FindProxyForURL(url, host) { if (shExpMatch(host, 'localhost') \|\| shExpMatch(host, '127.0.0.1')) { return 'DIRECT'; } return 'DIRECT'; }
+</code></pre>
+
+</body>
+</html>

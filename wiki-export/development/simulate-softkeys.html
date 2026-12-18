@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Simulate SoftKeys for use on Desktop</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="development/simulate-softkeys">
+<meta name="wikijs:id" content="102">
+</head>
+<body>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-JS">// Code Snippet for simulating SoftKeys (LSK, RSK) by using Ctrl+ArrowKey
+
+function softkey(e) {
+    const { target, key, bubbles, cancelable, repeat, type } = e;
+    if (!/Left|Right/.test(key) || !key.startsWith("Arrow") || !e.ctrlKey) return;
+    e.stopImmediatePropagation();
+    e.stopPropagation();
+    e.preventDefault();
+    target.dispatchEvent(new KeyboardEvent(type, { key: "Soft" + key.slice(5), bubbles, cancelable, repeat }));
+}
+
+document.addEventListener("keyup", softkey, true);
+document.addEventListener("keydown", softkey, true);
+</code></pre>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-JS">// this is basically the same thing as above, but we modify the KeyboardEvent prototype instead of binding events
+
+const KeyboardEvent_key_property = Object.getOwnPropertyDescriptor(KeyboardEvent.prototype, "key");
+Object.defineProperty(KeyboardEvent.prototype, "key", {
+    enumerable: true,
+    configurable: true,
+    get() {
+        const evt_key = KeyboardEvent_key_property.get.call(this);
+        if (
+            this.ctrlKey &amp;&amp;
+            evt_key.startsWith("Arrow") &amp;&amp;
+            (evt_key.endsWith("Left") || evt_key.endsWith("Right"))
+        ) {
+            return "Soft" + evt_key.slice(5);
+        }
+
+        return evt_key;
+    },
+});
+</code></pre>
+
+</body>
+</html>

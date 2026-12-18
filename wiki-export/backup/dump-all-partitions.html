@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>backup</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="backup/dump-all-partitions">
+<meta name="wikijs:id" content="105">
+</head>
+<body>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-BASH">dump_all()
+{
+
+   mkdir -p /sdcard/dumps
+
+   for P in $(ls /dev/block/bootdevice/by-name/);
+   do
+      echo "-- dumping $P"
+      busybox dd if=/dev/block/bootdevice/by-name/$P of=/sdcard/dumps/$(basename $P).img
+   done;
+}
+</code></pre>
+
+</body>
+</html>

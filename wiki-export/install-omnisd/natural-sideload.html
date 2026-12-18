@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Natural sideload</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="install-omnisd/natural-sideload">
+<meta name="wikijs:id" content="33">
+</head>
+<body>
+<hr><div>
+</div><h2 class="toc-header" id="title-natural-sideload"><a href="#title-natural-sideload" class="toc-anchor">¶</a> title: Natural Sideload</h2><div>
+</div><h2 class="toc-header" id="install-apps-normally-using-adb-and-devtools"><a href="#install-apps-normally-using-adb-and-devtools" class="toc-anchor">¶</a> Install apps normally using ADB and DevTools</h2><div>
+</div><h3 class="toc-header" id="requirements-for-the-installation-of-any-appliaction-on-kaios"><a href="#requirements-for-the-installation-of-any-appliaction-on-kaios" class="toc-anchor">¶</a> Requirements for the installation of any appliaction on KaiOS</h3><div>
+</div><ol>
+<li><a class="is-internal-link is-invalid-page" href="/docs/development/debug-mode">Debug mode</a>, your <a class="is-internal-link is-invalid-page" href="/docs/devices/">device</a><br>
+must be able to do this. Normally it is sufficient to dial the debug code<br>
+<code>*#*#33284#*#*</code>, while on some devices (in addition) it is to open a menu using<br>
+the code <code>*#*#0574#*#*</code> and from there enable the USB<br>
+debugging.</li>
+<li><a class="is-internal-link is-invalid-page" href="/docs/development/adb">ADB (Android Debug Bridge)</a>, a versatile command-line<br>
+tool that allows you to communicate with a device and that facilitates a variety<br>
+of device actions.</li>
+<li><a class="is-internal-link is-invalid-page" href="/docs/development/webide">WebIDE</a>, the most common and complete of development<br>
+tools. Choose an old version of Firefox (59 or earlier) or Pale Moon<br>
+(28.6.1 or earlier), or use the official Kaios emulator (KaiOSRT).<br>
+Alternatively you can use other command line development tools<br>
+like <a class="is-external-link" href="https://gitlab.com/suborg/gdeploy">Gdeploy</a>, that uses NodeJS,<br>
+or <a class="is-external-link" href="https://github.com/jkelol111/make-kaios-install">XPCshell</a>.</li>
+</ol><div>
+</div><h3 class="toc-header" id="how-to-install-applications-using-webide"><a href="#how-to-install-applications-using-webide" class="toc-anchor">¶</a> How to install applications using WebIDE</h3><div>
+</div><ol>
+<li>Enable the debug mode on your device.</li>
+<li>Connect the device to the PC using a USB cable.</li>
+<li>Open WebIDE and connect to the "Remote runtime" (this should work on the<br>
+official Kaiostr emulator), if not seen, start the<br>
+<code>adb forward tcp:6000 localfilesystem:/data/local/debugger-socket</code> command and<br>
+click again on "Remote runtime". If an error message about build date mismatch<br>
+appears, you can safely ignore it. If the connection doesn't work, try<br>
+rebooting the phone, running the <code>adb forward</code> command and connecting again.</li>
+<li>Select the application's folder in the "Open packaged app" button of WebIDE.</li>
+<li>With the triangular "Play button" at the top center of WebIDE, the app will<br>
+be installed on your phone.</li>
+</ol><div>
+</div><p>Related Video: <a class="is-external-link" href="https://youtu.be/SoKD7IBTvM4">https://youtu.be/SoKD7IBTvM4</a></p><div>
+</div><h3 class="toc-header" id="the-advantage-of-the-jailbreak-through-omnisdofficial-method"><a href="#the-advantage-of-the-jailbreak-through-omnisdofficial-method" class="toc-anchor">¶</a> The advantage of the jailbreak through OmniSD(official method)</h3><div>
+</div><p>OmniSD allows you to get a "Privileged Factory Reset" by pressing the # key while<br>
+the app is running. The privileged mode, as the word itself says, is a boot mode<br>
+in which the user has full control over the development tools and hidden<br>
+components of the device, such as the "Developer" menu in the "Settings" app,<br>
+you can also debug on the pre-installed applications and access the<br>
+"Device Preferences" from WebIDE.</p><div>
+</div><p><img alt="WebIDE normal mode" src="/images/webide_normal_mode.png"><br>
+<img alt="WebIDE privileged mode" src="/images/webide_privileged_mode.png"></p><div>
+</div><p>This mode still allows you to obtain updates, and can be removed simply by<br>
+performing a normal factory reset from the Settings app or from Recovery mode.<br>
+See more about the <a class="is-internal-link is-invalid-page" href="/docs/install-omnisd/official-jailbreak">official Jailbreak</a>.</p><div>
+</div>
+</body>
+</html>

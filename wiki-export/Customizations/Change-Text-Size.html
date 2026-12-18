@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Changing an App&#39;s Text Size</title>
+<meta name="description" content="Modify a single app to  change the default text size">
+<meta name="wikijs:path" content="Customizations/Change-Text-Size">
+<meta name="wikijs:id" content="90">
+</head>
+<body>
+<p>The default text size can be changed in apps, though some apps deal with it better than others. There may be issues where things move around in weird ways, or (if the app is written well) things may just work out.</p><div>
+</div><p>Unfortunately the text size is hardcoded into apps, so they all need to be individually changed.</p><div>
+</div><p>This is a guide for version 2.5 devices, 1.0 devices are similar but not exactly the same. I have found that changing the text size on 1.0 devices tends to break the app badly, so be prepared to spend some time redoing CSS. Version 2.5 apps, on the other hand, seem to handle these changes fine for the most part.</p><div>
+</div><p>I recommend 7.5px font size, I have found that that gives a good balance between readability and cramming text onto the screen.</p><div>
+</div><p>Apps that I have found work with minimal to no breakage:</p><div>
+</div><ul>
+<li>Notes</li>
+<li>Contacts</li>
+<li>Messages (one line in the Messages List is slightly off-center)</li>
+<li>Call Log ("Communications")</li>
+<li>Settings</li>
+</ul><div>
+</div><p>There may be more apps that can be changed in the same manner, but those were the ones that I thought needed the change the most.</p><div>
+</div><p>This modification does require root ADB access.</p><div>
+</div><blockquote class="is-warning">
+<p>Be sure to take a full backup of some sort, a backup of all partitions via EDL is recommended.</p>
+</blockquote><div>
+</div><ol>
+<li>Gain root ADB access</li>
+<li>pull the desired app with adb:<br>
+<code>adb pull /system/b2g/webapps/notes.gaiamobile.org</code></li>
+<li>create a working directory and extract the application.zip file:<br>
+<code>mkdir source</code><br>
+<code>unzip notes.gaiamobile.org/application.zip -d source</code></li>
+<li>Find the CSS file in question, it is usually called whatever the app's name is, or possibly "style.css"</li>
+<li>We want to edit the html body block, specifically change the line:</li>
+</ol><div>
+</div><pre class="prismjs line-numbers"><code class="language-">font-size: 10px;
+</code></pre><div>
+</div><p>to whatever you want. I recommend 7.5px.<br>
+8. Time to put the app back on the phone! zip up the source and use ADB to push the entire package back onto the phone, but this time we will push it to <code>/data/local/webapps</code>.<br>
+<code>cd source</code><br>
+<code>rm ../notes.gaiamobile.org/application.zip</code><br>
+<code>zip -r ../notes.gaiamobile.org/application.zip ./*</code><br>
+<code>cd ..</code><br>
+<code>adb push notes.gaiamobile.org /data/local/webapps</code><br>
+9. Almost there! We just need to tell the phone to launch our newly modified system app. Pull the webapps.json file:<br>
+<code>adb pull /data/local/webapps.json</code><br>
+10. Change the <a class="is-external-link" href="http://notes.gaiamobile.org">notes.gaiamobile.org</a> basePath value:<br>
+<code>"basePath": "/system/b2g/webapps",</code><br>
+needs to change to:<br>
+<code>"basePath": "/data/local/webapps",</code><br>
+11. Push webapps.json back to the phone and reboot:<br>
+<code>adb push webapps.json /data/local/webapps/</code><br>
+<code>adb reboot</code></p><div>
+</div><p>Ta-da! All done!</p><div>
+</div>
+</body>
+</html>

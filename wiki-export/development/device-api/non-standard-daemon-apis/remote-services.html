@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Remote services</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="development/device-api/non-standard-daemon-apis/remote-services">
+<meta name="wikijs:id" content="83">
+</head>
+<body>
+<p>Remote services are plug-ins that can be installed dynamically without re-building the <a class="is-internal-link is-valid-page" href="/development/device-api/non-standard-daemon-apis#about-the-api-daemon">api-daemon</a>.</p><div>
+</div><p>They are installed into a <code>remote/&lt;service-name&gt;</code> subdirectory of the API daemon's directory. On KaiOS 2.5, the API daemon is located in <code>/data/local/service/api-daemon</code>.</p><div>
+</div><h2 class="toc-header" id="format"><a href="#format" class="toc-anchor">¶</a> Format</h2><div>
+</div><p>Remote services can have the following files:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-">/data/local/service/api-daemon/remote/&lt;name&gt;/daemon
+/data/local/service/api-daemon/remote/&lt;name&gt;/valid_build_props.txt
+/data/local/service/api-daemon/remote/&lt;name&gt;/&lt;shared_library&gt;.so
+</code></pre><div>
+</div><h3 class="toc-header" id="daemon"><a href="#daemon" class="toc-anchor">¶</a> <code>daemon</code></h3><div>
+</div><p>This is the child daemon that gets executed when the service is loaded. It contains the same functionality that a rust library would contain, but in a separate program.</p><div>
+</div><p>The daemon gets executed with LD_LIBRARY_PATH set to the service's directory and IPC_FD set to a socket file descriptor used for IPC.</p><div>
+</div><h3 class="toc-header" id="valid_build_propstxt"><a href="#valid_build_propstxt" class="toc-anchor">¶</a> <code>valid_build_props.txt</code></h3><div>
+</div><p>This file contains a whitelist for values of <code>ro.build.cver</code>. Each line is one value. If this file does not exist, all properties are accepted. If this file does exist, SELinux enforcing mode must be set.</p><div>
+</div><h3 class="toc-header" id="shared_libraryso"><a href="#shared_libraryso" class="toc-anchor">¶</a> <code>&lt;shared_library&gt;.so</code></h3><div>
+</div><p>These libraries can be loaded by the daemon. They don't have to exist, and there are no naming rules.</p><div>
+</div>
+</body>
+</html>

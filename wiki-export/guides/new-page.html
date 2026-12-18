@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Removing Preinstalled Apps (Nokia 2780 Running KaiOS 3.x)</title>
+<meta name="description" content="A guide on how to uninstall preinstalled apps on your Nokia 2780.">
+<meta name="wikijs:path" content="guides/new-page">
+<meta name="wikijs:id" content="174">
+</head>
+<body>
+<div class="admonitionblock note">
+<table>
+<tbody><tr>
+<td class="icon">
+<i title="Note" class="fa icon-note"></i>
+</td>
+<td class="content">
+Credit to Bitflip for finding this method, which was based off an earlier method in <a class="is-external-link" href="/https://wiki.bananahackers.net/e/en/guides/removing-preinstalled-apps">this guide</a>.
+</td>
+</tr>
+</tbody></table>
+</div>
+<div class="sect1">
+<h2 class="toc-header" id="_prerequisites"><a href="#_prerequisites" class="toc-anchor">¶</a> Prerequisites</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Temporary root access to your device, most likely acquired via jailbreaking. I used Jax’s method <a class="is-external-link" href="/https://github.com/gogogoghost/nokia-2780-flip-jailbreak-tutorial">here</a>. Also useful for reference is the nokia-weeknd toolbox wiki page on github. That can be viewed <a class="is-external-link" href="/https://wiki.bananahackers.net/devices/nokia/nokia-weeknd">here</a>.</p>
+</li>
+<li>
+<p>A physical device with Linux installed. I also had periodic success with WSL on Windows, but i’d reccomend just using a physical Linux device to keep things as simple as possible.</p>
+</li>
+<li>
+<p>An SD card connected to your device, and a way to connect it to your working device.</p>
+</li>
+<li>
+<p><strong>You will also need a basic working knowledge of how to use Linux from a command line</strong>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Once you’ve verified you are able to access your device via adb shell as <em>su</em>, you are good to proceed onwards.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 class="toc-header" id="_using_adbshell"><a href="#_using_adbshell" class="toc-anchor">¶</a> Using ADBshell</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>First, acquire temporary root access via the methods detailed above.</p>
+</div>
+<div class="paragraph">
+<p>Next, grab the apps.sqlite file from the device via <code>adb shell</code></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight prismjs line-numbers" v-pre="true"><code class="language-"> adb shell
+  su
+  cp /data/local/webapps/apps.sqlite /sdcard/
+  exit</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Reconnect the SD card to your linux device, and find a suitable SQLite database editor. I used <a class="is-external-link" href="https://sqlitebrowser.org/">SQLiteBrowser</a>.</p>
+</div>
+<div class="paragraph">
+<p>Now, we will need to edit the sqlite database containing the webapp links using the database editor. In this case, these are our "apps" we’re looking to remove.</p>
+</div>
+<div class="paragraph">
+<p>Find the <code>apps</code> table, and look for the <code>removable</code> field. For any app you want to uninstall. Set the removable field to 1.</p>
+</div>
+<div class="paragraph">
+<p>Once you’re satisfied with the needed changes, save the database.</p>
+</div>
+<div class="paragraph">
+<p>Reconnect the SD card to your Nokia and copy the modified database back over to your device. We will also be deleting the <code>apps.sqlite-wal</code> and <code>apps.sqlite-shm</code> files.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight prismjs line-numbers" v-pre="true"><code class="language-"> adb shell
+  su
+  cp /sdcard/apps.sqlite /sdcard/ /data/local/webapps/
+  cd /data/local/webapps
+  rm apps.sqlite-shm
+  rm apps.sqlite-wal
+  exit</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Reboot your device, and you should find you are now able to uninstall any apps you set the uninstall field on.</p>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Manual data patch</title>
+<meta name="description" content="put OmniSD or any other app on the data partition">
+<meta name="wikijs:path" content="install-omnisd/manual-data-patch">
+<meta name="wikijs:id" content="60">
+</head>
+<body>
+<blockquote class="is-info">
+<p>This guide is by <a class="is-external-link" href="https://groups.google.com/forum/#!msg/bananahackers/P4VLUsSFZrI/JUqmIOmdCgAJ">Speeduploop</a> and Vivek.</p>
+</blockquote><div>
+</div><p>Unfortunately not all KaiOS devices have the same possibilities. To help users better understand which installation method is more suitable for their device, we have classified KaiOS devices based on two difficulty levels: <a class="is-internal-link is-valid-page" href="/devices/debug-enabled">Debug-enabled</a>  and <a class="is-internal-link is-valid-page" href="/devices/locked-devices">locked</a> .</p><div>
+</div><ul>
+<li>
+<p><strong>Debug-enabled</strong>, for these devices it is sufficient to type one or two codes to enable USB debugging (Nokia phones, Energizer, Positivo, etc...), you can apply the natural sideload methods and the official jailbreak guide for these devices without any problem.</p>
+</li>
+<li>
+<p><strong>Locked devices</strong> have no working codes because blocked by the OEM by default. All devices with a relative loader can be used to flash in EDL mode a data partition image (CAT B35 and Jio Phone first of all).</p>
+</li>
+</ul><div>
+</div><p>If your device is locked and without working codes or ADB and DevTools access, this method is for you.</p><div>
+</div><p>If all you want, however, is just to install OmniSD, or any other app directly, <a class="is-internal-link is-valid-page" href="/install-omnisd/enable-adb-devtools">the guide you just read</a> bypassing, here is the solution. The procedure seems very simple at first glance, but in reality it requires a lot of attention as we will practically take the place of a direct installation, as the settings need to be precise.</p><div>
+</div><blockquote class="is-info">
+<p><a class="is-external-link" href="https://youtu.be/61HRL_TCK-I">Video on Youtube</a></p>
+</blockquote><div>
+</div><h2 class="toc-header" id="before-starting"><a href="#before-starting" class="toc-anchor">¶</a> Before starting</h2><div>
+</div><p>Using <a class="is-external-link" href="http://EDL.PY">EDL.PY</a> for your device (for example your-firehose-x0000b.mbn) you must know how to:</p><div>
+</div><ul>
+<li>First get the partition table layout with <code>-printgpt</code> option:</li>
+</ul><div>
+</div><pre class="prismjs line-numbers"><code class="language-">python3 edl.py -loader your-firehose-x0000b.mbn -printgpt
+</code></pre><div>
+</div><ul>
+<li>Backup any partition *from the device with <code>-r [partname] [filename]</code> option. For instance (in our case we need to work on <code>userdata</code>):</li>
+</ul><div>
+</div><pre class="prismjs line-numbers"><code class="language-">python3 edl.py -loader your-firehose-x0000b.mbn -r recovery userdata.img
+</code></pre><div>
+</div><ul>
+<li>To erase the partition, supply the <code>-e [partname]</code> option:</li>
+</ul><div>
+</div><pre class="prismjs line-numbers"><code class="language-">python3 edl.py -loader your-firehose-x0000b.mbn -e userdata
+</code></pre><div>
+</div><ul>
+<li>To flash the new partition image, supply the <code>-w [partname] [filename]</code> option:</li>
+</ul><div>
+</div><pre class="prismjs line-numbers"><code class="language-">python3 edl.py -loader your-firehose-x0000b.mbn -w userdata userdata.img
+</code></pre><div>
+</div><p>Learn more: <a class="is-internal-link is-invalid-page" href="/development/edl">EDL</a></p><div>
+</div><h2 class="toc-header" id="requirements"><a href="#requirements" class="toc-anchor">¶</a> Requirements</h2><div>
+</div><ul>
+<li>
+<p>Download <a class="is-external-link" href="https://groups.google.com/group/bananahackers/attach/21a2c79eb6524/omnijb-4data-patch.zip?part=0.1&amp;authuser=0">omnijb-4data-patch.zip</a></p>
+</li>
+<li>
+<p>DB Browser for SQLite, from the official site or from the repositories <a class="is-external-link" href="https://sqlitebrowser.org">https://sqlitebrowser.org</a></p>
+</li>
+<li>
+<p>Obviously your PC.</p>
+</li>
+<li>
+<p>a LOT of patience.</p>
+</li>
+</ul><div>
+</div><p>Jio Phone users can find ready-made userdata.img files on the Internet. This procedure can also be used to add other applications, other than OmniSD.</p><div>
+</div><p><img alt="adbroot-on-bananaphone-and-cat.jpg" src="/adbroot-on-bananaphone-and-cat.jpg"></p><div>
+</div><h2 class="toc-header" id="proceedings"><a href="#proceedings" class="toc-anchor">¶</a> Proceedings</h2><div>
+</div><ol>
+<li>
+<p>Extract <a class="is-external-link" href="https://groups.google.com/group/bananahackers/attach/21a2c79eb6524/omnijb-4data-patch.zip?part=0.1&amp;authuser=0">omnijb-4data-patch.zip</a> and put the* <code>omnisd.831337.xyz</code> folder in <code>/data/local/webapps</code>.</p>
+</li>
+<li>
+<p>Edit the <code>webapps.json</code> file and add the content of the <code>decl.patch</code> file, checking that the format is valid, for example using <a class="is-external-link" href="https://jsonlint.com">https://jsonlint.com</a></p>
+</li>
+<li>
+<p>Use <strong>DB Browser for SQLite</strong> to change the permissions in <code>/data/local/permissions.sqlite</code>, with the right permissions.</p>
+</li>
+<li>
+<p>In the tab Browse Data select <code>moz_perms</code>:</p>
+</li>
+</ol><div>
+</div><p><img alt="moz_perms-in-permissions.sqlite.png" src="/moz_perms-in-permissions.sqlite.png"></p><div>
+</div><p>As you can see there are several lines that represent the permissions of the apps themselves.</p><div>
+</div><ol start="5">
+<li>You have to add five lines:</li>
+</ol><div>
+</div><ul>
+<li>
+<p>1st column: origin, we must write <code>app://omnisd.831337.xyz\^appId=LOCALID</code> for all the lines. Replace <code>LOCALID</code> with the value following the previous application and do the same in <code>webapps.json</code> (in this example the number is <code>1048</code>).</p>
+</li>
+<li>
+<p>2nd column: <code>type</code>, we must be sure to enter the correct parameters (for OmniSD are <code>indexDB</code>, <code>device-storage:apps:read</code>, <code>device-storage:sdcard:read</code>, <code>webapps-manage</code> and <code>power</code>). Every name says what is the related function of the app.</p>
+</li>
+<li>
+<p>3rd column: <code>permission</code>, enable the permissions by adding 1.</p>
+</li>
+<li>
+<p>4th and Fifth columns: <code>expireType</code> and <code>expireTime</code>, enter the number zero for both.</p>
+</li>
+<li>
+<p>6th column: <code>modificationTime</code>, set an increasing time, even of few digits, as in the example.</p>
+</li>
+</ul><div>
+</div><p><img alt="pls-rename-me-to-a-good-name.png" src="/pls-rename-me-to-a-good-name.png"></p><div>
+</div><blockquote class="is-warning">
+<p>Make sure that <code>localId</code> in <code>webapps.json</code> and <code>LOCALID</code> in origin match, and also <code>installTime</code> and <code>updateTime</code> must match precisely the first and last lines. This applies to any application you are going to install manually!</p>
+</blockquote><div>
+</div><ol start="6">
+<li>Save the file and flash the <code>userdata.img</code> file, now the app is<br>
+working with the right permissions... even if some updates preventing the app to work as it should.</li>
+</ol><div>
+</div><h2 class="toc-header" id="re-flash-the-data-partition"><a href="#re-flash-the-data-partition" class="toc-anchor">¶</a> Re-flash the data partition</h2><div>
+</div><p>Our custom data partition is ready to make the app sideload. Using <a class="is-internal-link is-invalid-page" href="/development/edl">EDL.PY</a> and the loader for your device (for example <code>your-firehose-x0000b.mbn</code>):</p><div>
+</div><ul>
+<li>To erase the partition, supply the <code>-e [partname]</code> option:</li>
+</ul><div>
+</div><pre class="prismjs line-numbers"><code class="language-">python3 edl.py -loader your-firehose-x0000b.mbn -e userdata
+</code></pre><div>
+</div><ul>
+<li>To flash a new partition image, supply the <code>-w [partname] [filename]</code> option:</li>
+</ul><div>
+</div><pre class="prismjs line-numbers"><code class="language-">python3 edl.py -loader your-firehose-x0000b.mbn -w userdata userdata.img
+</code></pre><div>
+</div><h2 class="toc-header" id="privileged-factory-reset"><a href="#privileged-factory-reset" class="toc-anchor">¶</a> Privileged Factory Reset</h2><div>
+</div><p>The Developer menu is still hidden, then we have to perform a Privileged Factory Reset. This guide took OmniSD as an example, but you can also install Wallace or Wallace Toolbox for this in the same way. FTPD and ADBRoot can also be useful for inserting the necessary files, such as the public key mentioned in the <a class="is-internal-link is-valid-page" href="/install-omnisd/enable-adb-devtools">guide to enable the development tools</a>.</p><div>
+</div><p>From the first start we will have the Developer menu accessible<br>
+from the settings. Now were really ready to install any third party<br>
+app thanks to permissions.</p><div>
+</div><h2 class="toc-header" id="see-also"><a href="#see-also" class="toc-anchor">¶</a> See also</h2><div>
+</div><ul>
+<li><a class="is-internal-link is-valid-page" href="/install-omnisd">INSTALL OMNISD</a></li>
+<li><a class="is-internal-link is-valid-page" href="/install-omnisd/enable-adb-devtools">ENABLE ADB &amp; DevTools</a></li>
+</ul><div>
+</div>
+</body>
+</html>

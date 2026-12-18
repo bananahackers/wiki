@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Backup / restore of data, multimedia, apps and configurations</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="backup/data-and-configurations">
+<meta name="wikijs:id" content="49">
+</head>
+<body>
+<h2 class="toc-header" id="where-is-the-data-stored"><a href="#where-is-the-data-stored" class="toc-anchor">¶</a> Where is the data stored</h2><div>
+</div><table>
+<thead>
+<tr>
+<th style="text-align:left">What</th>
+<th style="text-align:center">Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">applications</td>
+<td style="text-align:center"><code>/data/local/webapps</code> <br> <code>/data/local/permissions.sqlite</code></td>
+</tr>
+<tr>
+<td style="text-align:left">system configurations</td>
+<td style="text-align:center"><code>/data/local/config</code></td>
+</tr>
+<tr>
+<td style="text-align:left">personal data</td>
+<td style="text-align:center"><code>/data/local/storage</code></td>
+</tr>
+</tbody>
+</table><div>
+</div><h2 class="toc-header" id="how-to-backup"><a href="#how-to-backup" class="toc-anchor">¶</a> How to backup</h2><div>
+</div><p>You need these permissions:</p><div>
+</div><ul>
+<li><a class="is-internal-link is-valid-page" href="/root">Root</a></li>
+<li><a class="is-internal-link is-valid-page" href="/development/debug-mode">Debug mode</a></li>
+</ul><div>
+</div><p>Dependencies:</p><div>
+</div><ul>
+<li>ADB shell</li>
+</ul><div>
+</div><pre class="prismjs line-numbers"><code class="language-">mkdir local &amp;&amp; cd ./local &amp;&amp; adb pull /data/local/webapps &amp;&amp; adb pull /data/local/permissions.sqlite &amp;&amp; adb pull /data/local/storage &amp;&amp; adb pull /data/local/config &amp;&amp; cd`
+</code></pre><div>
+</div><h2 class="toc-header" id="how-to-restore"><a href="#how-to-restore" class="toc-anchor">¶</a> How to restore</h2><div>
+</div><p>Dependencies:</p><div>
+</div><ul>
+<li>ADB shell</li>
+</ul><div>
+</div><p>You need these permissions:</p><div>
+</div><ul>
+<li><a class="is-internal-link is-valid-page" href="/root">Root</a></li>
+<li><a class="is-internal-link is-valid-page" href="/development/debug-mode">Debug mode</a></li>
+</ul><div>
+</div><pre class="prismjs line-numbers"><code class="language-">adb push local /data/
+adb reboot
+</code></pre><div>
+</div>
+</body>
+</html>

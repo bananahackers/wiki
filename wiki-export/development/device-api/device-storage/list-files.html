@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>list-files</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="development/device-api/device-storage/list-files">
+<meta name="wikijs:id" content="108">
+</head>
+<body>
+<h1 class="toc-header" id="list-files"><a href="#list-files" class="toc-anchor">¶</a> list files</h1><div>
+</div><pre class="prismjs line-numbers"><code class="language-JS">let list_files = function (filetype, callback) {
+    var d = navigator.getDeviceStorage("sdcard");
+
+    var cursor = d.enumerate();
+
+    cursor.onsuccess = function () {
+      if (!this.result) {
+        console.log("finished");
+      }
+      if (cursor.result.name !== null) {
+        var file = cursor.result;
+        let n = file.name.split(".");
+        let file_type = n[n.length - 1];
+
+        if (file_type == filetype) {
+          callback(file.name);
+        }
+        this.continue();
+      }
+    };
+
+    cursor.onerror = function () {
+      console.warn("No file found: " + this.error);
+    };
+  };`
+
+
+//callback
+
+`  let list_ics = function () {
+    let file_list = [];
+    let cb = function (result) {
+      file_list.push(result);
+
+      let fn = result.split("/");
+      fn = fn[fn.length - 1];
+
+      document
+        .querySelector("div#options div#import-text")
+        .insertAdjacentHTML(
+          "afterend",
+          '&lt;button class="item dynamic" data-function="import" data-filename="' +
+            result +
+            '"&gt;' +
+            fn +
+            "&lt;/button&gt;"
+        );
+    };
+
+    list_files("ics", cb);
+  };`</code></pre><div>
+</div>
+</body>
+</html>

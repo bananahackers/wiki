@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Expanding RAM with swapfile</title>
+<meta name="description" content="Increasing memory for processes by replacing zRAM with swapfile on internal storage">
+<meta name="wikijs:path" content="guides/swapfile">
+<meta name="wikijs:id" content="26">
+</head>
+<body>
+<h1 class="toc-header" id="expanding-ram-with-swapfile"><a href="#expanding-ram-with-swapfile" class="toc-anchor">¶</a> Expanding RAM with <code>swapfile</code></h1>
+<p class="sub">Increasing memory for processes by replacing zRAM with swapfile on internal storage</p>
+<blockquote class="is-warning">
+<p>Take a backup of your system partition and set a custom recovery for your phone with <a class="is-internal-link is-valid-page" href="/Backup/backup-to-restore-system-partition">this guide</a> so that you can restore your system partition back to its original state in the case of failure.</p>
+</blockquote>
+<p>Being the successor of the discontinued Firefox OS, KaiOS relies on the Gecko browser engine to run apps based on light-weight web technologies. As such, it delivers comparable performance to other fully-featured operating systems, despite having as much as 1GB of memory; and unlike basic OSes like S30+, it can also handle multiple processes at once.</p>
+<p>However, likewise with other OSes, there's a limit on how much the phone can handle before it starts killing processes to avoid memory overflow; by default it nearly reaches that limit, with the Linux kernel already takes around 200–250MB. To resolve this issue, KaiOS compresses some of the RAM data into a zRAM image that resides within the RAM itself. While the compressed zRAM is faster as it directly uses the RAM, it reserves about half the space, leaving just the other half for active tasks. Once the memory is full, a daemon called Low Memory Killer kicks in and terminates processes in the order of priority.</p>
+<p>Creating a swapfile on your phone's internal storage and direct the system to use the swapfile instead of in-built zRAM frees up that half of your RAM, leaving room for more processes and possibly make the phone faster and more capable—though you'll have to trade off a tiny degradation in speed, some storage space and storage chip longevity.</p>
+<p><a class="is-external-link" href="https://www.youtube.com/embed/8wl86xUgNMk">Video on Youtube</a></p>
+<h2 class="toc-header" id="steps"><a href="#steps" class="toc-anchor">¶</a> Steps</h2>
+<ol>
+<li>Copy and paste this into a file you must call "init" on your home folder:</li>
+</ol>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-bash">#!/system/bin/sh
+#################################################################
+# uncomment the following 2 lines to enable existing swapfile...
+#################################################################
+swapon /data/opt/swapfile
+swapoff /dev/block/zram0
+#################################################################
+busybox telnetd -l /system/bin/sh -b 127.0.0.1
+</code></pre>
+<ol start="2">
+<li>
+<p>Get a <a class="is-internal-link is-valid-page" href="/root/temporary-root">temporary root access</a>. Remember, the following commands are written if you use Telnetd app, but you can get root in a easier way using Wallace and ADBRoot. Using them you don't need to write <code>busybox</code> or <code>busybox telnet localhost</code> and just write <code>exit</code> one time.</p>
+</li>
+<li>
+<p>Create the swapfile and push the file init into a new folder:</p>
+</li>
+</ol>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">adb shell
+busybox telnet localhost
+mount -o remount,rw /system
+mount -o remount,rw /data
+busybox mkdir /data/opt
+busybox dd if=/dev/zero of=/data/opt/swapfile bs=1024 count=524288
+busybox mkswap /data/opt/swapfile
+exit
+exit
+adb push init /data/opt/init
+adb shell chmod +x /data/opt/init
+</code></pre>
+<ol start="4">
+<li>We finally created the swapfile and placed init inside the partition /data. But now we need to activate it. <strong>The system must recognize the presence of the SWAP and to do this we must interact with the /system/etc/init.qcom.post_boot.sh file.</strong></li>
+</ol>
+<p><strong>NOTE: This will interrupt system updates, so <a class="is-internal-link is-valid-page" href="/backup/">make a backup of the "system" partition</a> so that you can restore everything in the future, when necessary.</strong></p>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">adb shell
+busybox telnet localhost
+mount -o remount,rw /system
+echo '/data/opt/init &amp; ###bootstrap###' &gt;&gt; /system/etc/init.qcom.post_boot.sh
+sync
+mount -o remount,ro /system
+reboot
+</code></pre>
+<ol start="5">
+<li>After the reboot you have 1GB in total (512 RAM + 512 swap) and more space for caching!</li>
+</ol>
+<h2 class="toc-header" id="verifying"><a href="#verifying" class="toc-anchor">¶</a> Verifying</h2>
+<p>To verify that everything works correctly, run from the terminal:</p>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">adb shell
+B2G-info
+</code></pre>
+<p><strong>Check that the "SwapTotal" item corresponds to the value 512.0 MB:</strong></p>
+<ol>
+<li><strong>In the image the green shell has a <code>SwapTotal = 256.0 MB</code> value</strong>, in this case the procedure must be repeated, surelly some steps have been skipped, <strong>the swapfile doesn't work.</strong></li>
+<li><strong>The <strong>red</strong> shell is the correct one!</strong></li>
+</ol>
+<p><img alt="swap-old-and-new.jpg" src="/swap-old-and-new.jpg"></p>
+<p>SwapTotal is the value in MB of the swapfile size. Commands for using a swapfile instead of zram exists but aren't enabled.</p>
+<h2 class="toc-header" id="why-swapfile"><a href="#why-swapfile" class="toc-anchor">¶</a> Why swapfile?</h2>
+<p>Zram is swap as a compressed ramdisk - fast but it's reserving about half of the physical RAM (practically while using your device convinced to have 512 MB of RAM available in reality you are using only 256, or even less considering the system processes).</p>
+<p>If you use a swapfile instead of Zram you have more physical RAM for caches and usable RAM is also bigger (apps aren't killed for low-memory as often as without swap).</p>
+
+</body>
+</html>

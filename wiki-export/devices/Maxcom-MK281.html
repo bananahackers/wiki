@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Maxcom MK281</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="devices/Maxcom-MK281">
+<meta name="wikijs:id" content="67">
+</head>
+<body>
+<blockquote>
+<p>MaxCom provides classic phones for the home and office. For their latest classics series, they chose KaiOS to revamp their devices. They support 4G and wi-fi, as well as the KaiStore and all the apps that come with it. The MK241 will be a midrange model, while the MK281 will come with a better camera and bigger screen. --<code>KaiosTech.com</code>(<a class="is-external-link" href="https://www.kaiostech.com/explore/devices/">https://www.kaiostech.com/explore/devices/</a>)</p>
+</blockquote><div>
+</div><figure>
+	<img width="400px" src="/maxcom_mk281.jpg">
+</figure><div>
+</div><p>The Maxcom MK281 was released mid 2020 by the polish company Maxcom. It comes with KaiOS 2.5.1.1. The phone is Spreadtrum based (sp9820e_2h10), even though the official Maxcom website claims it is Qualcomm based. Some of the software allegedly comes from the Alcatel 3088. It only comes in the black colour.</p><div>
+</div><h2 class="toc-header" id="jailbreak-and-temporary-root"><a href="#jailbreak-and-temporary-root" class="toc-anchor">¶</a> Jailbreak and Temporary Root</h2><div>
+</div><p>It is best to use the W2D method to enable ADB and DevTools, since after using the <code>*#*#33284#*#*</code> and <code>*#*#0574#*#*</code> codes, you can only enable ADB debugging. For the Jailbreak it self use Wallace Toolbox, since priviliged factory reset WILL NOT work. If you want to root the device using Wallace Toolbox you have to install OmniBB or Wallace Spreadtrum because the MK281 doesn't come with busybox.</p><div>
+</div><h2 class="toc-header" id="recovery-mode"><a href="#recovery-mode" class="toc-anchor">¶</a> Recovery Mode</h2><div>
+</div><p>The easiest way to access Recovery mode is via ADB. It allows you to boot, wipe data/cache partitions and apply updates from external storage, cache or ADB. There is no need to create a custom recovery, since the default recovery is the test-keys version. This allows for running scripts such as dumpall-spreadtrum.zip or 4bash.zip without any trouble. The recovery partition contains a 512 byte header that mostly contains empty bytes.</p><div>
+</div><p>Fastboot mode can also be accessed via ADB.</p><div>
+</div><h2 class="toc-header" id="secret-codes"><a href="#secret-codes" class="toc-anchor">¶</a> Secret Codes</h2><div>
+</div><ul>
+<li><code>*#06#</code>: displays IMEI</li>
+<li><code>*#07#</code>: SAR information</li>
+<li><code>*#0606#</code>: displays MEID</li>
+<li><code>*#1923#</code>: Log Manager</li>
+<li><code>*#8888#</code>: KaiOS MMI Test</li>
+<li><code>*#9893#</code>: SW informatiom</li>
+<li><code>*#*#0000#*#*</code>: Testbox Tools/Engmode</li>
+<li><code>*#*#0574#*#*</code>: Log Manager</li>
+<li><code>*#*#2637643#*#*</code>: Testbox Tools/Engmode</li>
+<li><code>*#*#33284#*#*</code>: Beetle icon appears</li>
+</ul><div>
+</div><h2 class="toc-header" id="codes-that-exist-but-dont-work"><a href="#codes-that-exist-but-dont-work" class="toc-anchor">¶</a> Codes That Exist But Don't Work</h2><div>
+</div><p>These codes exist within the firmware but don't do anything:</p><div>
+</div><ul>
+<li><code>*#23#</code></li>
+<li><code>*#31#</code></li>
+<li><code>*#33#</code></li>
+<li><code>*#43#</code></li>
+<li><code>*#2886#</code></li>
+<li><code>*#8378269#</code></li>
+<li><code>*133#</code></li>
+</ul><div>
+</div><h2 class="toc-header" id="stock-firmware"><a href="#stock-firmware" class="toc-anchor">¶</a> Stock Firmware</h2><div>
+</div><p><a class="is-external-link" href="https://www.mediafire.com/file/nlrrbq8vjro6asa/Stock_Rom_MK281.zip/file">KaiOS 2.5.1.1 - Firmware Version: kaios_2_5_pier_20190814_49_lite</a></p><div>
+</div>
+</body>
+</html>

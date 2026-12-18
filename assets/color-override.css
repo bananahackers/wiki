@@ -1,0 +1,101 @@
+.v-application .primary {
+  background-color: var(--override) !important;
+  border-color: var(--override) !important;
+}
+
+.v-main .contents h1,
+.v-main .contents a,
+.v-application .primary--text {
+  color: var(--override) !important;
+}
+
+.v-main .contents h1:after {
+  background: linear-gradient(90deg, var(--override), rgba(255, 255, 255, 0)) !important;
+}
+
+.comments-header,
+.dialog-header {
+  background-color: var(--override) !important;
+  background-image: unset !important;
+  color: var(--textcolor);
+
+  & .v-icon {
+    color: var(--textcolor) !important;
+  }
+}
+
+.__bar-is-vertical {
+  background: rgba(255, 255, 255, .75) !important;
+}
+
+.v-application .deep-purple {
+  background-color: var(--override) !important;
+}
+
+.v-application .blue {
+  background-color: rgba(0, 0, 0, .1) !important;
+}
+
+.v-application .blue.darken-2,
+.v-application .blue.darken-3,
+.v-application .blue.darken-4 {
+  background-color: rgba(0, 0, 0, .2) !important;
+}
+
+.v-navigation-drawer .v-list-item__title,
+.v-navigation-drawer .v-list-item>.v-avatar .v-icon {
+  color: var(--textcolor) !important;
+}
+
+div.tabset .tabset-tabs li.is-active {
+  color: var(--override);
+  border-top: 3px solid var(--override);
+}
+
+/* ============================================================================================= */
+
+#app.theme--light header.nav-header-inner * {
+  color: #123 !important;
+}
+
+#app.theme--dark header.nav-header-inner * {
+  color: #eef !important;
+}
+
+.theme--light header.nav-header.v-app-bar {
+  background-color: rgba(230, 230, 230, .4) !important;
+}
+
+.theme--dark header.nav-header.v-app-bar {
+  background-color: rgba(0, 0, 0, .6) !important;
+}
+
+.v-application .black,
+.theme--dark.v-toolbar.v-sheet {
+  background-color: transparent !important;
+}
+
+@media (min-width: 940px) {
+  div.theme--light div.xs5.md4 {
+    background-color: var(--override);
+  }
+
+  div.theme--light div.xs5.md4 > header.nav-header-inner {
+    background-color: rgba(0, 0, 0, .2) !important;
+  }
+
+  div.theme--dark div.xs5.md4 {
+    background-color: #0c0c0c !important;
+  }
+}
+
+.v-application .v-toolbar .v-input .v-input__slot {
+  background-color: transparent;
+}
+
+#app.theme--light div.v-input.v-input--is-focused {
+  background-color: white;
+}
+#app.theme--dark div.v-input.v-input--is-focused {
+  background-color: black;
+}

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cache injection</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="install-omnisd/cache-injection">
+<meta name="wikijs:id" content="40">
+</head>
+<body>
+<blockquote class="is-info">
+<p>This guide is by <a class="is-external-link" href="https://groups.google.com/forum/#!topic/bananahackers/poAjhuSrRcM">Luxferre</a> as a safe guide for Sigma S3500 sKai and other MediaTek-based devices(confirmed)</p>
+</blockquote><div>
+</div><p>A safe jailbreak for MediaTek-based <a class="is-internal-link is-valid-page" href="/devices">KaiOS phones</a>(without tampering any boot or system partitions) has been made possible thanks to the cache injection method. Unlike others, it doesn't even require factory reset and gives full privileged developer access (allowing to use, for instance, OmniSD and so on). This has also been tested on Qualcomm and Spreadtrum devices, becoming the best jailbreak method!</p><div>
+</div><p><em>Note that debug-enabled devices can install applications using ADB and WebIDE directly, and they are all based on Qualcomm or Spreadtrum and can use codes absent in Mediatek-based devices, which instead can take advantage of other connections via shell or browser:</em></p><div>
+</div><p>For all the methods listed above, the only goal is to be able to insert a file into the <code>/cache</code> partition, called <code>__post_reset_cmd__</code> with the word "root" inside. Here are the procedures, listed in order of difficulty, from the simplest to the most complex:</p><div>
+</div><h2 class="toc-header" id="using-wallace-toolbox-qualcommspreadtrum"><a href="#using-wallace-toolbox-qualcommspreadtrum" class="toc-anchor">¶</a> Using Wallace Toolbox (Qualcomm/Spreadtrum)</h2><div>
+</div><p><img class="align-center" alt="wallace-toolbox-shot.png" src="/wallace-toolbox-shot.png"></p><div>
+</div><p>Wallace Toolbox is an Universal toolbox for KaiOS internal tweaking, with 14 useful functions packed in one small app, based on <a class="is-external-link" href="https://gist.github.com/plugnburn/00fa61006513cdb0a12adf61a6e425e1">LibWallace</a> and several independent researches. You can learn more about on <a class="is-internal-link is-valid-page" href="/root/temporary-root">TEMPORARY ROOT / WALLACE TOOLBOX</a> section.</p><div>
+</div><blockquote class="is-info">
+<p><a class="is-external-link" href="https://youtu.be/zYjYnWRHeNo">Video on Youtube</a></p>
+</blockquote><div>
+</div><p>From the version 0.0.5, Wallace Toolbox has full support for direct cache injection with both <code>/cache</code> and <code>/persist</code> partitions where applicable.</p><div>
+</div><p>The sideload of apps is possible for Qualcomm/Spreadtrum devices that have working debug codes:</p><div>
+</div><ul>
+<li>
+<p><code>**#*#33284#*#**</code> for Qualcomm</p>
+</li>
+<li>
+<p><code>*#*#33284#*#*</code> and <code>*#*#0574#*#*</code> in order for Spreadtrum</p>
+</li>
+</ul><div>
+</div><p>MediaTek-based devices can instead rely on the other cache injection methods on this page.</p><div>
+</div><h3 class="toc-header" id="requirements"><a href="#requirements" class="toc-anchor">¶</a> Requirements</h3><div>
+</div><ul>
+<li>
+<p>Wallace Toolbox from the official repository, <a class="is-external-link" href="https://gitlab.com/suborg/wallace-toolbox">https://gitlab.com/suborg/wallace-toolbox</a></p>
+</li>
+<li>
+<p><a class="is-internal-link is-valid-page" href="/development/webide">WebIDE</a> and <a class="is-internal-link is-valid-page" href="/development/adb">ADB</a> (if you're using Windows, macOS or Linux), or just <a class="is-internal-link is-valid-page" href="/development/webide">KaiosRT Emulator</a> if you're using some Linux distro.</p>
+</li>
+</ul><div>
+</div><h3 class="toc-header" id="proceedings"><a href="#proceedings" class="toc-anchor">¶</a> Proceedings</h3><div>
+</div><ol>
+<li>
+<p>Just sideload Wallace-Toolbox like any other KaiOS / Firefox OS app.</p>
+</li>
+<li>
+<p>Open the app and press the <kbd>#</kbd> key, then confirm the reboot.</p>
+</li>
+</ol><div>
+</div><p>The app enables the Developer Menu automatically, without having to perform a privileged reset.</p><div>
+</div><h2 class="toc-header" id="using-a-chromium-based-browser-cain"><a href="#using-a-chromium-based-browser-cain" class="toc-anchor">¶</a> Using a chromium-based browser (<a class="is-external-link" href="http://ca.in">ca.in</a>.)</h2><div>
+</div><p><img class="align-center" alt="ca.in.shot.png" src="/ca.in.shot.png"></p><div>
+</div><p>A WebUSB-based helper for this jailbreaking method has been created, named "<a class="is-external-link" href="http://ca.in">ca.in</a>." which stands for "cache injection".</p><div>
+</div><p>It's possible to use it by connecting to <a class="is-external-link" href="https://cain.bananahackers.net">https://cain.bananahackers.net</a> using a Chromium-based like Chromium, Google Chrome, Opera or Microsoft Edge (other browsers like Firefox and Safari don't support WebUSB yet). Other than that, no other installations are needed.</p><div>
+</div><p>Essentially, this is mtk-bootseq + fastboot combined over WebUSB. It uses the <a class="is-external-link" href="https://gist.github.com/plugnburn/e011984f0feb522d23ddadbd73455fb1">USBIO helper class in javascript</a>.</p><div>
+</div><blockquote class="is-warning">
+<p>The project is highly experimental - use at your own risk, no<br>
+complaints are accepted but if you're ready to test, please tell if it worked for your device.</p>
+</blockquote><div>
+</div><h3 class="toc-header" id="proceedings-1"><a href="#proceedings-1" class="toc-anchor">¶</a> Proceedings</h3><div>
+</div><p>If you have a MediaTek-based KaiOS phone and can't enter Fastboot with a combo:</p><div>
+</div><ol>
+<li>
+<p>Press "Enter Fastboot (MTK)".</p>
+</li>
+<li>
+<p>Insert the cable.</p>
+</li>
+<li>
+<p>Quickly connect to MTK preloader port once it appears in the browser USB menu.</p>
+</li>
+</ol><div>
+</div><p>Once you're in Fastboot mode, do the following:</p><div>
+</div><ol>
+<li>
+<p>Press "Jailbreak".</p>
+</li>
+<li>
+<p>Connect to "Android" port once it appears in the browser USB menu.</p>
+</li>
+</ol><div>
+</div><p>After reboot, the Developer menu should appear in the Settings - Device section.</p><div>
+</div><p>If the flashing doesn't succeed:</p><div>
+</div><ol>
+<li>
+<p>Reconnect in Fastboot mode.</p>
+</li>
+<li>
+<p>Press "Attempt OEM unlock".</p>
+</li>
+<li>
+<p>Repeat the whole procedure.</p>
+</li>
+</ol><div>
+</div><blockquote class="is-info">
+<p><a class="is-external-link" href="https://groups.google.com/d/msg/bananahackers/poAjhuSrRcM/QJSlSDd_CQAJ">source</a></p>
+</blockquote><div>
+</div><h2 class="toc-header" id="using-an-adb-shell-as-root"><a href="#using-an-adb-shell-as-root" class="toc-anchor">¶</a> Using an <code>adb shell</code> as root</h2><div>
+</div><h3 class="toc-header" id="requirements-1"><a href="#requirements-1" class="toc-anchor">¶</a> Requirements</h3><div>
+</div><ul>
+<li>
+<p>Install a <a class="is-internal-link is-valid-page" href="/root/temporary-root">root app</a> (safe) using* <a class="is-internal-link is-valid-page" href="/development/adb">ADB</a> or <a class="is-internal-link is-valid-page" href="/development/webide">WebIDE</a>. If your device have not "busybox", also install <a class="is-internal-link is-valid-page" href="/root/temporary-root">OmniBB</a>.</p>
+</li>
+<li>
+<p>If your phone is unable to install apps, you need to patch the <code>/boot</code> partition (unsafe).</p>
+</li>
+</ul><div>
+</div><h3 class="toc-header" id="proceedings-2"><a href="#proceedings-2" class="toc-anchor">¶</a> Proceedings</h3><div>
+</div><p>Use the following commands from (rooted) ADB shell:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-">adb shell
+echo 'root' &gt; /cache/__post_reset_cmd__
+reboot
+</code></pre><div>
+</div><p>After that, the Developer menu should appear.</p><div>
+</div><p>In theory, you can also just modify <code>/cache</code> partition to include this <code>__post_reset_cmd__</code> file with root string and get the same result after next booting.</p><div>
+</div><h2 class="toc-header" id="using-python-and-fastboot-original-method"><a href="#using-python-and-fastboot-original-method" class="toc-anchor">¶</a> Using Python and Fastboot (original method)</h2><div>
+</div><h3 class="toc-header" id="requirements-2"><a href="#requirements-2" class="toc-anchor">¶</a> Requirements</h3><div>
+</div><ul>
+<li>
+<p>Use this archive: <a class="is-external-link" href="https://cloud.disroot.org/s/JBTFz7DZ6D4Gspt/download">https://cloud.disroot.org/s/JBTFz7DZ6D4Gspt/download</a> (SHA256: b54321675b458166cb6b561955821aa5fa6a576c675064829ef2857c987c1a63)</p>
+</li>
+<li>
+<p><a class="is-external-link" href="https://www.python.org/">Python 3</a></p>
+</li>
+<li>
+<p><a class="is-internal-link is-valid-page" href="/development/adb">ADB and Fastboot</a></p>
+</li>
+<li>
+<p>If necessary, additional drivers on Windows</p>
+</li>
+</ul><div>
+</div><h3 class="toc-header" id="proceedings-3"><a href="#proceedings-3" class="toc-anchor">¶</a> Proceedings</h3><div>
+</div><ol>
+<li>
+<p>Install <a class="is-internal-link is-valid-page" href="/development/adb">ADB</a> and Fastboot. Install necessary drivers if on Windows.</p>
+</li>
+<li>
+<p>Put the phone into the Fastboot mode. Do the following steps (2.1 to 2.3) if your phone does not have Fastboot key combination:</p>
+</li>
+</ol><div>
+</div><ul>
+<li>
+<p>2.1. Install Python 3 and pyserial as the dependency. Install necessary MediaTek serial port drivers if on Windows.</p>
+</li>
+<li>
+<p>2.2. Determine which port appears in <code>/dev</code> (on Linux/Mac) or in COMx (on Windows) when you connect the turned-off device to PC and repeatedly short-press the <kbd>End</kbd> key.</p>
+</li>
+<li>
+<p>2.3. Put the phone into the Fastboot mode with the following command (the script is in the archive):</p>
+</li>
+</ul><div>
+</div><pre class="prismjs line-numbers"><code class="language-">python3 mtk-bootseq.py FASTBOOT your_port
+</code></pre><div>
+</div><p>(where <code>your_port</code> is the port you detected at the previous step)</p><div>
+</div><ol start="3">
+<li>Flash the prepared cache image (the image is in the archive):</li>
+</ol><div>
+</div><pre class="prismjs line-numbers"><code class="language-">fastboot flash cache cache-jb.img -u
+</code></pre><div>
+</div><ol start="4">
+<li>Reconnect the USB cable and perform NORMAL reboot:</li>
+</ol><div>
+</div><pre class="prismjs line-numbers"><code class="language-">fastboot reboot
+</code></pre><div>
+</div><ol start="5">
+<li>
+<p>Verify that the Developer menu is in place (Settings &gt; Device &gt; Developer).</p>
+</li>
+<li>
+<p>Verify that you can get into ADB by first selecting the "ADB only" and then "ADB and DevTools" debug mode.</p>
+</li>
+<li>
+<p>Reboot the system into recovery - use the combination for your device to get into it, or enable ADB+DevTools access and run:</p>
+</li>
+</ol><div>
+</div><pre class="prismjs line-numbers"><code class="language-">adb reboot recovery
+</code></pre><div>
+</div><ol start="8">
+<li>
+<p>Reset the cache partition: find and select the "wipe cache partition" item in your stock recovery menu.</p>
+</li>
+<li>
+<p>Reboot back into the system and you'll have full developer access until the next factory reset!</p>
+</li>
+</ol><div>
+</div><blockquote class="is-info">
+<p>Theoretically, this method can also work on non-MediaTek devices (Spreadtrum or even Qualcomm) as long as you can put them into Fastboot mode and run the <code>fastboot flash cache cache-jb.img -u</code> command. Have fun!</p>
+</blockquote><div>
+</div>
+</body>
+</html>

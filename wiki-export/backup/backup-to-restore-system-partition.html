@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Backup to restore system partition</title>
+<meta name="description" content="Make a backup of your system partition so that you can restore it back to stock ROM with a custom recovery">
+<meta name="wikijs:path" content="backup/backup-to-restore-system-partition">
+<meta name="wikijs:id" content="38">
+</head>
+<body>
+<blockquote class="is-info">
+<p>This guide has been written originally by <a class="is-external-link" href="https://bananahackers.net">Ivan Alex HC</a></p>
+</blockquote><div>
+</div><h2 class="toc-header" id="what-you-need"><a href="#what-you-need" class="toc-anchor">¶</a> What you need</h2><div>
+</div><ul>
+<li>your kaiOS device</li>
+<li>a computer with <a class="is-internal-link is-valid-page" href="/en/development/adb">ADB</a> installed</li>
+<li>The <a class="is-external-link" href="https://groups.google.com/group/bananahackers/attach/15596b0f0a6906/RestoreSystem_signed.zip?part=0.1&amp;authuser=0">RestoreSystem_signed.zip</a> file</li>
+</ul><div>
+</div><h2 class="toc-header" id="steps"><a href="#steps" class="toc-anchor">¶</a> Steps</h2><div>
+</div><p>Before making extreme changes, take the following precautions:</p><div>
+</div><ol>
+<li>Create a backup of the system partition and save it on the SD card. Run as <a class="is-internal-link is-valid-page" href="/root">root</a> on your device (using <code>adb shell</code>):</li>
+</ol><div>
+</div><pre class="prismjs line-numbers"><code class="language-">dd if=/dev/block/bootdevice/by-name/system of=/sdcard/system.img bs=2048
+</code></pre><div>
+</div><ol start="2">
+<li>Place the <a class="is-external-link" href="https://groups.google.com/group/bananahackers/attach/15596b0f0a6906/RestoreSystem_signed.zip?part=0.1&amp;authuser=0">RestoreSystem_signed.zip</a><br>
+file on the SD card, next to system.img:</li>
+</ol><div>
+</div><pre class="prismjs line-numbers"><code class="language-">adb push RestoreSystem_signed.zip /sdcard/
+</code></pre><div>
+</div><ol start="3">
+<li>Permanently replace the recovery mode with a custom one (<a class="is-internal-link is-invalid-page" href="/root/recovery-mode">read the guide</a>).</li>
+<li>Now you can safely customize the system. To receive official updates you will need to restore everything by running the <code>RestoreSystem_signed.zip</code> file from Recovery. Once the process is complete, a system script will reinstall the stock version of the recovery on first boot.</li>
+</ol><div>
+</div><p><strong>Repeat this procedure every time you decide to start customizing only the system partition.</strong></p><div>
+</div>
+</body>
+</html>

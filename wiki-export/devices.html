@@ -1,0 +1,1648 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Devices</title>
+<meta name="description" content="REDIRECT: https://bananahackers.notion.site/devices">
+<meta name="wikijs:path" content="devices">
+<meta name="wikijs:id" content="137">
+</head>
+<body>
+<blockquote class="is-danger">
+<p>This page lacks the following devices: JioPhone Prima 2, HCmobi 4G Flip, B-Felix BF401, B-Felix BF402, and Energizer E288s.</p>
+<p>All of these devices are considered untested.</p>
+</blockquote>
+<p>This device table is taken from <a class="is-external-link" href="https://kaios.dev/2024/03/the-complete-list-of-kaios-phones-2024/">tbrrss's blog</a>, some information taken from bmndc's device table.</p>
+<p>This list was possible thanks to the feedbacks of our users, all people like you, and serves to guide developers in choosing a KaiOS device on which they can test applications, study bugs and improve the operating system as freely as possible using <a class="is-internal-link is-invalid-page" href="/development/adb">ADB</a> and <a class="is-internal-link is-valid-page" href="/development/webide">development tools</a>.</p>
+<p>Its thanks to the research of the community that it was possible to "free" these phones by bringing together the experiences of each of us.</p>
+<div class="table-container"><table>
+<thead>
+<tr>
+<th style="text-align:center"></th>
+<th style="text-align:left">What does this emoji mean?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">✅</td>
+<td style="text-align:left"><p><strong>Debug-enabled.</strong> ADB and DevTools can usually be used right away, after turning on debugging mode.</p><p>To turn on debugging mode, open <a class="is-external-link" href="https://w2d.js.org">https://w2d.js.org</a> on the device and follow the instructions. On some devices, it can also be activated by dialing <code>*#*#33284#*#*</code> or <code>*#*#0574#*#*</code> (see that device page for details).</p></td>
+</tr>
+<tr>
+<td style="text-align:center">⛔</td>
+<td style="text-align:left"><p><code>devtools.apps.forbidden-permissions</code> restriction is active on this device, which prohibits installing apps with <code>embed-apps</code>, <code>embed-widget</code> or <code>engmode-extension</code> permissions.</p><p>Remove this restriction by clearing the corresponding Device Preferences string.</p><p>(this is implied by default on KaiOS 2.5.3 onwards, but Cyan insists I add this symbol anyway)</p></td>
+</tr>
+<tr>
+<td style="text-align:center">⚠</td>
+<td style="text-align:left">Check the Notes column for any notes for accessing ADB and DevTools on this device.</td>
+</tr>
+<tr>
+<td style="text-align:center">🔒</td>
+<td style="text-align:left">Accessing ADB and DevTools on this device is <strong>NOT</strong> possible via the current means at the moment. More research is needed.</td>
+</tr>
+<tr>
+<td style="text-align:center">❓</td>
+<td style="text-align:left">BananaHackers team or other users haven't tested this device against the current methods. Contributions are welcome!</td>
+</tr>
+</tbody>
+</table></div>
+
+<div class="table-container"><table>
+<thead>
+<tr>
+<th>OEM</th>
+<th>Model name</th>
+<th>KaiOS ver.</th>
+<th style="text-align:center">Debug?</th>
+<th>Notes</th>
+<th>Market</th>
+<th>Form factor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GreatCall</td>
+<td><a class="is-internal-link is-valid-page" href="/devices/tcl/alcatel-4043s">Jitterbug Flip</a></td>
+<td>2.5</td>
+<td style="text-align:center">✅</td>
+<td>Originally runs FirefoxOS 2.2 but was later updated to use KaiOS 2.5</td>
+<td>US</td>
+<td>Flip</td>
+</tr>
+<tr>
+<td>Alcatel</td>
+<td><a class="is-internal-link is-valid-page" href="/devices/tcl/alcatel-4044">Alcatel GO FLIP 2</a></td>
+<td>1.0</td>
+<td style="text-align:center">✅</td>
+<td>dial <code>##3424#</code> after enabling debug mode</td>
+<td>US</td>
+<td>Flip</td>
+</tr>
+<tr>
+<td>Alcatel</td>
+<td><a class="is-internal-link is-valid-page" href="/devices/tcl/alcatel-4052">Alcatel GO FLIP 3</a></td>
+<td>2.5</td>
+<td style="text-align:center">👹</td>
+<td></td>
+<td>US</td>
+<td>Flip</td>
+</tr>
+<tr>
+<td>Alcatel</td>
+<td>Alcatel GO FLIP 4</td>
+<td>3.0</td>
+<td style="text-align:center">🔒</td>
+<td>ADB unauthorized, u/tbrrss</td>
+<td>US</td>
+<td>Flip</td>
+</tr>
+<tr>
+<td>Alcatel</td>
+<td>Alcatel SMARTFLIP</td>
+<td>2.5</td>
+<td style="text-align:center">👹</td>
+<td></td>
+<td>US</td>
+<td>Flip</td>
+</tr>
+<tr>
+<td>TCL</td>
+<td>TCL Flip Pro</td>
+<td>3.0</td>
+<td style="text-align:center">🔒</td>
+<td>ADB does not detect device</td>
+<td>US</td>
+<td>Flip</td>
+</tr>
+<tr>
+<td>TCL</td>
+<td>TCL Flip 3</td>
+<td>3.1</td>
+<td style="text-align:center">🔒</td>
+<td>ADB unauthorized</td>
+<td>US</td>
+<td>Flip</td>
+</tr>
+<tr>
+<td>TCL</td>
+<td>TCL Flip 4</td>
+<td>4.0</td>
+<td style="text-align:center">✅⚠️</td>
+<td><p>Normal userspace ADB shell and features work out of the box, but FF Nightly's remote debugger can't connect to this device (different TCP port?)</p><p><code>appscmd</code> returns "ADB Error Missing package".</p><p><i>kudos to helixnebula77 on Discord!</i></p></td>
+<td>US</td>
+<td>Flip</td>
+</tr>
+<tr>
+<td>Jio</td>
+<td><a class="is-internal-link is-valid-page" href="/devices/jio-phone">JioPhone</a></td>
+<td>2.5</td>
+<td style="text-align:center">👹</td>
+<td></td>
+<td>India</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Jio</td>
+<td><a class="is-internal-link is-valid-page" href="/devices/jio-phone">JioPhone 2</a></td>
+<td>2.5</td>
+<td style="text-align:center">👹</td>
+<td></td>
+<td>India</td>
+<td>QWERTY</td>
+</tr>
+<tr>
+<td>Jio</td>
+<td>JioPhone Prima 4G</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>India</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>CAT</td>
+<td>CAT B35</td>
+<td>2.5.1</td>
+<td style="text-align:center">👹👾</td>
+<td>Requires extracting using EDL and using w2d to enable debugging.</td>
+<td>Global</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Doro</td>
+<td><a class="is-internal-link is-valid-page" href="/devices/doro-706070507070">Doro 7050/60/70</a></td>
+<td>2.5</td>
+<td style="text-align:center">👾</td>
+<td>FFBM must first be enabled via Power + Vol-, run the command <code>adb shell start b2g</code>, and make the dev menu permanent via Wallace Toolbox</td>
+<td>Global</td>
+<td>Flip</td>
+</tr>
+<tr>
+<td>Maxcom</td>
+<td><a class="is-internal-link is-valid-page" href="/devices/Maxcom-MK241">Maxcom MK241</a></td>
+<td>2.5.1</td>
+<td style="text-align:center">👹</td>
+<td></td>
+<td>Europe</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Maxcom</td>
+<td><a class="is-internal-link is-valid-page" href="/devices/Maxcom-MK281">Maxcom MK281</a></td>
+<td>2.5.1.1</td>
+<td style="text-align:center">👾</td>
+<td></td>
+<td>Europe</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Maxcom</td>
+<td>Comfort MK399</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Europe</td>
+<td>Flip</td>
+</tr>
+<tr>
+<td>Multilaser</td>
+<td>Multilaser ZAPP</td>
+<td>2.5</td>
+<td style="text-align:center">✅</td>
+<td></td>
+<td>Brazil</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Multilaser</td>
+<td>Multilaser ZAPP II 3G</td>
+<td>2.5</td>
+<td style="text-align:center">👾</td>
+<td></td>
+<td>Brazil</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>myPhone</td>
+<td>Up Smart 3G</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Europe</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>myPhone</td>
+<td>Up Smart LTE</td>
+<td>2.5</td>
+<td style="text-align:center">🔒</td>
+<td></td>
+<td>Europe</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Positivo</td>
+<td>Positivo P70S</td>
+<td>2.5</td>
+<td style="text-align:center">✅</td>
+<td></td>
+<td>Brazil</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Hammer</td>
+<td>Hammer 5 Smart</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Europe</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>HMD</td>
+<td><a class="is-internal-link is-valid-page" href="/devices/nokia/nokia-argon">Nokia 8110 4G</a></td>
+<td>2.5.1</td>
+<td style="text-align:center">✅</td>
+<td></td>
+<td>Global</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>HMD</td>
+<td><a class="is-internal-link is-valid-page" href="/devices/nokia/nokia-beatles">Nokia 2720 Flip</a></td>
+<td>2.5.2.2</td>
+<td style="text-align:center"></td>
+<td>Debug-enabled on KaiOS 2.5.2 (until build <abbr title="number">no.</abbr> 22.xx.xx.xx)<br>Requires patching the boot partition beforehand on KaiOS 2.5.2.2 (from build <abbr title="number">no.</abbr> 30.00.17.05)</td>
+<td>Global</td>
+<td>Flip</td>
+</tr>
+<tr>
+<td>HMD</td>
+<td><a class="is-internal-link is-valid-page" href="/devices/nokia/nokia-coconut">Nokia 800 Tough</a></td>
+<td>2.5.2.2</td>
+<td style="text-align:center">👹</td>
+<td>Debug-enabled on KaiOS 2.5.2 (until build <abbr title="number">no.</abbr> 22.xx.xx.xx)<br>Requires patching the boot partition beforehand on KaiOS 2.5.2.2 (from build <abbr title="number">no.</abbr> 30.00.17.05)</td>
+<td>Global</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>HMD</td>
+<td>Nokia 2720 V Flip</td>
+<td>2.5.4</td>
+<td style="text-align:center">🔒</td>
+<td></td>
+<td>US</td>
+<td>Flip</td>
+</tr>
+<tr>
+<td>HMD</td>
+<td><a class="is-internal-link is-valid-page" href="/devices/nokia/nokia-leo">Nokia 6300 4G</a></td>
+<td>2.5</td>
+<td style="text-align:center">✅⛔</td>
+<td></td>
+<td>Global</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>HMD</td>
+<td><a class="is-internal-link is-valid-page" href="/devices/nokia/nokia-sparkler">Nokia 8000 4G</a></td>
+<td>2.5</td>
+<td style="text-align:center">✅⛔</td>
+<td></td>
+<td>Global</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>HMD</td>
+<td>Nokia 2760 Flip</td>
+<td>3.0</td>
+<td style="text-align:center">🔒</td>
+<td>ADB unauthorized</td>
+<td>US</td>
+<td>Flip</td>
+</tr>
+<tr>
+<td>HMD</td>
+<td><a class="is-internal-link is-valid-page" href="/devices/nokia/nokia-weeknd">Nokia 2780 Flip</a></td>
+<td>3.1</td>
+<td style="text-align:center">👹</td>
+<td>ADB unauthorized</td>
+<td>US</td>
+<td>Flip</td>
+</tr>
+<tr>
+<td>HMD</td>
+<td>HMD Barbie Phone</td>
+<td>3.1</td>
+<td style="text-align:center">🔒</td>
+<td></td>
+<td>US</td>
+<td>Flip</td>
+</tr>
+<tr>
+<td>TracFone</td>
+<td>My Flip 2 4G</td>
+<td>2.5</td>
+<td style="text-align:center">✅⛔</td>
+<td></td>
+<td>US</td>
+<td>Flip</td>
+</tr>
+<tr>
+<td>Cingular</td>
+<td>Cingular Flex 4G</td>
+<td>2.5</td>
+<td style="text-align:center">✅⛔</td>
+<td>No rooting</td>
+<td>US</td>
+<td>Flip</td>
+</tr>
+<tr>
+<td>Cingular</td>
+<td>Cingular Flex 2 (Debut Flex)</td>
+<td>3.1</td>
+<td style="text-align:center">🔒</td>
+<td>Debugging mode can be turned on with W2D, but phone shows up in ADB as <code>unauthorized</code> (thanks u/canyouswim73!)</td>
+<td>US</td>
+<td></td>
+</tr>
+<tr>
+<td>Cingular</td>
+<td>Cingular Flip 2</td>
+<td>1.0</td>
+<td style="text-align:center">✅</td>
+<td></td>
+<td>US</td>
+<td>Flip</td>
+</tr>
+<tr>
+<td>Cingular</td>
+<td>Cingular Flip 3 (Q28A)</td>
+<td>2.5</td>
+<td style="text-align:center">👹</td>
+<td></td>
+<td>US</td>
+<td>Flip</td>
+</tr>
+<tr>
+<td>Consumer Cellular</td>
+<td><a class="is-internal-link is-valid-page" href="/devices/iris-flip">IRIS Flip</a></td>
+<td>3.1</td>
+<td style="text-align:center">🔒</td>
+<td>Enable ADB via <code>*#*#9527#*#*</code></td>
+<td>US</td>
+<td>Flip</td>
+</tr>
+<tr>
+<td>Orbic</td>
+<td>Journey V 4G</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>US</td>
+<td>Flip</td>
+</tr>
+<tr>
+<td>Orbic</td>
+<td><a class="is-internal-link is-valid-page" href="/devices/orbic-o4f231">JOURNEY Pro 4G</a></td>
+<td>3.1</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Japan</td>
+<td>Flip</td>
+</tr>
+<tr>
+<td>Blu</td>
+<td>Zoey Smart 3G</td>
+<td>2.5</td>
+<td style="text-align:center">👾</td>
+<td></td>
+<td>Global</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Blu</td>
+<td>Tank Mega</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Global</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Blu</td>
+<td>Flex B300V</td>
+<td>3.1</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Global</td>
+<td>Flip</td>
+</tr>
+<tr>
+<td>Cricket</td>
+<td>Debut Flip</td>
+<td>3.1</td>
+<td style="text-align:center">🔒</td>
+<td></td>
+<td>US</td>
+<td>Flip</td>
+</tr>
+<tr>
+<td>SPC</td>
+<td>Jasper</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Europe</td>
+<td>Flip</td>
+</tr>
+<tr>
+<td>SPC</td>
+<td>Jasper 2 4G</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Europe</td>
+<td>Flip</td>
+</tr>
+<tr>
+<td>TIM</td>
+<td>TIM Social 4G</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Europe</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Aspera</td>
+<td>Aspera R40</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Australia</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Aspera</td>
+<td>Aspera F30 4G</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Australia</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>R3Di</td>
+<td>FR150 Bright Flip</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>US</td>
+<td>Flip</td>
+</tr>
+<tr>
+<td>Mobicel</td>
+<td>S1 Smart 4G</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>South Africa</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>MTN</td>
+<td>MTN Smart</td>
+<td>2.5</td>
+<td style="text-align:center">✅</td>
+<td></td>
+<td>Africa</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Jazz</td>
+<td>Digit 4G</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Pakistan</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Jazz</td>
+<td>Digit 4G Music</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Pakistan</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Jazz</td>
+<td>Digit 4G Elite</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Pakistan</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Jazz</td>
+<td>Digit 4G Power</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Pakistan</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Jazz</td>
+<td>Digit 4G Power Max</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Pakistan</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Jazz</td>
+<td>Digit 4G Bold</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Pakistan</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Jazz</td>
+<td>Digit 4G Star</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Pakistan</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Jazz</td>
+<td>Digit 4G Defender</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Pakistan</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Jazz</td>
+<td>Digit 4G Shine</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Pakistan</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Orange</td>
+<td>Sanza</td>
+<td>2.5</td>
+<td style="text-align:center">✅</td>
+<td></td>
+<td>Africa</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Orange</td>
+<td>Sanza XL 4G (it9301)</td>
+<td>2.5</td>
+<td style="text-align:center">✅</td>
+<td></td>
+<td>Africa</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Orange</td>
+<td>Neva Link</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Global</td>
+<td>Flip</td>
+</tr>
+<tr>
+<td>Orange</td>
+<td>Neva Mini</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Global</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Orange</td>
+<td>Orange K2</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Africa</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Alcatel</td>
+<td>Alcatel 3078</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>LATAM</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Alcatel</td>
+<td>Alcatel 3088</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Global</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Alcatel</td>
+<td>Alcatel 3088X</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>LATAM</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Altan</td>
+<td>Altan K26</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Mexico</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Energizer</td>
+<td>Energizer H280S</td>
+<td>2.5</td>
+<td style="text-align:center">✅</td>
+<td></td>
+<td>Global</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Energizer</td>
+<td>Energizer E241S</td>
+<td>2.5</td>
+<td style="text-align:center">✅</td>
+<td></td>
+<td>Global</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Energizer</td>
+<td>Energizer E280S</td>
+<td>2.5</td>
+<td style="text-align:center">✅</td>
+<td>u/gogolplex-pt</td>
+<td>Global</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Energizer</td>
+<td>Energizer E282SC</td>
+<td>2.5</td>
+<td style="text-align:center">🔒</td>
+<td>u/nicalejo</td>
+<td>Global</td>
+<td>Flip</td>
+</tr>
+<tr>
+<td>Energizer</td>
+<td>Energizer E242S</td>
+<td>2.5</td>
+<td style="text-align:center">🔒</td>
+<td>u/CaramelSpoonful</td>
+<td>Global</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>TECNO</td>
+<td>TECNO T901</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Africa</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>TECNO</td>
+<td>TECNO T920d 4G</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Africa</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Tigo</td>
+<td>Tigo T-Smart</td>
+<td>2.5</td>
+<td style="text-align:center">✅</td>
+<td></td>
+<td>Africa</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>VMK</td>
+<td>Elikia Moke 2</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Africa</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Muni</td>
+<td>Muni Smart 4G</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Africa</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Lemok</td>
+<td>Lehumo Smart 4G</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Africa</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>QMobile</td>
+<td>QMobile 4G Plus</td>
+<td>2.5</td>
+<td style="text-align:center">✅</td>
+<td></td>
+<td>Pakistan</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Vodacom</td>
+<td>Smart Kitochi (Azumi)</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Tanzania</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Vodacom</td>
+<td>Smart Kitochi (Vida)</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Tanzania</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Vodacom</td>
+<td>Vibe 4G</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Lesotho</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Qubo</td>
+<td>Qubo Rainbow P280</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Europe</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>GeoPhone</td>
+<td>GeoPhone T15</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Bangladesh</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>GeoPhone</td>
+<td>GeoPhone T19</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Bangladesh</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>GeoPhone</td>
+<td>GeoPhone T19i</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Bangladesh</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>CellAllure</td>
+<td>Smart Temp</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>LATAM</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>DIXON</td>
+<td>DIXON XK1</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>South Africa</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>RAM9</td>
+<td>RAM9 Plum 4G</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Global</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Xandos</td>
+<td>Xandos X5 3G</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Mexico</td>
+<td>QWERTY</td>
+</tr>
+<tr>
+<td>GHIA</td>
+<td><a class="is-internal-link is-valid-page" href="/devices/ghia-gqwerty">GHIA GQWERTY</a></td>
+<td>2.5.1.2</td>
+<td style="text-align:center">✅</td>
+<td></td>
+<td>Mexico</td>
+<td>QWERTY</td>
+</tr>
+<tr>
+<td>GHIA</td>
+<td>GHIA KoX1</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Mexico</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>GHIA</td>
+<td>GHIA GK3G</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Mexico</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Logicom</td>
+<td><a class="is-internal-link is-valid-page" href="/devices/logicom-lk283">Kay 283</a></td>
+<td>2.5.1</td>
+<td style="text-align:center">✅</td>
+<td></td>
+<td>Europe</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Logicom</td>
+<td>Kay 284 4G</td>
+<td>2.5</td>
+<td style="text-align:center">✅⛔</td>
+<td><a class="is-external-link" href="https://discord.com/users/1228357641307422754">@xy_cy on r/KaiOS Discord Server</a></td>
+<td>Europe</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Hyundai</td>
+<td>Hyundai L365</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Global</td>
+<td>Flip</td>
+</tr>
+<tr>
+<td>VIETTEL</td>
+<td>VIETTEL V6504</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td>Press and hold 2 on boot to enter Recovery mode</td>
+<td>Vietnam</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>VIETTEL</td>
+<td>VIETTEL V1207</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Vietnam</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>VIETTEL</td>
+<td>VIETTEL BKAV C85</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Vietnam</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Corn</td>
+<td>Smart K 3G</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Global</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Telma</td>
+<td>Wi-kif 3G</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Africa</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Telma</td>
+<td>Wi-kif 4G+</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Africa</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Telma</td>
+<td>Wi-kif Max 4G</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Africa</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Crosscall</td>
+<td><a class="is-internal-link is-valid-page" href="/devices/crosscall-core-s4">Core-S4</a></td>
+<td>2.5.3.2</td>
+<td style="text-align:center">✅⛔</td>
+<td></td>
+<td>Europe</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>i-PLUS</td>
+<td>i-PLUS i4G</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Africa</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>iPRO</td>
+<td>iPRO Geniphone A22</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Global</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>iPRO</td>
+<td>iPRO Smart 2.4S</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Global</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>WINTEK</td>
+<td>W209 3G</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Ethopia</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Symphony</td>
+<td>Symphony PD1 4G</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Bangladesh</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>VGO TEL</td>
+<td>VGO TEL Smart HiFi</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Pakistan</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Unitel</td>
+<td>Unitel Wifone (M42445)</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Africa</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Safaricom</td>
+<td>Kimem Kerefa</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Africa</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Gigaset</td>
+<td>Gigaset GL7</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Europe</td>
+<td>Flip</td>
+</tr>
+<tr>
+<td>Smart</td>
+<td>Smart Nano II</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Global</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Logan</td>
+<td>Panita</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>LATAM</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Unonu</td>
+<td>Unonu K8</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>LATAM</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Sveon</td>
+<td>Sveon SMB300</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>LATAM</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Logicom</td>
+<td>Logic B8K Dual</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Global</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>IKU</td>
+<td>IKU V400</td>
+<td>2.5</td>
+<td style="text-align:center">✅</td>
+<td></td>
+<td>UAE</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Nobby</td>
+<td>Nobby 231</td>
+<td>2.5</td>
+<td style="text-align:center">✅</td>
+<td></td>
+<td>Russia</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Nobby</td>
+<td>Nobby 240 LTE</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Russia</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>IDC</td>
+<td>IDC Voice 20 4G</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Russia</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Wonder</td>
+<td>Wonder L2407 4G</td>
+<td>2.5</td>
+<td style="text-align:center">✅</td>
+<td></td>
+<td>Kenya</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Africell</td>
+<td>Afriphone Smart 3G</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Africa</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Zantel</td>
+<td>Zantel Smarta</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Tanzania</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Smart</td>
+<td>Smart TZ1</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Tanzania</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Advan</td>
+<td>Hape Online 4G</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Indonesia</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>WizPhone</td>
+<td>WizPhone WP006</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Indonesia</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Sigma</td>
+<td>X-Style S3500 sKai</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Ukraine</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Blackview</td>
+<td><a class="is-internal-link is-valid-page" href="/devices/blackview-n1000">Blackview N1000</a></td>
+<td>2.5.3.2</td>
+<td style="text-align:center">👹</td>
+<td><a class="is-external-link" href="https://discord.com/channels/472006912846594048/472006912846594050/1329457139449856093">timofei.agafonov on r/KaiOS Discord Server</a>, use <a class="is-external-link" href="https://github.com/bkerler/mtkclient">https://github.com/bkerler/mtkclient</a> to boot patch</td>
+<td>Ukraine</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Lanix</td>
+<td>Lanix U340</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Mexico</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Accent</td>
+<td>Accent Nubia 50K</td>
+<td>2.5</td>
+<td style="text-align:center">✅</td>
+<td></td>
+<td>Morocco</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Accent</td>
+<td>Accent Nubia 60K</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Morocco</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Flow</td>
+<td>Alpha B10 Flow</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Caribbean</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Econet</td>
+<td>Econet Atom 3G</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Zimbabwe</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>TTfone</td>
+<td><a class="is-internal-link is-valid-page" href="/devices/ttfone-tt240">TTfone TT240</a></td>
+<td>2.5.1.1</td>
+<td style="text-align:center">✅</td>
+<td><a class="is-external-link" href="https://discord.com/channels/472006912846594048/472006912846594050/1173821435802820648">.yarnamamite on r/KaiOS Discord Server</a></td>
+<td>UK</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>ZTE</td>
+<td>ZTE Z2316 4G</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Global</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>ZTE</td>
+<td>ZTE Z2317 4G</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Global</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Mango</td>
+<td>AKEZA 4G</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Rowanda</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Mango</td>
+<td>AKABUTO 4G</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Rowanda</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Itel</td>
+<td>Itel it9200 4G</td>
+<td>2.5.1.2</td>
+<td style="text-align:center">👾</td>
+<td><a class="is-external-link" href="https://discord.com/channels/472006912846594048/472006912846594050/1260455981218009120">imchocomint on r/KaiOS Discord Server</a></td>
+<td>Global</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Itel</td>
+<td>Itel it9300</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Global</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Lava</td>
+<td>Lava Captain 11 3G</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Global</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Condor</td>
+<td>Condor FP216L</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Global</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Aligator</td>
+<td>Aligator K50 eXtremo</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Czechia</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Fise</td>
+<td>Fise M32421</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Global</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Fise</td>
+<td>Fise M32424</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Global</td>
+<td>QWERTY</td>
+</tr>
+<tr>
+<td>Fise</td>
+<td>Fise M32428</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Global</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Fise</td>
+<td>Fise M42421</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Global</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Fise</td>
+<td>Fise M42421A</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Global</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Fise</td>
+<td>Fise M42428</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Global</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Fise</td>
+<td>Fise M32433 3G</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Global</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Fise</td>
+<td>Fise M42433</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Global</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Fise</td>
+<td>Fise M42842</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Global</td>
+<td>Flip</td>
+</tr>
+<tr>
+<td>Kammunica</td>
+<td>La Mano</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Europe</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>G-Plus</td>
+<td>G-Plus F5</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Taiwan</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>Red-X</td>
+<td>Red X Revolver</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Papua New Guinea</td>
+<td>Candybar</td>
+</tr>
+<tr>
+<td>BMobile</td>
+<td>BMobile W125K</td>
+<td>2.5</td>
+<td style="text-align:center">❓</td>
+<td></td>
+<td>Europe</td>
+<td>Candybar</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h1 class="toc-header" id="guide"><a href="#guide" class="toc-anchor">¶</a> Guide</h1>
+<p><strong>The sideload of applications and the ability to access the debug tools belongs to the nature of Firefox OS, which is the heart that moves KaiOS, and should be so for all.</strong></p>
+<p>The devices supported by the Development Tools (WebIDE, kaiosrt, ADB, etc...) require access to the <a class="is-internal-link is-valid-page" href="/development/debug-mode">USB debugging</a>, normally accessible <a class="is-internal-link is-valid-page" href="/devices/debug-enabled">using codes</a>, however, there are many devices whose access requires <a class="is-internal-link is-valid-page" href="/development">specific tools</a> to manipulate the partitions, safely (<a class="is-internal-link is-valid-page" href="/install-omnisd/enable-adb-devtools">userdata</a> or <a class="is-internal-link is-valid-page" href="/install-omnisd/cache-injection">cache</a>) or in a risky way (<a class="is-internal-link is-valid-page" href="/root/custom-firmware">boot</a>). <strong>It all depends on the OEMs and their decision to hide or not the natural properties of the software once installed on their devices.</strong></p>
+<p>After two years of research, since summer 2018, we have finally come to a precise pattern on how jailbreak works on different KaiOS devices.</p>
+<p>The approach is based on the type of processor used on the device, Qualcomm, Spreadtrum or Mediatek (<a class="is-internal-link is-invalid-page" href="/install-omnisd/">learn more here</a>):</p>
+<p><strong>Qualcomm</strong> devices are the most prone to OEM blocking (CAT, Doro, Alcatel...), but for some of them debugging is the easier (Nokia), using just one code.</p>
+<p><strong>Spreadtrum</strong> devices use codes, just like Qualcomm phones, but statistically they are the most numerous among debug-enabled devices.</p>
+<p><strong>Mediatek</strong> devices do not have codes, but are much more versatile for Fastboot connections.</p>
+<p>The devices in this list are broken down according to five search situations in which the researcher attempted to enable USB debugging and the Developer menu. We can further subdivide them on the basis of effectiveness and utility:</p>
+<p><strong>From the first to the fourth</strong> situation all the devices enabled for debugging are listed.</p>
+<p><strong>The fifth</strong> concerns devices that are still locked (for now).</p>
+<p>We start by listing the debug-enabled devices, and then move on to locked phones up, ending with the devices unknown. If you want to let us know about any KaiOS phone, please edit the wiki. It will be of great help to other people like you. Because alone we are nothing, but all together we are so much!</p>
+<p>Let's see them together. Just click on the devices with the name underlined for more details.</p>
+<h2 class="toc-header" id="devices-where-debugging-is-possible"><a href="#devices-where-debugging-is-possible" class="toc-anchor">¶</a> Devices where debugging is possible</h2>
+<p>Start by reading the device class features listed below to understand what you can do with your device. Detect the chipset model, so you know where to start.</p>
+<h3 class="toc-header" id="using-the-integrated-browser-bonus"><a href="#using-the-integrated-browser-bonus" class="toc-anchor">¶</a> using the integrated browser (BONUS)</h3>
+<p>This solution is not based on any particular situation, as it is a natural capability of KaiOS, discovered on September 22, 2020 by Tbrrss (on Discord) and implemented in a web page by Luxferre. It consists to connect the browser of your phone to <a class="is-external-link" href="https://w2d.bananahackers.net/">https://w2d.bananahackers.net/</a> to open the hidden Developer Menu, then select "Debugger" and enable "ADB and DevTools", a bug icon should appear in the system tray above. Try it now from your KaiOS phone:</p>
+<p><a class="is-external-link" href="https://w2d.bananahackers.net">https://w2d.bananahackers.net</a></p>
+<p>Listed below are all devices on which Development Tools have been proven to work properly and without adding patches to the boot partition:</p>
+<ul>
+<li><a class="is-internal-link is-invalid-page" href="/devices/alcatel-ot-4044">Alcatel 4044C/N/W</a></li>
+<li>AT&amp;T Cingular Flip IV [U102AA]</li>
+<li><a class="is-internal-link is-valid-page" href="/devices/spreadtrum-based">BLU Zoey Smart</a></li>
+<li><a class="is-internal-link is-valid-page" href="/devices/doro-706070507070">Doro 7050 [DFC-0180]</a></li>
+<li><a class="is-internal-link is-valid-page" href="/devices/doro-706070507070">Doro 7060 &amp; 7070 [DFC-0190]</a></li>
+<li><a class="is-internal-link is-valid-page" href="/devices/jio-phone">Jio Lyf F10Q/F30C</a></li>
+<li><a class="is-internal-link is-valid-page" href="/devices/jio-phone">Jio Lyf F50Y/F90M</a></li>
+<li><a class="is-internal-link is-valid-page" href="/devices/jio-phone">Jio Lyf F120B/F220B</a></li>
+<li><a class="is-internal-link is-valid-page" href="/devices/jio-phone">Jio Lyf F250Y</a></li>
+<li><a class="is-internal-link is-valid-page" href="/devices/jio-phone">Jio Lyf LF-2403/2403N</a></li>
+<li><a class="is-internal-link is-valid-page" href="/devices/Maxcom-MK281">Maxcom MK281</a></li>
+</ul>
+<p><strong>This solution has proven effective not only for debug-enabled devices</strong> (situation 1 and 2), <strong>but also for many models that have been classified as "Debug-locked"</strong>, for example, Blu Zoey Smart, various Qualcomm-based Jio phones and CAT B35 (see situation 4). NOTE that only Doro-branded KaiOS phones require to be started in FFBM mode in order to use ADB and WebIDE.</p>
+<p>On any other device, if using the "adb devices" command you get "unauthorized" as output message, you probably need to patch the boot partition. Use Fastboot (see <a class="is-internal-link is-valid-page" href="/devices/mediatek-based">MEDIATEK-BASED</a> devices) or jump to the situation 4.</p>
+<h3 class="toc-header" id="using-one-codesituation-1"><a href="#using-one-codesituation-1" class="toc-anchor">¶</a> Using one code(situation 1)</h3>
+<p>This situation is typical of Qualcomm-based devices. If the code <code>*#*#33284#*#*</code> needed for debugging works, we must verify if we have access to ADB and WebIDE.</p>
+<p>Listed below are all Qualcomm-based devices where this rule is confirmed:</p>
+<ul>
+<li><a class="is-internal-link is-invalid-page" href="/devices/alcatel-ot-4044">Alcatel 4044O</a></li>
+<li><a class="is-internal-link is-invalid-page" href="/devices/alcatel-ot-4044">Alcatel 4044T</a></li>
+<li><a class="is-internal-link is-invalid-page" href="/devices/nokia-coconut">Nokia 800 Tough</a></li>
+<li><a class="is-internal-link is-valid-page" href="/devices/debug-enabled">Nokia 2720 Flip</a></li>
+<li><a class="is-internal-link is-invalid-page" href="/devices/nokia-8110-4g">NOKIA 8110 4G</a></li>
+<li><a class="is-internal-link is-invalid-page" href="/devices/nokia-8110-4g">Nokia 8110 4G (Jio version)</a></li>
+</ul>
+<p>Although this situation is the easiest to move into, many other Qualcomm-based devices (for example Doro, CAT and Maxcom) are more likely to be "debug-locked" by their manufacturers, so by knowing this rule, we can be more aware of the problems we might encounter if we wanted to develop applications on a KaiOS device (skip to the points 4 and 5 for more information about debug-locked Qualcomm phones).</p>
+<h3 class="toc-header" id="using-two-codessituation-2"><a href="#using-two-codessituation-2" class="toc-anchor">¶</a> Using two codes(situation 2)</h3>
+<p>This situation is typical of Spreadtrum-based devices. If the code <code>*#*#33284#*#*</code> needed for debugging works, we must verify if we have access to ADB and WebIDE. If the result is negative, enable debugging using the code <code>*#*#0574#*#*</code> and retry the access to <a class="is-internal-link is-invalid-page" href="/development/adb">ADB</a> and <a class="is-internal-link is-valid-page" href="/development/webide">WebIDE</a>. If all goes well we can use <a class="is-internal-link is-valid-page" href="/root/temporary-root">Wallace-toolbox</a> to perform a "privileged factory reset" and make the jailbreak permanent. Like before, all Spreadtrum-based phones where this rule is confirmed are listed here:</p>
+<ul>
+<li>Energizer E241</li>
+<li>Energizer E241s</li>
+<li>Energizer H280s</li>
+<li>IKU V400</li>
+<li>MTN Smart 3G</li>
+<li>Nobby 231</li>
+<li>Orange Sanza</li>
+<li>Orange Sanza XL</li>
+<li>Positivo P70S</li>
+<li>QMobile 4G Plus</li>
+<li>Tigo T-Smart</li>
+<li>Wonder L2407 4G</li>
+<li>Accent Nubia 50K</li>
+</ul>
+<h4 class="toc-header" id="other-unknown-spreadtrum-based-phones"><a href="#other-unknown-spreadtrum-based-phones" class="toc-anchor">¶</a> other unknown Spreadtrum-based phones</h4>
+<p>Listed below are some unknown Spreadtrum-based phones that should work the same way as the ones just listed above, but we don't have any researchers on them to confirm or deny this rule:</p>
+<ul>
+<li>Africell Afriphone</li>
+<li>Altan K26</li>
+<li>iPRO Geniphone A22</li>
+<li>TECNO T901</li>
+<li>Viettel BKav C85</li>
+<li>Zantel Smarta</li>
+</ul>
+<blockquote>
+<p>Edit this list and add to it as needed.</p>
+</blockquote>
+<h3 class="toc-header" id="using-cache-injection-situation-3"><a href="#using-cache-injection-situation-3" class="toc-anchor">¶</a> Using cache-injection (situation 3)</h3>
+<p>This situation is typical of Mediatek-based devices. The debug code does not work, let's check if <a class="is-internal-link is-invalid-page" href="/development/adb">Fastboot</a> is available and if it is possible to flash the "cache" partition. If all goes well, use the <a class="is-internal-link is-valid-page" href="/install-omnisd/cache-injection">"cache injection" method</a>, and we will get the Developer menu. This rule was tested and confirmed on:</p>
+<ul>
+<li><a class="is-internal-link is-valid-page" href="/devices/mediatek-based">Hape Online</a></li>
+<li><a class="is-internal-link is-valid-page" href="/devices/mediatek-based">Jazz Digit 4G</a></li>
+<li><a class="is-internal-link is-valid-page" href="/devices/mediatek-based">Sigma X-Style S3500 sKai</a></li>
+</ul>
+<h4 class="toc-header" id="other-unknown-mediatek-based-phones"><a href="#other-unknown-mediatek-based-phones" class="toc-anchor">¶</a> Other unknown Mediatek-based phones</h4>
+<p>Listed below are some unknown Mediatek-based phones that should work the same way as the ones just listed above, but we don't have any researchers on them to confirm or deny this rule:</p>
+<ul>
+<li>Africell Vida K242</li>
+<li>DIXON XK1</li>
+<li>GeoPhone T15</li>
+<li>Ghia KOX1</li>
+<li>HAMMER 5 Smart</li>
+<li>Lanix U340</li>
+<li>Orange Neva Link</li>
+<li>Telma Wi-Kif 4G +</li>
+<li>TNM Smart 4G</li>
+<li>Vodacom Smart Kitochi</li>
+</ul>
+<p>Please, edit this page if you have any further information. It will help many other people in their choice.</p>
+<p>If all of the situations seen so far have not been successful, your device is Debug-locked (situations 4 and 5).</p>
+<h3 class="toc-header" id="using-flashing-tools-situation-4"><a href="#using-flashing-tools-situation-4" class="toc-anchor">¶</a> Using flashing tools (situation 4)</h3>
+<p>This situation is typical for devices that are no longer locked (see "situation 5"). The debug code does not work and Fastboot is not available even to flash the partitions. Check if we have other tools to flash the partitions. If yes, we can use the "cache injection" method, or the "manual jailbreak", and we will get the "developer" menu.</p>
+<ul>
+<li><a class="is-internal-link is-valid-page" href="/devices/qualcomm-based">Alcatel A405DL</a></li>
+<li><a class="is-internal-link is-valid-page" href="/devices/qualcomm-based">Alcatel A406DL</a></li>
+<li><a class="is-internal-link is-invalid-page" href="/devices/alcatel-4052rcwz">Alcatel Go Flip 3</a></li>
+<li><a class="is-internal-link is-invalid-page" href="/devices/alcatel-4052rcwz">Alcatel SMARTFLIP</a></li>
+<li><a class="is-internal-link is-valid-page" href="/devices/qualcomm-based">CAT B35</a></li>
+<li><a class="is-internal-link is-valid-page" href="/devices/jio-phone">Jio Lyf F211S/F221S/F271I</a></li>
+<li><a class="is-internal-link is-valid-page" href="/devices/jio-phone">Jio Lyf F41T/F61F/F81E</a></li>
+<li><a class="is-internal-link is-valid-page" href="/devices/jio-phone">Jio Lyf F101K/LF-2401/2402</a></li>
+<li><a class="is-internal-link is-valid-page" href="/devices/jio-phone">Jio Phone 2 (Jio Lyf F300B)</a></li>
+<li><a class="is-internal-link is-valid-page" href="/en/devices/Maxcom-MK241">Maxcom MK241</a></li>
+</ul>
+<h3 class="toc-header" id="but-not-for-now-debug-locked-situation-5"><a href="#but-not-for-now-debug-locked-situation-5" class="toc-anchor">¶</a> ...but not for now: Debug-locked (situation 5)</h3>
+<p>The situation 5 includes all the devices in which the debug code does not work, Fastboot is not available and we do not even have the tools to perform the partition flash. Those interested in developing applications for KaiOS are advised to do not buy one of these phones:</p>
+<p>All of the known locked phones are Qualcomm-based and sold exclusively in Europe (CAT, Doro and Maxcom) and the United States (Alcatel and Doro), however, with the right tools we would be able to bring them back to situation 4, (see above), unlocking them, as has already happened for CAT B35, Alcatel A405DL and Maxcom MK241. Although debugging is not possible, you can use a non-root "adb shell" on them. <a class="is-internal-link is-invalid-page" href="/devices/adb-no-debugging">Find out how to do on their common page</a></p>
+<h2 class="toc-header" id="non-classifiable-devices"><a href="#non-classifiable-devices" class="toc-anchor">¶</a> Non-classifiable devices</h2>
+<h3 class="toc-header" id="unspecified-chipset"><a href="#unspecified-chipset" class="toc-anchor">¶</a> Unspecified chipset</h3>
+<p>Listed here are some devices whose chipset is not specified anywhere:</p>
+<ul>
+<li>Africell Vida K242</li>
+<li>Alpha B10 Flow</li>
+<li>Econet Atom 3G</li>
+<li>SPC Jasper</li>
+<li>Telkom Kenya T-Smart</li>
+</ul>
+<p>To receive more support and report useful news and information about your device, please contact us. As always, your feedback will help many other people in their choice.</p>
+<h3 class="toc-header" id="non-standard-kaios"><a href="#non-standard-kaios" class="toc-anchor">¶</a> Non-standard KaiOS</h3>
+<p>Some KaiOS phones are not sold as KaiOS phones, and or/feature modified versions of KaiOS. One example are the phones made by Alcatel for Greatcall/Lively, which feature custom versions of KaiOS. In this case these phones were targeted towards elderly Americans with large buttons and a custom OS.</p>
+<ul>
+<li><a class="is-internal-link is-invalid-page" href="/devices/Alcatel-4043s">Alcatel 4043S</a> (Greatcall Jitterbug Flip)</li>
+<li><a class="is-internal-link is-valid-page" href="/devices/qualcomm-based">Alcatel 4053S</a> (Greatcall Lively Flip) (Some <a class="is-external-link" href="https://groups.google.com/g/bananahackers/c/7yiTPlFDpV0">attempts have been made to root it</a>)</li>
+</ul>
+<h3 class="toc-header" id="unreleased-kaios-phones"><a href="#unreleased-kaios-phones" class="toc-anchor">¶</a> Unreleased KaiOS phones</h3>
+<p>Sometimes the official website of the manufacturer provides an idea and these phones really exist, but only in the form of prototypes to be presented on the stands of the main technology fairs, without the belief of being able to produce others in the future, perhaps for something better.</p>
+<p>Sometimes to inflate the product portfolio on a site or fill blog pages with articles... as with many topics outside of technology, we easily come across fake news.</p>
+<p>We know the shape of these devices and some articles, but they are not available. <a class="is-internal-link is-valid-page" href="/devices/unreleased-phones">Learn more on the page of KaiOS devices that you will never find on the market</a></p>
+<h2 class="toc-header" id="external-links"><a href="#external-links" class="toc-anchor">¶</a> External links</h2>
+<ul>
+<li><a class="is-external-link" href="https://www.kaiostech.com/explore/devices/">Official list of KaiOS devices on kaiostech.com</a></li>
+</ul>
+
+</body>
+</html>

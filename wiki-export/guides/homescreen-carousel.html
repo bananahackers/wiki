@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Editing the Homescreen App Carousel</title>
+<meta name="description" content="A guide on editing the 5 apps that display on the left of the homescreen on newer versions of KaiOS. ">
+<meta name="wikijs:path" content="guides/homescreen-carousel">
+<meta name="wikijs:id" content="42">
+</head>
+<body>
+<blockquote class="is-info">
+<p>This guide was originally published at <a class="is-external-link" href="https://tangela.rocks/files/kaios/editing-the-home-carousel/">https://tangela.rocks</a></p>
+</blockquote><div>
+</div><p>This guide assumes you have your phone <a class="is-internal-link is-valid-page" href="/root">rooted</a>  and also you have <a class="is-internal-link is-valid-page" href="/development/adb">ADB</a> access to your device. For that you should enable <a class="is-internal-link is-valid-page" href="/development/debug-mode">Debug mode</a> on your phone.</p><div>
+</div><h2 class="toc-header" id="proceedings"><a href="#proceedings" class="toc-anchor">¶</a> Proceedings</h2><div>
+</div><p>Once you're at a shell with root ADB access, you need to pull two files from the filesystem: the homescreen app package and the <code>webapps</code> list. This can be done with in this way:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-">adb pull /system/b2g/webapps/launcher.gaiamobile.org
+adb pull /data/local/webapps/webapps.json
+</code></pre><div>
+</div><p>At this stage, you need to decide the 5 apps that we're going to put on the homescreen. Mine are going to be:</p><div>
+</div><ul>
+<li>SMS</li>
+<li>Email</li>
+<li>WhatsApp</li>
+<li>Calendar</li>
+<li>Clock</li>
+</ul><div>
+</div><p>Open the <code>webapps.json</code> and find your 5 apps. Note down the 'Manifest URL'. In the case of SMS, mine is:</p><div>
+</div><p><code>app://sms.gaiamobile.org/manifest.webapp</code></p><div>
+</div><p><img alt="A screenshot of the Manifest URL for the KaiOS SMS app" src="/sms_manifest.png"></p><div>
+</div><p>As a whole, my configurations' manifests are:</p><div>
+</div><table>
+<thead>
+<tr>
+<th>app</th>
+<th>manifest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sms</td>
+<td>app://sms.gaiamobile.org/manifest.webapp</td>
+</tr>
+<tr>
+<td>email</td>
+<td>app://email.gaiamobile.org/manifest.webapp</td>
+</tr>
+<tr>
+<td>whatsapp</td>
+<td><a class="is-external-link" href="https://api.kaiostech.com/apps/manifest/ahLsl7Qj6mqlNCaEdKXv">https://api.kaiostech.com/apps/manifest/ahLsl7Qj6mqlNCaEdKXv</a></td>
+</tr>
+<tr>
+<td>calendar</td>
+<td>app://calendar.gaiamobile.org/manifest.webapp</td>
+</tr>
+<tr>
+<td>clock</td>
+<td>app://clock.gaiamobile.org/manifest.webapp</td>
+</tr>
+</tbody>
+</table><div>
+</div><p>Now, you need to find where the original apps are referenced in the homescreen app. You pulled it from the phone earlier, and it should be a folder that looks like this:</p><div>
+</div><p><img alt="A screenshot of the Windows file explorer showing the contents of the launcher" src="/launcher_contents.png"></p><div>
+</div><p>Unzip that, and find the main app bundle JavaScript file in the <code>dist</code> folder.</p><div>
+</div><p><img alt="A screenshot of the Windows file explorer showing the contents of the launcher zip file" src="/launcher_zip_contents_1.png"></p><div>
+</div><p><img alt="A screenshot of the Windows file explorer showing the contents of the launcher zip's dist folder" src="/launcher_zip_contents_2.png"></p><div>
+</div><p>Open that, and it's pretty intimidating! Use Ctrl/Cmd+F to find the following string: <code>n.items=[["manifestURL"</code>, and it should take you to the definition for the side menu apps.</p><div>
+</div><p><img alt="A screenshot of the launcher's listing of app manifests" src="/launcher_manifests_listing.png"></p><div>
+</div><p>This section is where the apps are listed, and the part we need is the part between the double square brackets. (<code>[[</code> and <code>]]</code>) You can edit this manually, by editing the manifest URLs to match the ones you noted down earlier. Alternatively, I wrote a <a class="is-asset-link" href="/kaios-homescreen-generator.html">small JavaScript page</a> to make the edit for you.</p><div>
+</div><p>Once this edit is made, you need to re-zip the files that make up the launcher. I used 7-Zip to add all of the base directory to a zip archive.</p><div>
+</div><p><img alt="A screenshot of the menu to zip the files" src="/launcher_manifests_listing.png"></p><div>
+</div><p>This zip should be named <code>application.zip</code>, and the unzipped files should be removed.</p><div>
+</div><p>Next, we need to push the launcher back to the phone. We shouldn't push it back to its original location as this can mess with OTA updates. Instead push it to a new location:</p><div>
+</div><p><code>adb push launcher.gaiamobile.org /data/local/webapps</code></p><div>
+</div><p>We need to tell the system about this by editing the <code>webapps.json</code> file. This is also a good time to change some bloatware from <code>"removable": false</code> to <code>"removable": true</code>. Find the launcher app in the webapps listing, and change the basepath from its original location to <code>/data/local/webapps</code>.</p><div>
+</div><p><img alt="A screenshot of the webapps listing with the base path changed" src="/launcher_basepath.png"></p><div>
+</div><p>Finally, <code>adb push webapps.json /data/local/webapps/</code> push the file to the system, and reboot the phone (<code>adb reboot</code>).</p><div>
+</div><h2 class="toc-header" id="result"><a href="#result" class="toc-anchor">¶</a> Result</h2><div>
+</div><p><img alt="A photo of the finished product" src="/editing-homescreen-app-finished.jpg"></p><div>
+</div><blockquote class="is-warning">
+<p>The author retains the copyright ownership of this page and prohibits it being copied to any other website. Written by Tania <a href="mailto:tangela-rocks@protonmail.com">tangela-rocks@protonmail.com</a>, October 2020</p>
+</blockquote><div>
+</div>
+</body>
+</html>

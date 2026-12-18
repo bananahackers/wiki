@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Non-standard (Daemon) APIs</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="development/device-api/non-standard-daemon-apis">
+<meta name="wikijs:id" content="82">
+</head>
+<body>
+<h1 class="toc-header" id="about-the-api-daemon"><a href="#about-the-api-daemon" class="toc-anchor">¶</a> About the api-daemon</h1><div>
+</div><p>On KaiOS, there are some APIs that aren't implemented as Web APIs built into Gecko, but are powered by a special <code>api-daemon</code> instead. They are not documented in the official KaiOS 2.5 documentation, but <strong>are</strong> documented in the KaiOS 3.0 docs (see <a class="is-external-link" href="https://developer.stage.kaiostech.com/docs/sfp-3.0/09.migration-from-2.5/new-api-samples">here</a> for example).<br>
+On KaiOS 2.5, these APIs are currently only used by WhatsApp.</p><div>
+</div><p>A new version of the <code>api-daemon</code> used in KaiOS 3.0 is open-source: <a class="is-external-link" href="https://github.com/kaiostech/api-daemon">https://github.com/kaiostech/api-daemon</a>. It is written in Rust.</p><div>
+</div><blockquote class="is-info">
+<p>The API daemon also serves the KaiAds SDK for privileged apps.</p>
+</blockquote><div>
+</div><p>The daemon runs an HTTP/WebSocket server listening on localhost. The port differs between operating system versions and environments:</p><div>
+</div><table>
+<thead>
+<tr>
+<th>KaiOS version</th>
+<th>Environment</th>
+<th>Port</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KaiOS 3.0</td>
+<td>Device</td>
+<td>80</td>
+</tr>
+<tr>
+<td>KaiOS 3.0</td>
+<td>Simulator</td>
+<td>8081</td>
+</tr>
+<tr>
+<td>KaiOS 2.5</td>
+<td>Device</td>
+<td>8081</td>
+</tr>
+<tr>
+<td>KaiOS 2.5</td>
+<td>Simulator</td>
+<td>(API daemon not present)</td>
+</tr>
+</tbody>
+</table><div>
+</div><h1 class="toc-header" id="required-permissions-25-only"><a href="#required-permissions-25-only" class="toc-anchor">¶</a> Required permissions (2.5 only)</h1><div>
+</div><p>The manifest permission <code>external-api</code> is required on KaiOS 2.5.</p><div>
+</div><h1 class="toc-header" id="structure-of-the-apis"><a href="#structure-of-the-apis" class="toc-anchor">¶</a> Structure of the APIs</h1><div>
+</div><p>APIs are provided by <strong>services</strong>. Each service has a <a href="#js-client">JS client</a> and a <a href="#rust-library">Rust library</a>.</p><div>
+</div><h4 class="toc-header" id="js-client"><a href="#js-client" class="toc-anchor">¶</a> JS client</h4><div>
+</div><p>The JS clients are available at <code>http://127.0.0.1:&lt;port&gt;/api/v1</code>.<br>
+All JS clients require <code>shared/core.js</code> and <code>shared/session.js</code> to be loaded, in the correct order:</p><div>
+</div><p><code>Example:</code></p><div>
+</div><pre class="prismjs line-numbers"><code class="language-html">&lt;script src="http://127.0.0.1:8081/api/v1/shared/core.js"&gt;&lt;/script&gt;
+&lt;script src="http://127.0.0.1:8081/api/v1/shared/session.js"&gt;&lt;/script&gt;
+</code></pre><div>
+</div><p>Each service exposes APIs in library at <code>&lt;service&gt;/service.js</code> in a <code>lib_&lt;service&gt;</code> variable.</p><div>
+</div><p><code>Example:</code></p><div>
+</div><pre class="prismjs line-numbers"><code class="language-html">&lt;script src="http://127.0.0.1:8081/api/v1/telephony/service.js"&gt;
+</code></pre><div>
+</div><p>The <code>session.js</code> script also provides a <code>lib_session</code> API (see <a href="#session-management">Session management</a>).</p><div>
+</div><h4 class="toc-header" id="rust-library"><a href="#rust-library" class="toc-anchor">¶</a> Rust library</h4><div>
+</div><p>The Rust libraries are linked into the <code>api-daemon</code> binary at system build time, so they can't be changed or updated without recompiling the daemon. However, you can also create <a class="is-internal-link is-valid-page" href="/development/device-api/non-standard-daemon-apis/remote-services">remote services</a> that work like API add-ons.</p><div>
+</div><h2 class="toc-header" id="session-management"><a href="#session-management" class="toc-anchor">¶</a> Session management</h2><div>
+</div><p>Before loading APIs, you need to establish a session (requires loading the core libraries first):</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-javascript">var sess = new lib_session.Session();
+function onsessionconnected(){
+  /* Handle session connect */
+}
+function onsessiondisconnected(){
+  /* Handle session disconnect */
+}
+
+session.open('websocket', 'localhost:&lt;port&gt;', 'secrettoken', {onsessionconnected, onsessiondisconnected}, true);
+</code></pre><div>
+</div><h2 class="toc-header" id="loading-the-apis"><a href="#loading-the-apis" class="toc-anchor">¶</a> Loading the APIs</h2><div>
+</div><p>To load a service and its APIs, first load its library (see <a href="#js-client">JS clients</a>) and then initialize it:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-javascript">/* in function onsessionconnected */
+lib_&lt;service&gt;.&lt;interface&gt;.get(sess).then(function(srv){
+  /* Store srv somewhere, since it provides the APIs */
+  /* Maybe use it now */
+});
+</code></pre><div>
+</div><h1 class="toc-header" id="available-apis"><a href="#available-apis" class="toc-anchor">¶</a> Available APIs</h1><div>
+</div><blockquote class="is-info">
+<p>This list might be incomplete/inaccurate</p>
+</blockquote><div>
+</div><p>On KaiOS 2.5:</p><div>
+</div><ul>
+<li><code>libsignal</code></li>
+<li><code>telephony</code></li>
+<li><code>tcpsocket</code></li>
+<li>(as a remote service) <code>wavoip2</code></li>
+</ul><div>
+</div><p>On KaiOS 3.0:</p><div>
+</div><ul>
+<li><code>accounts</code></li>
+<li><code>apps</code></li>
+<li><code>audiovolumemanager</code></li>
+<li><code>contacts</code></li>
+<li><code>devicecapability</code></li>
+<li><code>deviceconfig</code></li>
+<li><code>fota</code></li>
+<li><code>geckobridge</code></li>
+<li><code>libsignal</code></li>
+<li><code>powermanager</code></li>
+<li><code>procmanager</code></li>
+<li><code>settings</code></li>
+<li><code>tcpsocket</code></li>
+<li><code>telephony</code></li>
+<li><code>time</code></li>
+</ul><div>
+</div>
+</body>
+</html>

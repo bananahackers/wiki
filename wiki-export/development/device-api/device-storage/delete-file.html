@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Delete a file</title>
+<meta name="description" content="How to delete a file">
+<meta name="wikijs:path" content="development/device-api/device-storage/delete-file">
+<meta name="wikijs:id" content="88">
+</head>
+<body>
+<h2 class="toc-header" id="permissions"><a href="#permissions" class="toc-anchor">¶</a> permissions</h2><div>
+</div><pre class="prismjs line-numbers"><code class="language-js">"permissions": {
+  "device-storage:videos":{ "access": "readonly" },
+  "device-storage:pictures":{ "access": "readwrite" }
+</code></pre><div>
+</div><pre class="prismjs line-numbers"><code class="language-js">let sdCard = navigator.getDeviceStorages("sdcard");
+let requestDel = sdcard[storage].delete(path);
+
+requestDel.onsuccess = function () {};
+
+requestDel.onerror = function () {};
+</code></pre><div>
+</div>
+</body>
+</html>

@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ADB and Fastboot</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="development/adb-and-fastboot">
+<meta name="wikijs:id" content="5">
+</head>
+<body>
+<h2 class="toc-header" id="install-adb-and-fastboot-on-windows-7-8-81-10"><a href="#install-adb-and-fastboot-on-windows-7-8-81-10" class="toc-anchor">¶</a> Install ADB and Fastboot on Windows 7 / 8 / 8.1 / 10</h2>
+<blockquote class="is-info">
+<p><a class="is-external-link" href="https://youtu.be/hQ2EJnNuFz0">Video on Youtube</a></p>
+</blockquote>
+<ol>
+<li>
+<p>ADB and Fastboot are part of the Android SDK package. You can download the official release from the <a class="is-external-link" href="https://developer.android.com/">https://developer.android.com/</a> website, by selecting Android Studio - RELEASE NOTES - SDK platform tools: <a class="is-external-link" href="https://developer.android.com/studio/releases/platform-tools">Download SDK Platform Tools</a></p>
+</li>
+<li>
+<p>Extract the contents of this ZIP file into an easily accessible folder).</p>
+</li>
+<li>
+<p>Open Windows explorer and browse to where you extracted the contents of this ZIP file.</p>
+</li>
+<li>
+<p>Open up a Command Prompt from the same directory as this ADB binary (hold Shift and Right-clicking within the folder then click the "open command prompt here" option, on Windows 10 users may see "PowerShell" instead of "Command Prompt").</p>
+</li>
+<li>
+<p>Connect your phone to your PC with a USB cable.</p>
+</li>
+<li>
+<p>Dial the debug code <code>*#*#33284#*#*</code> or use a different way to enable ADB (<a class="is-internal-link is-valid-page" href="/devices">take a look to the KaiOS devices</a>).</p>
+</li>
+<li>
+<p>In the Command Prompt window, enter the following command to launch the ADB daemon: <code>adb devices</code></p>
+</li>
+<li>
+<p>If everything was successful, you should now see your device's serial number in the command prompt.</p>
+</li>
+</ol>
+<blockquote class="is-info">
+<p><strong>NOTE</strong>: from the Command Prompt you can normally use <code>adb</code>, as in all the guides on this site. If you use PowerShell you must specify the path using <code>./</code>. For example the <code>adb devices</code> command of the Command Prompt becomes <code>./adb devices</code> in PowerShell.</p>
+</blockquote>
+<p><a class="is-external-link" href="https://www.xda-developers.com/install-adb-windows-macos-linux/">(sources for Windows and macOS on XDA-developers.com)</a></p>
+<h2 class="toc-header" id="install-adb-and-fastboot-on-macos-and-linux"><a href="#install-adb-and-fastboot-on-macos-and-linux" class="toc-anchor">¶</a> Install ADB and Fastboot on macOS and Linux</h2>
+<p><img alt="install-adb-macos-linux.gif" src="/install-adb-macos-linux.gif"></p>
+<ol>
+<li>
+<p>ADB and Fastboot are part of the Android SDK package. Download the<br>
+official release for your platform from the <a class="is-external-link" href="http://developer.android.com">developer.android.com</a> website, by selecting Android Studio - RELEASE NOTES - SDK platform tools: <a class="is-external-link" href="https://developer.android.com/studio/releases/platform-tools">Download SDK Platform Tools</a></p>
+</li>
+<li>
+<p>Open the Terminal.</p>
+</li>
+<li>
+<p>To browse to the folder you extracted ADB into, enter the following command: <code>cd /path/to/extracted/folder/</code> or just drag and drop the folder on the terminal.</p>
+</li>
+<li>
+<p>Connect your phone to your Mac/PC with a USB cable. On Mac, change the USB connection mode to "file transfer (MTP)" mode.</p>
+</li>
+<li>
+<p>Dial the debug code <code>*#*#33284#*#*</code> or use a different way to enable ADB (<a class="is-internal-link is-invalid-page" href="/view/bananahackers/devices">take a look to the KaiOS devices</a>).</p>
+</li>
+<li>
+<p>Once the Terminal is in the same folder your ADB tools are in, you can execute the following command to launch the ADB daemon: <code>adb devices</code>.</p>
+</li>
+<li>
+<p>If everything was successful, you should now see your device's serial number in the Terminal.</p>
+</li>
+</ol>
+<h2 class="toc-header" id="install-adb-and-fastboot-on-linux-from-the-main-repositories"><a href="#install-adb-and-fastboot-on-linux-from-the-main-repositories" class="toc-anchor">¶</a> Install ADB and Fastboot on Linux from the main repositories</h2>
+<ul>
+<li>On Debian-based, users can type the following command to install ADB and (if needed) Fastboot:</li>
+</ul>
+<p><code>sudo apt install adb fastboot</code></p>
+<ul>
+<li>On Fedora-based, users can type the following command to install ADB:</li>
+</ul>
+<p><code>sudo dnf install android-tools</code></p>
+<ul>
+<li>On Arch-based, users can type the following command to install ADB:</li>
+</ul>
+<p><code>sudo pacman -S android-tools</code> or just <code>sudo pacman -S adb</code></p>
+<ul>
+<li>On Gentoo-based, users can type the following command to install ADB:</li>
+</ul>
+<p><code>sudo emerge --ask dev-util/android-tools</code></p>
+<ul>
+<li>For all Linux distributions it is possible (and not necessary if you're already using the repositories) to use the same steps indicated in the paragraph dedicated to macOS.</li>
+</ul>
+<h3 class="toc-header" id="setting-up-usb-access-linux-only"><a href="#setting-up-usb-access-linux-only" class="toc-anchor">¶</a> Setting up USB access (Linux only)</h3>
+<p>Since the USB drivers for these peripherals are in many cases not<br>
+recognized on Linux, we can rely on this manual configuration (from <a class="is-external-link" href="https://developer.kaiostech.com/getting-started/env-setup/os-env-setup">here</a>):</p>
+<ol>
+<li>Download and install the Android rules using this long command:</li>
+</ol>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">wget -S -O - https://raw.githubusercontent.com/cm-b2g/B2G/1230463/tools/51-android.rules |
+sudo tee &gt;/dev/null /etc/udev/rules.d/51-android.rules;
+sudo udevadm control --reload-rules
+</code></pre>
+<ol start="2">
+<li>Plug the device to your computer using a USB cable and use the command <code>lsusb</code> to get the Vendor ID, from the terminal, in my case on Qualcomm (Nokia 8110 4G) the output is:</li>
+</ol>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">Bus 001 Device 007: ID 05c6:f003 Qualcomm, Inc. Nokia 8110 4G
+</code></pre>
+<p>so my vendor ID is <code>05c6</code>.</p>
+<ol start="3">
+<li>Check the new <code>/etc/udev/rules.d/51-android.rules</code> file, if the line for your ID vendor is not available, just add it as this:</li>
+</ol>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">#Qualcomm*
+
+SUBSYSTEM=="usb", ATTR{idVendor}=="05c6", MODE="0664", GROUP="plugdev"
+</code></pre>
+<p>Obviously for Spreadtrum and Mediatek the value from the <code>lsusb</code> output will be different.</p>
+<ol start="4">
+<li>Run the command:</li>
+</ol>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">sudo chmod a+r /etc/udev/rules.d/51-android.rules
+</code></pre>
+<ol start="5">
+<li>Create the file <code>/.android/adb_usb.ini</code> in your HOME directory (<strong>not as root</strong>) ant put the value of vendor ID on this file using hex format. In my example the value is <code>0x05c6</code>, where <code>05c6</code> is the vendor ID that we got before, for Nokia 8110 4G. Here are some screenshots of what it must look like:</li>
+</ol>
+<p><img class="align-center" alt="setup-usb-linux0.png" src="/setup-usb-linux0.png"><br>
+<img class="align-center" alt="setup-usb-linux1.png" src="/setup-usb-linux1.png"><br>
+<img class="align-center" alt="setup-usb-linux3.png" src="/setup-usb-linux3.png"></p>
+<ol start="6">
+<li>Use the command <code>adb devices</code> on the terminal to list all devices connected on your PC. Your device should be listed and is ready to receive Gaia apps or use it on <a class="is-internal-link is-valid-page" href="/development/webide">WebIDE</a>.</li>
+</ol>
+<p>Source: <a class="is-external-link" href="https://developer.kaiostech.com/getting-started/env-setup/os-env-setup">https://developer.kaiostech.com/getting-started/env-setup/os-env-setup</a></p>
+<h2 class="toc-header" id="adb-commands-list"><a href="#adb-commands-list" class="toc-anchor">¶</a> ADB commands list</h2>
+<blockquote class="is-info">
+<p>Source: (<a class="is-external-link" href="https://www.gizmoadvices.com/fastboot-adb-commands/">https://www.gizmoadvices.com/fastboot-adb-commands/</a> Enriched by Ivan.</p>
+</blockquote>
+<h4 class="toc-header" id="global-options"><a href="#global-options" class="toc-anchor">¶</a> Global options</h4>
+<ul>
+<li><code>-a</code> (listens on all network interfaces, not just localhost)</li>
+<li><code>-d</code> (uses USB device, error if multiple devices connected)</li>
+<li><code>-e</code> (uses TCP/IP device, error if multiple TCP/IP devices available)</li>
+<li><code>-s</code> SERIAL (uses device with given serial, overrides $ANDROID_SERIAL)</li>
+<li><code>-t</code> ID (uses device with given transport id)</li>
+<li><code>-H</code> (name of adb server host, default=localhost)</li>
+<li><code>-P</code> (port of adb server)</li>
+<li><code>-L</code> SOCKET (listens on the given socket for adb server)</li>
+</ul>
+<h4 class="toc-header" id="commands"><a href="#commands" class="toc-anchor">¶</a> Commands</h4>
+<p>Note that <code>[param]</code> means the parameter or option is optional and not required. <code>&lt;param&gt;</code> means it is required and must be present.</p>
+<ul>
+<li>
+<p>adb help<br>
+This command prints a list of all the available adb commands.<br>
+Usage: <code>adb help</code></p>
+</li>
+<li>
+<p>adb version<br>
+This command shows the version of adb installed on your machine.<br>
+Usage: <code>adb version</code></p>
+</li>
+<li>
+<p>adb devices<br>
+This command prints a list of all attached devices. In response, it returns the serial number and state of the device.<br>
+Usage: <code>adb devices</code><br>
+Example output: <code>210048b device</code></p>
+</li>
+<li>
+<p>adb reboot<br>
+This command reboots the device (defaults to booting the system image, but supports also bootloader|fastboot|recovery|sideload|sideload-auto-reboot.)<br>
+Usage: <code>adb reboot [options]</code><br>
+Example usage which boots to recovery: <code>adb reboot recovery</code></p>
+</li>
+<li>
+<p>adb forward<br>
+This command forwards the socket connections. It required <a class="is-internal-link is-valid-page" href="/development/debug-mode">USB Debugging enabled</a>.<br>
+Usage: <code>adb forward &lt;local&gt; &lt;remote&gt;</code><br>
+Example usage: <code>adb forward tcp:6000 localfilesystem:/data/local/debugger-socket</code><br>
+In this example <code>adb</code> forwards the UN*X socket in <code>/data/local/debugger-socket</code> to TCP port 6000 on localhost or whereever ADB is listening.</p>
+</li>
+<li>
+<p>adb kill-server<br>
+It terminates the adb server process. Sometimes you might want to terminate the adb server and restart it to resolve the problems.<br>
+Usage: <code>adb kill-server</code></p>
+</li>
+<li>
+<p>adb connect<br>
+This command allows using adb over Wi-Fi. This requires the host and the device connected to the same Wi-Fi network.<br>
+Usage: <code>adb connect &lt;host&gt;[:&lt;port&gt;]</code><br>
+Not very useful in KaiOS. To use ADB over Wi-Fi, firstly connect the device to PC and set tcp ip port to 5555 using <code>adb tcpip 5555</code> command. You should find your IP by connecting the browser of your phone on a website like <a class="is-external-link" href="https://ipecho.net/">this</a> (on Android you can get this info from Settings). Now you can use adb connect command to use ADB over Wi-Fi.<br>
+Example usage: <code>adb connect 192.168.1.100:6542</code></p>
+</li>
+<li>
+<p>adb usb<br>
+Restarts ADB in USB mode.<br>
+Usage: <code>adb usb</code></p>
+</li>
+<li>
+<p>adb install<br>
+Pushes an Android application (.apk) from host to an emulator or the device <strong>(not useful on KaiOS)</strong>.<br>
+Usage: <code>adb install [options] &lt;path/to/file.apk&gt;</code><br>
+Example usage: <code>adb install minetest.apk</code></p>
+</li>
+<li>
+<p>adb uninstall<br>
+Uninstalls or removes the package (.apk) from the emulator or Android device <strong>(not useful on KaiOS)</strong>.<br>
+Usage: <code>adb uninstall [options] &lt;Package&gt;</code><br>
+Example usage: <code>adb uninstall net.minetest.minetest</code></p>
+</li>
+<li>
+<p>adb shell pm list packages<br>
+Prints all packages installed on the device/emulator <strong>(not useful on KaiOS)</strong>.<br>
+Usage: <code>adb shell pm list packages [options] [FILTER]</code><br>
+Example usage: <code>adb shell pm list packages</code></p>
+</li>
+<li>
+<p>adb shell<br>
+This command opens the shell. All the commands in whose examples contain the word "shell" can be used individually only after running this command.<br>
+Usage: <code>adb shell [Command to run if any]</code><br>
+Examples for usage: <code>adb shell</code> <code>adb shell ls /data/local/webapps/</code><br>
+To exit from shell just type <code>exit</code> and press <kbd>ENTER</kbd>.</p>
+</li>
+<li>
+<p>adb shell start<br>
+This command can be used to start a daemon or a script.</p>
+</li>
+<li>
+<p>adb shell stop<br>
+This command can be used to stop a service.</p>
+</li>
+<li>
+<p>adb shell pm path<br>
+Prints the path to the APK of the given package <strong>(not useful on KaiOS)</strong>.</p>
+</li>
+<li>
+<p>adb shell pm clear<br>
+This command deletes all the data associated with the package (clears app data and cache - <strong>not useful on KaiOS</strong>).</p>
+</li>
+<li>
+<p>adb pull<br>
+Downloads or pulls a specified file from an emulator/device to your computer (host).</p>
+</li>
+<li>
+<p>adb push<br>
+This command is used to upload or push or copy a file from the host (computer) to an emulator or the device.</p>
+</li>
+<li>
+<p>adb shell ls<br>
+Lists directory contents.</p>
+</li>
+<li>
+<p>adb shell cd<br>
+Change the directory or folder.</p>
+</li>
+<li>
+<p>adb shell rm</p>
+</li>
+<li>
+<p>adb shell mkdir</p>
+</li>
+<li>
+<p>adb shell touch</p>
+</li>
+<li>
+<p>adb shell pwd</p>
+</li>
+<li>
+<p>adb shell cp</p>
+</li>
+<li>
+<p>adb shell mv</p>
+</li>
+<li>
+<p>adb shell netstat</p>
+</li>
+<li>
+<p>adb shell ping</p>
+</li>
+<li>
+<p>adb shell net cfg</p>
+</li>
+<li>
+<p>adb shell ip</p>
+</li>
+<li>
+<p>adb logcat</p>
+</li>
+<li>
+<p>adb shell dumpsys</p>
+</li>
+<li>
+<p>adb shell dumpstate</p>
+</li>
+<li>
+<p>adb shell screencap</p>
+</li>
+<li>
+<p>adb shell screenrecord</p>
+</li>
+<li>
+<p>adb root</p>
+</li>
+<li>
+<p>adb sideload</p>
+</li>
+<li>
+<p>adb shell ps</p>
+</li>
+<li>
+<p>adb shell top</p>
+</li>
+<li>
+<p>adb shell getprop</p>
+</li>
+<li>
+<p>adb shell setprop</p>
+</li>
+</ul>
+<h3 class="toc-header" id="busybox"><a href="#busybox" class="toc-anchor">¶</a> BusyBox</h3>
+<p>BusyBox combines tiny versions of many common UNIX utilities into a<br>
+single small executable. It provides minimalist replacements for most of<br>
+the utilities you usually find in GNU coreutils, util-linux, etc. The<br>
+utilities in BusyBox generally have fewer options than their<br>
+full-featured GNU cousins; however, the options that are included<br>
+provide the expected functionality and behave very much like their GNU<br>
+counterparts.</p>
+<p>Learn more on the official website of the project,<br>
+<a class="is-external-link" href="https://busybox.net/"></a> <a class="is-external-link" href="http://busybox.net">busybox.net</a></p>
+<p><a class="is-external-link" href="https://busybox.net/"></a></p>
+<p>HOME - busybox</p>
+<p><a class="is-external-link" href="https://busybox.net/downloads/BusyBox.html"></a></p>
+<p>COMMANDS - busybox</p>
+<p><a class="is-external-link" href="https://busybox.net/downloads/"></a></p>
+<p>DOWNLOADS - busybox</p>
+<h2 class="toc-header" id="fastboot-commands-functions-and-examples"><a href="#fastboot-commands-functions-and-examples" class="toc-anchor">¶</a> Fastboot commands: functions and examples</h2>
+<p class="small">[<br>
+]{.small} [ (<br>
+<a class="is-external-link" href="https://www.gizmoadvices.com/fastboot-adb-commands/"></a> source<br>
+) ]</p>
+<p>Global options</p>
+<p class="small">[<em>-w Erase userdata and cache (and format if supported by partition<br>
+type).]{.small} [</em>-u Do not erase partition before<br>
+formatting.]{.small} [<em>-s Specify a device. For USB, provide either a<br>
+serial number or path to device port. For ethernet, provide an address<br>
+in the form :[:port] where is either tcp or udp.]{.small} [</em>-c<br>
+Override kernel commandline.]{.small} [<em>-i Specify a custom USB vendor<br>
+id.]{.small} [</em>-b, --base Specify a custom kernel base address<br>
+(default: 0x10000000).]{.small} [<em>--kernel-offset Specify a custom<br>
+kernel offset (default: 0x00008000).]{.small} [</em>--ramdisk-offset<br>
+Specify a custom ramdisk offset (default: 0x01000000).]{.small}<br>
+[<em>--tags-offset Specify a custom tags offset (default:<br>
+0x00000100).]{.small} [</em>-n, --page-size Specify the nand page size<br>
+(default: 2048).]{.small} [<em>-S [K|M|G] Automatically sparse files<br>
+greater than 'size'. 0 to disable.]{.small} [</em>--slot Specify slot<br>
+name to be used if the device supports slots. All operations on<br>
+partitions that support slots will be done on the slot specified:<br>
+'all' can be given to refer to all slots, 'other' can be given to<br>
+refer to a non-current slot. If this flag is not used, slotted<br>
+partitions will default to the current active slot.]{.small} [<em>-a,<br>
+--set-active[=] Sets the active slot. If no slot is provided, this<br>
+will default to the value given by --slot. If slots are not supported,<br>
+this does nothing. This will run after all non-reboot<br>
+commands.]{.small} [</em>--skip-secondary Will not flash secondary slots<br>
+when performing a flashall or update. This will preserve data on other<br>
+slots.]{.small} [<em>--skip-reboot Will not reboot the device when<br>
+performing commands that normally trigger a reboot.]{.small}<br>
+[</em>--disable-verity Set the disable-verity flag in the the vbmeta image<br>
+being flashed.]{.small} [<em>--disable-verification Set the<br>
+disable-verification flag in the vbmeta image being flashed.]{.small}<br>
+[</em>--wipe-and-use-fbe On devices which support it, erase userdata and<br>
+cache, and enable file-based encryption.]{.small} [<em>--unbuffered Do<br>
+not buffer input or output.]{.small} [</em>--version Display<br>
+version.]{.small} [*-h, --help show this message.]</p>
+<ul>
+<li>fastboot devices</li>
+</ul>
+<p class="small">[<em>This command is similar to</em><br>
+<a class="is-external-link" href="https://www.gizmoadvices.com/fastboot-adb-commands/#adb_devices"></a> *adb<br>
+devices it prints a list of all attached devices in fastboot mode. In<br>
+response, it returns the serial number of the device.]{.small} [<br>
+Syntax: <em>fastboot devices</em> ]</p>
+<ul>
+<li>fastboot reboot</li>
+</ul>
+<p class="small">[*Reboots the device to normal or standard mode. Used to exit the<br>
+fastboot mode or boot loader mode.]{.small} [ Syntax: <em>fastboot<br>
+reboot</em> ]</p>
+<ul>
+<li>fastboot reboot recovery</li>
+</ul>
+<p class="small">[*This commands boots the device into Recovery Mode.]{.small} [<br>
+Syntax: <em>fastboot reboot recovery</em> ]</p>
+<ul>
+<li>fastboot oem unlock</li>
+</ul>
+<p class="small">[*Unlocks bootloader on the device.]{.small} [ Syntax: <em>fastboot<br>
+oem unlock</em> ]</p>
+<ul>
+<li>fastboot oem lock</li>
+</ul>
+<p class="small">[*Used to relock the bootloader on the device.]{.small} [ Syntax:<br>
+<em>fastboot oem lock</em> ]</p>
+<ul>
+<li>fastboot oem device-info</li>
+</ul>
+<p class="small">[*Prints bootloader lock/unlock status.]{.small} [ Syntax:<br>
+<em>fastboot oem device-info</em> ]</p>
+<ul>
+<li>fastboot flash recovery</li>
+</ul>
+<p class="small">[*Flashes recovery image to the device.]{.small} [ Syntax:<br>
+<em>fastboot flash recovery</em> ]{.small} [ Example: <em>fastboot flash<br>
+recovery twrp.img</em> ]</p>
+<ul>
+<li>fastboot boot</li>
+</ul>
+<p class="small">[*Used to boot the image file without installing or flashing on the<br>
+device. Can be used to boot recovery image without flashing on the<br>
+device.]{.small} [ Syntax: <em>fastboot boot</em> ]{.small} [<br>
+Example: <em>fastboot boot recovery.img</em> ]</p>
+<ul>
+<li>fastboot flash</li>
+</ul>
+<p class="small">[*Flashes flashable zip file from fastboot or bootloader mode.]{.small}<br>
+[ Syntax: <em>fastboot flash</em> ]{.small} [ Example: <em>fastboot<br>
+flash update.zip</em> ]</p>
+<ul>
+<li>fastboot getvar cid</li>
+</ul>
+<p class="small">[*Displays CID (Carrier ID) of the device.]{.small} [ Syntax:<br>
+<em>fastboot getvar cid</em> ]</p>
+
+</body>
+</html>

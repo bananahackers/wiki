@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Customization (legacy)</title>
+<meta name="description" content="this page is currently under reconstruction and will be back soon">
+<meta name="wikijs:path" content="Customizations">
+<meta name="wikijs:id" content="37">
+</head>
+<body>
+<h2 class="toc-header" id="safe-methods-that-do-not-block-ota-updates"><a href="#safe-methods-that-do-not-block-ota-updates" class="toc-anchor">¶</a> SAFE METHODS that do not block OTA updates</h2>
+<p>Feel free to customize your device as you want using these guides. In case of problems it will be possible to restore everything to the factory settings, since you will only touch the data partition.</p>
+<h3 class="toc-header" id="temporary-custom-roms-automatically-removable-after-updating"><a href="#temporary-custom-roms-automatically-removable-after-updating" class="toc-anchor">¶</a> Temporary custom ROMs, automatically removable after updating</h3>
+<blockquote class="is-info">
+<p><a class="is-external-link" href="https://youtu.be/oviQ7zZD-Wg">Video on Youtube</a></p>
+</blockquote>
+<p>Would you like to customize your stock ROM without loosing OTA updates? This guide is for you! Waiting for future improvements, we can customize our ROM by editing the <code>/data/local/webapps</code> folder and the <code>/data/local/permissions.sqlite</code> file more securely.</p>
+<p>Learn more on the dedicated guide:</p>
+<ul>
+<li><a class="is-internal-link is-invalid-page" href="/customizations/custom-rom">Custom ROM</a></li>
+</ul>
+<p>Here are all the customizations you can safely make on your device, choose the one that most interests you:</p>
+<ul>
+<li>
+<p><a class="is-internal-link is-valid-page" href="/devices/akeru-app-collection">Dark theme stock applications with more functionality</a></p>
+</li>
+<li>
+<p><a class="is-internal-link is-invalid-page" href="/devices/screenshots-taskmgr-app-minimize-close-on-nokia-8110">Screenshots, Task manager and app minimize/close on Nokia 8110 4G</a></p>
+</li>
+<li>
+<p><a class="is-internal-link is-invalid-page" href="/customizations/uninstalling-pre-installed-apps">Uninstall pre-installed apps</a></p>
+</li>
+<li>
+<p><a class="is-internal-link is-invalid-page" href="/customizations/customize-shortcuts">Customize the shortcuts menu and Silent Mode</a></p>
+</li>
+<li>
+<p><a class="is-internal-link is-invalid-page" href="/customizations/change-icon-theme">Change icon theme</a></p>
+</li>
+<li>
+<p><a class="is-internal-link is-invalid-page" href="/customizations/clock-alarms">Clock alarms</a></p>
+</li>
+<li>
+<p><a class="is-internal-link is-invalid-page" href="/customizations/fix-the-keypad-speed">Fix the keypad speed</a></p>
+</li>
+<li>
+<p><a class="is-internal-link is-invalid-page" href="/customizations/startup-sound">Startup sound</a></p>
+</li>
+<li>
+<p><a class="is-internal-link is-invalid-page" href="/customizations/call-recorder-on-kaios-2-5-2">Call recorder on KaiOS 2.5.2 and other newer devices</a></p>
+</li>
+<li>
+<p><a class="is-internal-link is-invalid-page" href="/customizations/sim-internet-tweaks">Simple SIM &amp; internet tweaks for Android that also work on KaiOS</a></p>
+</li>
+<li>
+<p><a class="is-internal-link is-valid-page" href="/Customizations/Disable-Toasters">Disable Text Input Method Toaster Notifications</a></p>
+</li>
+<li>
+<p><a class="is-internal-link is-valid-page" href="/Customizations/Change-Text-Size">Change an App's Text Size</a></p>
+</li>
+<li>
+<p><a class="is-internal-link is-invalid-page" href="/Customizations/change-sms-alert-tone">Change the SMS Alert Tone</a></p>
+</li>
+<li>
+<p><a class="is-internal-link is-valid-page" href="/Customizations/assigning-fastcontact-to-arrowright-key-or-any-other-app">Assigning a better contact app to right arrow key</a></p>
+</li>
+<li>
+<p><a class="is-internal-link is-invalid-page" href="/customizations/whatsapps-can-work-on-old-firmwares">WhatsApp can run on old firmware, see how to patch stock versions</a><sup>1</sup></p>
+</li>
+</ul>
+<p><sup>1</sup> This guide is for users with KaiOS versions lower than or equal to 2.5. It has been tested on Nokia 8110 4G up to firmware version 11, but with the addition of more recent APIs which should also concern the modification of the system partition for the correct functioning of the application. In this case, <strong><a class="is-internal-link is-invalid-page" href="/customizations/api-update">see the extreme guide on updating the APIs (API update)</a></strong>.</p>
+<h2 class="toc-header" id="changes-that-break-updates"><a href="#changes-that-break-updates" class="toc-anchor">¶</a> CHANGES THAT BREAK UPDATES</h2>
+<p>These methods will compromise the warranty, since the affected partitions are subject to the integrity test of the OTA update which, in case of detection not compliant with the preset standard, will not be installed. However, if you use <a class="is-internal-link is-valid-page" href="/backup">backups</a> of your partitions you can restore everything.</p>
+<p><img class="align-center" alt="de-jionize-8110.png" src="/de-jionize-8110.png"></p>
+<p><a class="is-internal-link is-invalid-page" href="/customizations/de-jioize-8110">Install firmware v17 (KaiOS 2.5.1) or GerdaOS (v13) on the Indian Nokia 8110 4G or "De-Jionize 8110"!</a></p>
+<hr>
+<ul>
+<li>
+<p><a class="is-external-link" href="https://factopea.blogspot.com/2020/05/rom-ported-gerda-os-for-jio-f90m-ported.html">GerdaOS for Jio Phone F90M, the first fork of our best custom ROM</a> from <a class="is-external-link" href="https://factopea.blogspot.com">https://factopea.blogspot.com</a></p>
+</li>
+<li>
+<p><a class="is-external-link" href="https://factopea.blogspot.com/2020/05/nokia-stock-os-kaios-251-for-jio-f90m.html">Nokia 8110 ROM for Jio Phone F90M, with KaiOS 2.5.1 and KaiStore</a> from <a class="is-external-link" href="https://factopea.blogspot.com">https://factopea.blogspot.com</a></p>
+</li>
+</ul>
+<p><strong>If you want to discover other news related to tools and custom ROMs on different variants of Jio Phone, click <a class="is-internal-link is-valid-page" href="/devices/jio-phone">here</a></strong></p>
+<ul>
+<li>
+<p><a class="is-internal-link is-invalid-page" href="/root/recovery-mode">CUSTOM RECOVERY MODE: how to make and install it on KaiOS and Android</a></p>
+</li>
+<li>
+<p><a class="is-internal-link is-valid-page" href="/root/custom-firmware">CUSTOM FIRMWARE: how to make and install it on KaiOS and Android</a></p>
+</li>
+<li>
+<p><a class="is-internal-link is-invalid-page" href="/customizations/adblock">ADBlock, remove all annoying advertisements improving the network experience</a></p>
+</li>
+<li>
+<p><a class="is-internal-link is-invalid-page" href="/customizations/dictionary">Add dictionary to text prediction</a></p>
+</li>
+<li>
+<p><a class="is-internal-link is-invalid-page" href="/customizations/api-update">API update, allow your obsolete firmware to use newer applications</a></p>
+</li>
+<li>
+<p><a class="is-internal-link is-valid-page" href="/guides/swapfile">SWAPFILE, increase the power of your RAM by adding virtual memory to double it</a></p>
+</li>
+<li>
+<p><a class="is-internal-link is-invalid-page" href="/customizations/firmware-update">Update Firmware Manually on every variant of the same model</a></p>
+</li>
+</ul>
+<blockquote class="is-warning">
+<p>NOTE: Methods that require tampering with system and boot partitions require certainty, precision and awareness. Doing random experiments that go beyond what is written and listed on these pages is your full responsibility․ Use at your own risk any other alternative method to that described.</p>
+</blockquote>
+
+</body>
+</html>

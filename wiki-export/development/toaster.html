@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>toaster</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="development/toaster">
+<meta name="wikijs:id" content="92">
+</head>
+<body>
+<h3 class="toc-header" id="using-the-system-toaster-certified-apps-only"><a href="#using-the-system-toaster-certified-apps-only" class="toc-anchor">¶</a> Using the system toaster (certified apps only)</h3>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-javascript">let toaster = function(text){
+  navigator.mozApps.getSelf().onsuccess = function(e) {
+    var app = e.target.result;
+    app.connect('systoaster').then(function(conns) {
+      conns.forEach(function(conn) {
+        conn.postMessage({message: text});
+      });
+    });
+  }
+}
+</code></pre>
+<h3 class="toc-header" id="creating-a-custom-toastwith-animations-using-js"><a href="#creating-a-custom-toastwith-animations-using-js" class="toc-anchor">¶</a> Creating a custom toast(with animations using js)</h3>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-JS">
+//by arma7x[8110]
+
+var queue = [];
+var timeout;
+function toaster(text, time) {
+  const len = queue.length;
+  queue.push({ text: text, time: time });
+  if (len === 0) {
+    toast_q(text, time);
+  }
+}
+
+function toast_q(text, time) {
+  var x = document.getElementById("toast");
+
+  x.innerHTML = queue[0].text;
+  x.style.transform = "translate(0px, 10px)";
+
+  timeout = setTimeout(function () {
+    timeout = null;
+    x.style.transform = "translate(0px, -100px)";
+    queue = queue.slice(1);
+    if (queue.length &gt; 0) {
+      setTimeout(() =&gt; {
+        toast_q(text, time);
+      }, 1000);
+    }
+  }, time);
+}
+
+  toaster("hey", 3000)//call;
+
+
+</code></pre>
+<h3 class="toc-header" id="creating-a-custom-toastusing-kaiui-aka-cyans-way"><a href="#creating-a-custom-toastusing-kaiui-aka-cyans-way" class="toc-anchor">¶</a> Creating a custom toast(using <a class="is-external-link" href="https://github.com/nadim1992/KaiUI">KaiUI</a>, aka Cyan's way)</h3>
+<p>CSS:</p>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-CSS">/* ============== Toast ============== */
+.kui-toast {
+  animation: toaster 0.3s;
+  height: 42px;
+  line-height: 42px;
+  color: #fff;
+  text-align: center;
+  background-color: #323232;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  display: none;
+}
+
+.kui-toast .kui-pri {
+  margin: 0;
+}
+
+.kui-toast-shadow {
+  height: 6px;
+  background-image: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.4) 100%);
+}
+
+@keyframes toaster {
+  from {
+    transform: translateY(-50px);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@keyframes gatst {
+  from {
+    transform: none;
+
+  }
+
+  to {
+    transform: translateY(-50px);
+  }
+}
+
+.byetoast {
+  animation: gatst 0.5s;
+}
+</code></pre>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-JS">function showToast(text,time) {
+    document.querySelector(".kui-toast").style.display = "block";
+    document.querySelector(".kui-pri").innerHTML = text;
+    setTimeout(function() {
+        document.querySelector(".kui-toast").classList.add("byetoast")
+        setTimeout(function() {
+            document.querySelector(".kui-toast").style.display = "none";
+            document.querySelector(".kui-toast").classList.remove("byetoast");
+        }, 500);
+
+    }, time);
+}
+</code></pre>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-HTML">  &lt;div class="kui-toast"&gt;
+    &lt;p class="kui-pri"&gt;This is a toast message.&lt;/p&gt;
+  &lt;/div&gt;
+</code></pre>
+
+</body>
+</html>

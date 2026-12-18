@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>mozActivity and webActivity</title>
+<meta name="description" content="Sharing, selecting, and viewing data cross-app with Web Activities and deep links">
+<meta name="wikijs:path" content="development/mozActivity-webActivity">
+<meta name="wikijs:id" content="96">
+</head>
+<body>
+<p>Given that KaiOS is designed to run on budget, strictly low-powered hardware, with as little as 256MB of RAM, multitasking with two or more apps at once is somewhat extraordinary for KaiOS phones. Yet, apps can communicate well with each other and work together to ease you through tasks. How can they do that?</p>
+<p>From the very first day you bought the phone and set up Google Maps, it asked you to open the Settings app and allow GPS permission to determine your location. When you pressed OK, the app forwarded you to <em>exactly</em> the App Permissions menu in the Settings app, where you could easily grant Maps access to your GPS.</p>
+<p>This is where the magic of <code>mozActivity</code> and <code>webActivity</code> comes in. mozActivity on Firefox OS and KaiOS 2.5, and webActivity on KaiOS 3 and later, are APIs that let apps communicate, share, view and perform actions with each other.</p>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-js">let openURL = new MozActivity({
+    name: "view",
+    data: {
+        type: "url",
+        url: "https://kaios.dev"
+  }
+});
+
+openURL.onsuccess = () =&gt;
+    console.log('Opened!');
+openURL.onerror = () =&gt;
+    console.warn('Error!');
+</code></pre>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-js">const openSettings = function() {
+    let activity = new MozActivity({
+  	name: "configure",
+    data: {
+    	target: "device",
+      section: "connectivity-settings",
+    },
+  });
+  
+  activity.onsuccess = function() {
+  	// Do something here
+  };
+  
+  activity.onerror = function() {
+    console.log("Error occurred: " + this.error);
+  };
+};
+</code></pre>
+
+</body>
+</html>

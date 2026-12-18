@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alarm</title>
+<meta name="description" content="Schedule actions to be run in the future">
+<meta name="wikijs:path" content="development/device-api/alarm">
+<meta name="wikijs:id" content="63">
+</head>
+<body>
+<p>Alarms let wake up an application in some time in the future.</p><div>
+</div><blockquote class="info">
+<p>This API does not show a notification to the user, it just call application code.</p>
+</blockquote><div>
+</div><h2 class="toc-header" id="permissions"><a href="#permissions" class="toc-anchor">¶</a> Permissions</h2><div>
+</div><p>Beside permissions, a new entry on <code>messages</code> is needed (see next section).</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-json">  "permissions": {
+    "alarms": {
+      "description": "Do things behind your back."
+    }
+  }
+</code></pre><div>
+</div><h2 class="toc-header" id="receiving-alarms"><a href="#receiving-alarms" class="toc-anchor">¶</a> Receiving alarms</h2><div>
+</div><p>Application <code>manifest.webapp</code> would need to know the file that will receive the alarm:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-json">  "messages": [
+    { "alarm": "/index.html" }
+  ]
+</code></pre><div>
+</div><blockquote class="warning">
+<p>You need to use the same URL for setting and receiving an alarm. For example, when adding an alarm on <code>foo.html</code> or <code>index.html?foo=bar</code>, but have <code>{ "alarm": "/index.html" }</code> in your manifest messages field, you'll never receive the alarm.</p>
+</blockquote><div>
+</div><h3 class="toc-header" id="listen-to-alarm"><a href="#listen-to-alarm" class="toc-anchor">¶</a> Listen to <code>alarm</code></h3><div>
+</div><p>An alarm is dispatched to applications through the <a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Archive/B2G_OS/API/Navigator/mozSetMessageHandler">System Message API</a>, so applications which want to react to alarms have to register themselves to the <code>alarm</code> messages.</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-js">if (navigator.mozSetMessageHandler) {
+  navigator.mozSetMessageHandler('alarm', function(mozAlarm) {
+    // do something about mozAlarm
+  }
+}
+</code></pre><div>
+</div><h2 class="toc-header" id="adding-an-alarm"><a href="#adding-an-alarm" class="toc-anchor">¶</a> Adding an alarm</h2><div>
+</div><p>Alarms are set using the <a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Web/API/MozAlarmsManager"><code>Navigator.mozAlarms</code></a> object. There are two kind of alarms based on the respect of the time zone. In both case it's done using the <a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Archive/B2G_OS/API/MozAlarmsManager/add"><code>MozAlarmsManager.add()</code></a> method.</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-js">if (navigator.mozAlarms) {
+  const date = new Date("May 15, 2012 16:20:00");;
+  const body = { reason: "Coffee Time" };
+  const request = navigator.mozAlarms.add(
+    date,
+    'honorTimezone',
+    body
+  );
+  request.onsuccess = () =&gt; {
+    alert(`Alarm set in ${formatDistanceToNow(date)}`);
+  };
+  request.onerror = function() {
+    alert(`Error ${this.error.name} when adding an alarm`);
+  };
+}
+</code></pre><div>
+</div><h2 class="toc-header" id="external-links"><a href="#external-links" class="toc-anchor">¶</a> External links</h2><div>
+</div><ul>
+<li><a class="is-external-link" href="https://developer.kaiostech.com/api/alarm">Alarm API</a> on KaiOS Tech.</li>
+<li><a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Archive/B2G_OS/API/Alarm_API">Alarm API</a> on MDN.</li>
+<li><a class="is-external-link" href="https://sysapps.github.io/web-alarms/#interface-alarmmanager">Task Scheduler API Specification</a> is the working draft.</li>
+</ul><div>
+</div>
+</body>
+</html>

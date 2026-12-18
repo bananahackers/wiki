@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Connecting and transferring files between KaiOS and macOS</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="backup/connecting-and-transferring-files-between-kaios-and-macos">
+<meta name="wikijs:id" content="173">
+</head>
+<body>
+<p>KaiOS devices use Media Transfer Protocol (MTP) to connect and transfer files to and from computers. Compared to other storage protocols like USB Mass Storage, where devices are mounted as external drives, MTP works by masking them as virtual filesystems and communicating in files and folders, rather than byte blocks that form a data structure.</p>
+<p>macOS doesn’t have the capability to mount MTP-based devices as virtual filesystems in Finder, although it has PTP support in the built-in Image Capture application. To view and move files between your KaiOS device and a Mac, you have to use Bluetooth or third-party programs such as Google’s Android File Transfer.</p>
+<h2 class="toc-header" id="via-media-transfer-protocol-mtp"><a href="#via-media-transfer-protocol-mtp" class="toc-anchor">¶</a> Via Media Transfer Protocol (MTP)</h2>
+<h3 class="toc-header" id="googles-android-file-transfer-macos-107-to-macos-27"><a href="#googles-android-file-transfer-macos-107-to-macos-27" class="toc-anchor">¶</a> Google's Android File Transfer (macOS 10.7 to macOS 27)</h3>
+<p>Before deprecating and removing the tool from its website in favour of Quick Share, Google developed and published a free macOS application called Android File Transfer. It allows Mac computers to access the internal storage of Android devices and manage or copy files between them over a USB cable. You can also use this application with KaiOS devices.</p>
+<blockquote class="is-info">
+<p>Android File Transfer was exclusively compiled for x86_64 and Google never made it compatible with the aarch64 architecture found on Apple Silicon Macs. Apple will soon <a class="is-external-link" href="https://developer.apple.com/documentation/apple-silicon/about-the-rosetta-translation-environment">no longer include the Rosetta 2 translation layer</a> in macOS, which ceases the operation of this app. Apple Silicon Mac users on macOS 28 onwards should look into the alternative options below.</p>
+</blockquote>
+<p>Currently, the application is still available on Google's servers and can be downloaded by going to:</p>
+<ul>
+<li><a class="is-external-link" href="https://dl.google.com/dl/androidjumper/mtp/current/AndroidFileTransfer.dmg">Download AndroidFileTransfer.dmg from dl.google.com</a></li>
+<li><a class="is-external-link" href="https://archive.org/details/android-file-transfer_202406">Backup download from Internet Archive</a></li>
+</ul>
+<p>Or, if you have Homebrew installed, type and run this command in Terminal:</p>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-sh">brew install --cask android-file-transfer
+</code></pre>
+<p>Open the <code>AndroidFileTransfer.dmg</code> file you've just downloaded and install Android File Transfer by dragging the application icon to the Applications folder. On your KaiOS device, open Settings, Storage and turn on USB Storage, then connect to your Mac with a USB cable.</p>
+<p><img title="Image credit: Adam Doud/Android Central" alt="Screenshot of the Android File Transfer disk image window on macOS, showing the application icon and an arrow pointing to a shortcut of the Applications folder" src="/backup/android-file-transfer-1.jpg"></p>
+<p>Then, open the extracted application, and press Allow when Gatekeeper verifies the app and asks if you want to open it.</p>
+<p>You should now be able to view files on your phone in the dedicated file browser, and move files from or to the phone by dragging the files (or folders) away or into the Android File Transfer window.</p>
+<p>You can switch between the phone's internal storage and the SD card by clicking the title of the window.</p>
+<blockquote class="is-warning">
+<p>Note that Google Drive or the macOS Preview app, when opened, may interfere with how Android File Transfer detects your device. If you're stuck at "No Android devices found", try quitting the aforementioned apps and try again.</p>
+</blockquote>
+<h3 class="toc-header" id="openmtp"><a href="#openmtp" class="toc-anchor">¶</a> OpenMTP</h3>
+<p>OpenMTP is a free, open-source application for browsing and transferring files between macOS and devices connected via MTP. It has been ported to Apple Silicon Macs and serves as a modern alternative to Android File Transfer.</p>
+<p>Source code for OpenMTP is available on GitHub at <a class="is-external-link" href="https://github.com/ganeshrvel/openmtp">https://github.com/ganeshrvel/openmtp</a>.</p>
+<p>Download the Intel or Apple Silicon version corresponding to your machine on the OpenMTP homepage. Open the file you downloaded and drag the OpenMTP application icon to the Applications shortcut folder.</p>
+<p>On your KaiOS device, open Settings, Storage and turn on USB Storage, then connect to your Mac with a USB cable.</p>
+<h2 class="toc-header" id="via-bluetooth"><a href="#via-bluetooth" class="toc-anchor">¶</a> Via Bluetooth</h2>
+<p>If you cannot get Android File Transfer or OpenMTP to work, or if you don't have a USB cable nearby, you can share files, contacts and other media over Bluetooth.</p>
+<p>By default, KaiOS doesn't have the capability to browse files on your Mac over Bluetooth.</p>
+<tabset><template v-slot:tabs=""><li>macOS 13 Ventura and later</li><li>macOS 12 Monterey and prior versions</li></template><template v-slot:content=""><div class="tabset-panel"><p>On macOS Ventura and later, open System Settings, navigate to General, Sharing, and turn on the Bluetooth Sharing feature under the Accessories &amp; Internet section. Selecting the Info button next to the toggle opens a dialog, where you can choose the destination folder to save received files to.</p><p><img alt="Screenshot of the Bluetooth Sharing options in the System Settings window, including a toggle for turning on the feature and a destination folder selector" src="/backup/bluetooth-1.png"></p><p>If you have yet to pair your KaiOS device to the Mac, click the Bluetooth Settings... button to be redirected to the Bluetooth settings, or navigate to the Bluetooth settings in the left sidebar. Your Mac should automatically detect all visible Bluetooth devices available for pairing.</p><p>On your KaiOS device, open Settings, Network &amp; Connectivity, Bluetooth, turn on Bluetooth and set its visibility to all devices. Proceed to pair when you see your phone's name in the Bluetooth device list on your Mac.</p><p>To share over Bluetooth, select the file(s) you want to share. For example:</p><ul>
+<li>to share an image or a video in the Gallery or Video app, while you're in the preview grid, move the highlight to that image or video, then select Options, Share, Bluetooth;</li>
+<li>to share multiple images or videos, select Options, Select multiple, choose those that you want to send, then select Options, Share, and select Bluetooth in the option menu;</li>
+</ul><p>Choose the paired Mac in the device list, and confirm the file transfer request on the Mac when prompted.</p></div><div class="tabset-panel"><p>On macOS Monterey and prior versions, open System Preferences, then click Sharing, find the Bluetooth Sharing option and tick the checkbox to turn the feature on. When highlighting this option, related settings are shown to the right, where you can choose the folder location to save received files to.</p><p>If you have yet to pair your KaiOS device to the Mac, click the Open Bluetooth Preferences... button to be redirected to the Bluetooth settings, or navigate to the Bluetooth settings on System Preferences homepage. Your Mac should automatically detect all visible Bluetooth devices available for pairing.</p><p>On your KaiOS device, open Settings, Network &amp; Connectivity, Bluetooth, turn on Bluetooth and set its visibility to all devices. Proceed to pair when you see your phone's name in the Bluetooth device list on your Mac.</p></div></template></tabset>
+
+
+
+
+
+
+
+
+
+
+
+
+<h2 class="toc-header" id="via-android-debug-bridge-adb"><a href="#via-android-debug-bridge-adb" class="toc-anchor">¶</a> Via Android Debug Bridge (ADB)</h2>
+<p>To copy files from your device to the computer:</p>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-shell">adb pull /storage/emulated/0/[path/to/file]
+</code></pre>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-shell">adb push [path/to/file] /storage/emulated/0/[destination/folder]
+</code></pre>
+<h2 class="toc-header" id="see-also"><a href="#see-also" class="toc-anchor">¶</a> See also</h2>
+<ul>
+<li>
+<p><a class="is-external-link" href="https://en.wikipedia.org/wiki/Media_Transfer_Protocol">Media Transfer Protocol</a> on Wikipedia (English)</p>
+<p>MTP was originally developed by Microsoft for Windows Media Player, and saw adoption on Android devices in 2011 with the release of Android 4.0 Ice Cream Sandwich. Because MTP acts as an abstraction layer, on the one hand, the host device doesn’t need to expose a separate compatibility filesystem for the client. It allows the host to remain in full control of its filesystem, and eliminates the risk of file corruption if the device is unplugged while writing.</p>
+<p>On the other hand, due to its nature, file recovery cannot be done over MTP, and only one file transfer operation can occur at a time. Many systems also don’t mount MTP-based devices as drives and assign drive letters to them.</p>
+</li>
+<li>
+<p><a class="is-external-link" href="https://en.wikipedia.org/wiki/USB_mass_storage_device_class">USB Mass Storage</a> on Wikipedia (English)</p>
+</li>
+<li>
+<p><a class="is-external-link" href="https://gerritniezen.com/using-mtp-on-macos-with-node-js">Using MTP on macOS with Node.js</a> by Gerrit Niezen</p>
+</li>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Official jailbreak</title>
+<meta name="description" content="Install OmniSD or Wallace using ADB and WebIDE">
+<meta name="wikijs:path" content="install-omnisd/official-jailbreak">
+<meta name="wikijs:id" content="31">
+</head>
+<body>
+<blockquote class="is-info">
+<p>This guide is by <a class="is-external-link" href="http://omnijb.831337.xyz/">Luxferre</a></p>
+</blockquote><div>
+</div><p>The installation of third-party applications is a natural property of KaiOS (<a class="is-external-link" href="https://developer.kaiostech.com/getting-started/env-setup/os-env-setup">source</a>). The installation of OmniSD is a classic example, and also useful, because it allows you to install packeged third-party apps wherever you wants, perhaps saved in the personal cloud, on the sd card to be used if necessary or to share with other people, because an official Store cannot satisfy the wishes of all people, for monetization reasons (such as root apps). The jailbreak on KaiOS:</p><div>
+</div><ol>
+<li>
+<p>Enables "Developer" menu in the Device tab of Settings.</p>
+</li>
+<li>
+<p>Disables <code>navigator.mozApps.mgmt.import</code> method package signature checks.</p>
+</li>
+<li>
+<p>Installs OmniSD, that allows you to install KaiOS apps from <code>/sdcard/downloads</code> or <code>/sdcard/apps</code> folders.</p>
+</li>
+</ol><div>
+</div><p>The safe jailbreak does not stop the updates* and lets you to dowhat you want in complete freedom, because we believe that those who buy a device should be free to choose what to do with it.</p><div>
+</div><blockquote class="is-info">
+<p><a class="is-external-link" href="https://youtu.be/IVKY-XY0Hac">Video on Youtube</a></p>
+</blockquote><div>
+</div><h2 class="toc-header" id="sideload-requirements"><a href="#sideload-requirements" class="toc-anchor">¶</a> Sideload requirements</h2><div>
+</div><p>To perform the Jailbreak, as for the installation of any other application, you need:</p><div>
+</div><ol>
+<li>
+<p>That your <a class="is-internal-link is-valid-page" href="/devices">device</a> must be able to get the <a class="is-internal-link is-valid-page" href="/development/debug-mode">Debug mode</a>, normally it's enough to dial one or two codes.</p>
+</li>
+<li>
+<p><a class="is-internal-link is-valid-page" href="/development/adb">ADB (Android Debug Bridge)</a> a versatile command-line tool for Android and KaiOS.</p>
+</li>
+<li>
+<p><a class="is-internal-link is-valid-page" href="/development/webide">WebIDE</a>, choose between Firefox 59 (or earlier), Pale Moon 28.6.1 (or earlier) and KAIOSRT. Alternatively you can use other command line development tools like <a class="is-external-link" href="https://gitlab.com/suborg/gdeploy">Gdeploy</a> which uses NodeJS or <a class="is-external-link" href="https://github.com/jkelol111/make-kaios-install">XPCshell</a>.</p>
+</li>
+</ol><div>
+</div><p><em>NOTE: all your data will be wiped during the process, this operation is essential to start the phone in "privileged mode" and therefore activate all the hidden functions mentioned above.</em></p><div>
+</div><h2 class="toc-header" id="proceedings"><a href="#proceedings" class="toc-anchor">¶</a> Proceedings</h2><div>
+</div><ol>
+<li>
+<p>Update the phone to the recent firmware available.</p>
+</li>
+<li>
+<p>Dial the secret code <code>*#*#33284#*#*</code> (<code>*#*#debug#*#*</code>) with your keypad. A bug icon should appear in the system taskbar above (as already said, on some devices it is necessary to open a menu using the additional code <code>*#*#0574#*#*</code> and from there enable the USB debugging).</p>
+</li>
+<li>
+<p>Connect the phone via ADB. If WebIDE does not see the device, run <code>adb forward tcp:6000 localfilesystem:/data/local/debugger-socket</code> from the terminal, then set WebIDE to connect to "Remote Runtime" at the <code>localhost:6000</code> address. If an error message about build date mismatch appears, you can safely ignore it. If the connection doesn't work, try rebooting the phone, running adb forward command and connecting again.</p>
+</li>
+<li>
+<p>Download and unpack the standalone OmniSD package from<br>
+<a class="is-external-link" href="https://groups.google.com/group/bananahackers/attach/21a2c79eb6524/OmniSD.zip?part=0.2&amp;authuser=0">here</a> (alternative links: <a class="is-external-link" href="https://cloud.disroot.org/s/QTC5oM4tZ9rWpAZ">1</a>, <a class="is-external-link" href="https://omnijb.831337.xyz/OmniSD.zip">2</a>). Select its folder in the "Open packaged app" of WebIDE. If you're using a Spreadtrum-based device and you're having troubles performing step 6, replace OmniSD with the temporary root app Wallace-Spreadtrum-KitKat (<a class="is-external-link" href="https://groups.google.com/group/bananahackers/attach/cff5882d389fb/wallace-spreadtrum-kitkat_for-omnisd.zip?part=0.4&amp;authuser=0">here</a>). Learn more about Wallace on the <a class="is-internal-link is-valid-page" href="/root/temporary-root">Temporary Root</a> page.</p>
+</li>
+<li>
+<p>Run OmniSD with green triangle from WebIDE, the app will be automatically installed and opened on your phone. So far we have seen the standard procedure for installing any app on KaiOS and Firefox OS. The next steps are all related to jailbreaking.</p>
+</li>
+<li>
+<p>If everything is fine, press <kbd>#</kbd> when the utility is run and confirm the prompt to run the privileged factory reset.</p>
+</li>
+<li>
+<p>After the reset is complete, "Developer" menu should appear in the "Device" tab of Settings. Enable debugger in the "ADB and DevTools" mode or use <code>*#*#debug#*#*</code> code once again.</p>
+</li>
+<li>
+<p>Repeat steps 3 to 5, and OmniSD will be installed on your phone and ready to accept the app packages.</p>
+</li>
+</ol><div>
+</div><h2 class="toc-header" id="app-format-accepted-by-omnisd"><a href="#app-format-accepted-by-omnisd" class="toc-anchor">¶</a> App format accepted by OmniSD</h2><div>
+</div><p>OmniSD accepts app packages in the <code>.zip</code> format with a specific structure. An archive must contain three files:</p><div>
+</div><p><img class="align-center" alt="app-structure-omnisd.png" src="/app-structure-omnisd.png"></p><div>
+</div><ol>
+<li>
+<p><code>application.zip</code> file (with the actual WebIDE-compatible KaiOS/FFOS app).</p>
+</li>
+<li>
+<p><code>update.webapp</code> file (can be empty but must be present).</p>
+</li>
+<li>
+<p><code>metadata.json</code> file in the following format:</p>
+</li>
+</ol><div>
+</div><pre class="prismjs line-numbers"><code class="language-">{"version": 1, "manifestURL": "app://[your_app_id]/manifest.webapp"},
+</code></pre><div>
+</div><p>where <code>[your_app_id]</code> has to be replaced with the actual ID (origin) of your app registered in the manifest, and <code>manifest.webapp</code> has to be renamed if it's called differently in the <code>application.zip</code> archive.</p><div>
+</div><p>Other than that, the application structure in <code>application.zip</code> must match the general KaiOS and Firefox OS app structure.</p><div>
+</div><h2 class="toc-header" id="see-also"><a href="#see-also" class="toc-anchor">¶</a> See also</h2><div>
+</div><p>More details on app development and related sources in the dedicated guide:</p><div>
+</div><ul>
+<li><a class="is-internal-link is-valid-page" href="/development/your-first-app">Your app for OmniSD</a></li>
+<li><a class="is-internal-link is-valid-page" href="/install-omnisd">INSTALL OMNISD</a></li>
+<li><a class="is-internal-link is-valid-page" href="/root/temporary-root">TEMPORARY ROOT</a></li>
+</ul><div>
+</div>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mediatek based</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="devices/mediatek-based">
+<meta name="wikijs:id" content="19">
+</head>
+<body>
+<p>All devices with Mediatek chipsets able to get the Developer menu in Settings using the "cache injection" method will be added on this page. Note that ADB will most likely not be authorized on your device, so you need to rely on other tools to patch the /boot partition (unsafe):</p>
+<ol>
+<li>Use SP Flash Tool to get two backup-copies of your boot partition <a class="is-external-link" href="https://spflashtool.com/">SP FLASH TOOL</a> keep one to prevent problems, and edit the other;</li>
+<li>Use MTK-Tools by Bruno Martins (on GitHub) to easily unpack / repack boot.img; <a class="is-external-link" href="https://github.com/bgcngm/mtk-tools">MTK-TOOLS by Bruno Martins</a>.</li>
+<li>Use a text editor and change the following values in the "default.prop" file:</li>
+</ol>
+<ul>
+<li><code>ro.debuggable</code> must be <code>1</code> (in this way the device is able to use debug);</li>
+<li><code>ro.adb.secure</code> must be <code>0</code> (needed to enable ADB).</li>
+</ul>
+<ol start="4">
+<li>Use SP Flash Tool again to flash the boot partition. Now you're ready to use ADB normally using the jailbreak method for Mediatek-based KaiOS devices: <a class="is-internal-link is-invalid-page" href="/install-omnisd/mediatek-jailbreak">Mediatek Jailbreak</a>.</li>
+</ol>
+<p><img alt="mediatek.png" src="/devices/mediatek.png"></p>
+<h3 class="toc-header" id="indosat-ooredoo-hape-online"><a href="#indosat-ooredoo-hape-online" class="toc-anchor">¶</a> Indosat Ooredoo Hape Online</h3>
+<p>Thanks to Mus Tofa from <a class="is-external-link" href="https://discord.com/invite/rQ93zEu">Discord</a>, we also know working codes that should work on other MTK devices:</p>
+<ul>
+<li>i)Deacativate call barring: *#33# call button</li>
+<li>ii)Deactivate call waiting: *#43# call button</li>
+<li>iii)Check IMEI: *#06#</li>
+<li>iv)SAR Info: *#07#</li>
+<li>v)MTK Logger: <em>#</em>#0574#<em>#</em></li>
+<li>vi)Enginering mode: <em>#364# with call button, or <em>#7788#, or <em>#</em>#2637643#</em>#</em> with call button, or <em>#</em>#3646633#<em>#</em> with call button, or *#8378269#</li>
+<li>vii)MMI Test: *#2886#, or *#5566#, or *#8888# with call button, or *#8301#</li>
+<li>viii)Hardware info: *#68140#, or *#8802# with call button</li>
+<li>ix)Factory reset: *#5701#</li>
+<li>x)SW Version: *#8808# with call button, or <em>#</em>#1212#</li>
+<li>xi)Aging Test: *#8816#</li>
+<li>xii)Version: *#87# with call button, or <em>#29864#</em> with call button.</li>
+<li><a class="is-external-link" href="https://cain.bananahackers.net/">take a look to cain.bananahackers.net</a></li>
+</ul>
+<h3 class="toc-header" id="jazz-digit-4g"><a href="#jazz-digit-4g" class="toc-anchor">¶</a> Jazz Digit 4G</h3>
+<p>On this KaiOS device sold in Pakistan, you can use the "cache injection" method to activate the developer menu in "Settings".<br>
+<a class="is-external-link" href="https://groups.google.com/d/msg/bananahackers/poAjhuSrRcM/dFxn2IRYAAAJ">Source</a> and <a class="is-external-link" href="https://cain.bananahackers.net/">take a look to cain.bananahackers.net</a>.</p>
+<h3 class="toc-header" id="sigma-x-style-s3500-skai"><a href="#sigma-x-style-s3500-skai" class="toc-anchor">¶</a> Sigma X-Style S3500 sKai</h3>
+<p>The first exclusive Ukrainian KaiOS phone, based upon MediaTek MT6572, runs an heavily customized KaiOS 2.5.1.1 version. The recovery menu shows up the KOT49H marking, which means it's based upon Android 4.4.2 low-level base, and release-keys. Recovery, which is entered by powering up while holding #, shows a way of custom userdata backup/restore system. Among known working codes are *#06#, *#07# (SAR level, shows 0), <em>#2886# (KaiOS MMI test), <em>#8378269# (cut-down MTK Engineering menu) and <em>#</em>#0574#</em>#</em> (MTKLogger). The "app:// URL" trick has been fixed, so we can't view the app asset contents from browser.<br>
+<a class="is-external-link" href="https://groups.google.com/forum/#!topic/bananahackers/DrA8CH8L7Yk">Source</a>.<br>
+<a class="is-external-link" href="https://cain.bananahackers.net/">take a look to cain.bananahackers.net</a></p>
+
+</body>
+</html>

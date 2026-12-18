@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TTfone TT240</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="devices/ttfone-tt240">
+<meta name="wikijs:id" content="143">
+</head>
+<body>
+<p><em>.yarnamite and WalkTheEarth in r/KaiOS Discord server contributed to this documentation.</em></p>
+<p>Amidst the concerns of the COVID-19 pandemic and the adoption of social distancing practices, TTfone saw an oppotunity for the elderly and disabled to get access to the Internet, seek the latest information and stay connected with relatives. This resulted in the release of the budget-friendly TT240 in November 2020. It features:</p>
+<ul>
+<li>a textured back and large T9 keys for comfy while holding, with ABS plastic shell for durability;</li>
+<li>VGA front camera for selfies and video calling</li>
+</ul>
+<p>Reviews of the phone are critical: in active usage, the 1400mAh battery doesn't last very long.</p>
+<blockquote class="is-info">
+<p>Partitions are stored under /dev/block/platform/by-name/</p>
+</blockquote>
+<h2 class="toc-header" id="secret-codes"><a href="#secret-codes" class="toc-anchor">¶</a> Secret codes</h2>
+<p><em>Tip: You can save these codes as contacts for quick dialing later. When the phone suggests a saved code, you'll have to press Call to activate the code's function.</em></p>
+<ul>
+<li><code>*#*#33284#*#*</code>: Toggle debugging mode, allowing the phone to be accessed with ADB and DevTools. A bug icon will appear in the status bar letting you know debugging mode is on. This can also be turned on under Settings, Device, Developer, Debugger, ADB and DevTools.</li>
+<li><code>*#*#0574#*#*</code>: Open LogManager utility which allows you to fully enable ADB and DevTools on certain Spreadtrum devices.</li>
+<li><code>*#4224876#</code>: Toggle engineering mode, allowing privileged access (including rooted ADB shell) to the phone.</li>
+<li><code>*#76809320#</code>: Display hardware information.</li>
+<li><code>*#999*#</code>: Display the hardware revision.</li>
+<li><code>*#06#</code>: Display the hidden International Mobile Equipment Identity number or IMEI to uniquely identify a specific cell phone on GSM networks. Do not show them to anyone else: they're crucial for calling functions on the phone.</li>
+<li><code>*#07#</code>: Check the current SAR level and display SAR-related health and safety information.</li>
+<li><code>*#23#</code> (call): Request your carrier to turn on <a class="is-external-link" href="https://en.wikipedia.org/wiki/Call_forwarding">Call forwarding</a> service to forward a call to another number when yours isn't available. Requires PIN code to use. To toggle, go to Settings, Network &amp; Connectivity, Calling, Call forwarding.</li>
+<li><code>*#33#</code> (call): Check the <a class="is-external-link" href="https://www.communityphone.org/blogs/call-barring">Call barring</a> service status from carrier for blocking or whitelisting calls, whether incoming or outgoing, domestic or international. Requires PIN code to use. To toggle, go to Settings, Network &amp; Connectivity, Calling, Call barring.</li>
+<li><code>*#43#</code> (call): Check the <a class="is-external-link" href="https://en.wikipedia.org/wiki/Call_waiting">Call waiting</a> service status from carrier. To toggle, go to Settings, Network &amp; Connectivity, Calling, Call waiting.</li>
+<li><code>*#2886#</code>/<code>*#37*#</code>/<code>*#81#</code>: Open KaiOS MMI Test, an internal tool to test device hardware through an automatic routine or manually by hand: LCD backlight, T9 keyboard, camera, LED flash, RTC, speaker, microphone, vibrator, 3.5mm audio jack, SIM trays, Wi-Fi, Bluetooth, NFC, microSD and microUSB slots etc.</li>
+</ul>
+<h3 class="toc-header" id="codes-that-dont-work"><a href="#codes-that-dont-work" class="toc-anchor">¶</a> Codes that don't work</h3>
+<ul>
+<li><code>*#0606#</code>: Display the Mobile Equipment Identifier (MEID) number to uniquely identify a specific cell phone on CDMA networks. This phone doesn't operate on CDMA, thus the MEID is undefined.</li>
+<li><code>*#8378269#</code>/<code>*#*#2637643#*#*</code>: Open Testbox engineering menu with predecessor Firefox OS design, usually used by OEMs to test various hardware of the phone. This menu can be manually opened using Luxferre's <a class="is-external-link" href="https://gitlab.com/luxferre/crosstweak">CrossTweak</a>.</li>
+<li><code>*133#</code>: Should obtain APN information from carrier.</li>
+</ul>
+<h2 class="toc-header" id="special-boot-modes"><a href="#special-boot-modes" class="toc-anchor">¶</a> Special boot modes</h2>
+<ul>
+<li><strong>Recovery mode</strong>: With the device powered off, hold both Power/End call and * keys, or type <code>adb reboot recovery</code> when connected to a computer. Allows you to factory reset the device by wiping /data and /cache, view boot and kernel logs, and install patches from <code>adb sideload</code> interface or SD card.</li>
+</ul>
+<h2 class="toc-header" id="sideloading-and-debugging"><a href="#sideloading-and-debugging" class="toc-anchor">¶</a> Sideloading and debugging</h2>
+<p>See <a class="is-internal-link is-valid-page" href="/development/webide">Sideloading and debugging/ADB and WebIDE</a>.</p>
+<h2 class="toc-header" id="root"><a href="#root" class="toc-anchor">¶</a> ROOT</h2>
+<p>To get read/write ADB access to the phone's filesystem, download and run Wallace Spreadtrum KitKat from <a class="is-external-link" href="https://sites.google.com/view/b-hackers-store/home/settings">old B-Hackers Store</a>. If you run into <code>NoModificationAvailableError</code>, reboot the phone and re-run the utility again.</p>
+
+</body>
+</html>

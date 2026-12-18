@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clock Alarms</title>
+<meta name="description" content="How to customize and replace the stock app">
+<meta name="wikijs:path" content="Customizations/clock-alarms">
+<meta name="wikijs:id" content="50">
+</head>
+<body>
+<blockquote class="is-info">
+<p>This guide has been written originally by <a class="is-external-link" href="https://bananahackers.net">Ivan Alex HC</a></p>
+</blockquote><div>
+</div><blockquote class="is-success">
+<p>This hack is safe meaning no changes are made to <code>/system</code> partition and changes are reverted back after factory reset or after an OTA update</p>
+</blockquote><div>
+</div><p>The application that takes care of the clock alarm is located in*<br>
+<em>/system/b2g/webapps/clock.gaiamobile.org, you can safely extract<br>
+it from the system ROM using the command:</em></p><div>
+</div><pre class="prismjs line-numbers"><code class="language-">adb pull /system/b2g/webapps/clock.gaiamobile.org
+</code></pre><div>
+</div><p>However, this app differs from one device to another, in particular as regards the detection of multimedia files used as sound (MP3, OGG, OPUS...) all located in the <code>internal/shared/resources/media/alarms</code> folder of the <code>application.zip</code> file.</p><div>
+</div><p>This guide aims to get around this by downloading and modifying a<br>
+simpler version of the Clock app, from a Nokia 8110 4G, so that you can<br>
+install it on any KaiOS phone, <a class="is-internal-link is-valid-page" href="/install-omnisd"></a> using WebIDE or manually replacing it on <code>/data</code>, without losing updates.</p><div>
+</div><h2 class="toc-header" id="download-and-editing"><a href="#download-and-editing" class="toc-anchor">¶</a> Download and editing</h2><div>
+</div><p><a class="is-external-link" href="https://cdn.discordapp.com/attachments/472006912846594050/769270894727921694/clock.gaiamobile.org8110.zip">Download</a> and extract the Clock app of the Nokia 8110 4G from this link, then explore the application.zip file to the <code>/shared/resources/media/alarms</code> folder, containing all the audio files and <code>list.json</code>, the list of all these tracks with the name that must be shown on the menu. On the Nokia 8110 4G the file contain this:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-json">{
+Alarm_Clock_1.opus: {l10nID: Alarm_Clock_1},
+Alarm_Clock_2.opus: {l10nID: Alarm_Clock_2},
+Alarm_Clock_3.opus: {l10nID: Alarm_Clock_3}
+}
+</code></pre><div>
+</div><p>There are some alarm clock hidden into the Clock app, to enable all of them just copy and paste this:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-json">{
+ac_africa.ogg: {l10nID: Africa},
+ac_amazon.ogg: {l10nID: Amazon},
+ac_disco.ogg: {l10nID: Disco},
+ac_fairy_tales.ogg: {l10nID: Fairy_Tales},
+ac_fresh.ogg: {l10nID: Fresh},
+ac_galaxy.ogg: {l10nID: Galaxy},
+ac_mojito.ogg: {l10nID: Mojito},
+ac_techno.ogg: {l10nID: Techno},
+ac_woody.ogg: {l10nID: Woody},
+Alarm_Clock_1.opus: {l10nID: Alarm_Clock_1},
+Alarm_Clock_2.opus: {l10nID: Alarm_Clock_2},
+Alarm_Clock_3.opus: {l10nID: Alarm_Clock_3}
+}
+</code></pre><div>
+</div><p>As you can see, its sufficient to add a line. For example, if you add a <code>SAMPLE.mp3file</code> in <code>/shared/resources/media/alarms</code> you must write this line:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-json">SAMPLE.mp3: {l10nID: SAMPLE},
+</code></pre><div>
+</div><p>Where SAMPLE is the name of the track that will be shown on the list. Use the <a class="is-external-link" href="https://jsonlint.com/?code=">JSONLint</a> website to verify that the format is correct for any json file you want to modify.</p><div>
+</div><blockquote class="is-info">
+<p>NOTE that most likely the name of the track you have chosen will not appear, you will probably have to find out how to add it inthe two files <code>panel.html</code> which are located in the <code>alarm_settings</code> and <code>alarm_edit</code> folders, both placed in <code>/js/panels</code>, but this is an issue that you can simply ignore if you have chosen your favorite song as your alarm clock.</p>
+</blockquote><div>
+</div><h2 class="toc-header" id="how-to-replace-the-stock-one"><a href="#how-to-replace-the-stock-one" class="toc-anchor">¶</a> How to replace the stock one</h2><div>
+</div><p><a class="is-internal-link is-valid-page" href="/install-omnisd"></a> To install our custom Clock app, use WebIDE, like any other third party app. The only problem though is that we will have two Clock apps in our menu. <a class="is-internal-link is-invalid-page" href="/customizations/uninstalling-pre-installed-apps"></a> The first option to solve this problem is to uninstall the existing one through the appropriate guide, as I have already mentioned at the top of this page... or alternativelly, the second option is to replace the stock one in <code>/data</code> manually, like this:</p><div>
+</div><ol>
+<li>Push the app and its folder on the data partition, exactly in <code>/data/local/webapps</code> using a <a class="is-internal-link is-invalid-page" href="/temporary-root">temporary root access</a>:</li>
+</ol><div>
+</div><p><code>adb push clock.gaiamobile.org /data/local/webapps</code></p><div>
+</div><ol>
+<li>Get the <code>webapps.json</code> file:</li>
+</ol><div>
+</div><pre class="prismjs line-numbers"><code class="language-">adb pull /data/local/webapps/webapps.json
+</code></pre><div>
+</div><p>And change the value of the <code>clock.gaiamobile.org</code> app</p><div>
+</div><ul>
+<li><code>basePath: /system/b2g/webapps,</code></li>
+</ul><div>
+</div><p>in this way</p><div>
+</div><ul>
+<li><code>basePath: /data/local/webapps,</code></li>
+</ul><div>
+</div><p>Use again the <a class="is-external-link" href="https://jsonlint.com/?code=">JSONLint</a> website o verify that the JSON file format is correct.</p><div>
+</div><ol>
+<li>Afther this change push the <code>webapps.json</code> file in its place and reboot the phone:</li>
+</ol><div>
+</div><pre class="prismjs line-numbers"><code class="language-">adb push webapps.json /data/local/webapps/
+adb reboot
+</code></pre><div>
+</div><p>After rebooting you have your personal alarm clock to choose on the list!</p><div>
+</div>
+</body>
+</html>

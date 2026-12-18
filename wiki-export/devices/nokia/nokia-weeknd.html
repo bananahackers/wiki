@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nokia 2780 Flip (nokia-weeknd)</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="devices/nokia/nokia-weeknd">
+<meta name="wikijs:id" content="118">
+</head>
+<body>
+<blockquote class="is-danger">
+<p>Not to be confused with the Nokia 2760 Flip or the US version of the HMD Barbie Phone.</p>
+<p>Despite the similar appearance and specifications of the three devices, the software running on them are different. Attempting to flash the firmware of the 2780 Flip onto the 2760 Flip or the Barbie Phone will result in bricking the other device.</p>
+</blockquote>
+<p>Nokia 2780 Flip is a KaiOS 3.x device annonounced in the winter of 2022 and as a US-only carrier-unlocked phone. It is very similar to the carrier-locked Nokia 2760 (which lacks the SD card slot and has different Wi-Fi hardware) and seems to be based on an earlier prototype according to <a class="is-external-link" href="https://fcc.report/FCC-ID/2AJOTTA-1451/5703445">an FCC document</a>.</p>
+<h2 class="toc-header" id="special-boot-modes"><a href="#special-boot-modes" class="toc-anchor">¶</a> Special boot modes</h2>
+<p>Don't confuse the Power/End call key on the keypad (right below the Back key) with the side button. It only functions as the emergency button under normal userspace mode and, although you might be able to assign the button to a different action in normal mode, it does not do anything here.</p>
+<h3 class="toc-header" id="fastboot-mode"><a href="#fastboot-mode" class="toc-anchor">¶</a> Fastboot mode</h3>
+<p>With the phone powered off, press and hold both the Power/End call key on the keypad and the Volume down button. When the boot splash screen (KaiOS logo) shows, release the Power/End call key, but keep holding Volume down until the bootloader menu appears.</p>
+<p>From here, to interact with the Fastboot interface, you need to connect your phone to a computer with an USB cable, and have the <code>fastboot</code> CLI tool on the computer. On macOS and Linux, <code>fastboot</code> should be included in the <code>android-tools</code> package, which you can install from Homebrew or your package manager:</p>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-">brew install android-tools
+</code></pre>
+<p>On Windows, you can get <code>fastboot</code> from the Android SDK Platform Tools package by following <a class="is-internal-link is-valid-page" href="/development/webide">Sideloading and debugging third-party applications/ADB and WebIDE</a>; you may want to install Google's INF driver so that the computer can see your phone in Fastboot mode (right-click the <code>android_winusb.inf</code> file and click Install; requires administrator privileges). Otherwise, you can also open Device Manager (<code>devmgmt.msc</code>), look for an "Android" device with an exclamation mark, right click and select <em>Install Driver...</em>, <em>Browse my computer for drivers</em>, <em>Let me pick from a list of device drivers on my computer</em>, <em>Have Disk...</em> and select the INF file.</p>
+<p>Once the driver is installed, you should see your phone in Device Manager as <em>Android Bootloader Interface</em>.</p>
+<p>If you want to wipe all data on the phone and reset it to factory settings:</p>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-">fastboot oem sudo
+fastboot erase userdata
+fastboot erase cache
+fastboot reboot
+</code></pre>
+<h3 class="toc-header" id="recovery-mode"><a href="#recovery-mode" class="toc-anchor">¶</a> Recovery mode</h3>
+<p>With the phone powered off, hold the Power/End call key on the keypad and the Volume up button. When the phone vibrates, release the Power/End call key, but keep holding Volume up until the <em>No command</em> indicator shows up, then release it.</p>
+<p>Press and hold the Power/End call key again, then tap and release the Volume up button. Release the Power/End call key once you get to the recovery menu.</p>
+<p>Use D-Pad Up and Down or the volume buttons to move between options, and press Power/End call (not the center OK key) to select.</p>
+<img src="https://i.redd.it/1n9rq1qelqad1.jpeg" width="300">
+<h2 class="toc-header" id="jailbreak"><a href="#jailbreak" class="toc-anchor">¶</a> Jailbreak</h2>
+<p>Debugging cannot be enabled using any codes, and enabling it using W2D does not enable adb. However, the device can be flashed via fastboot.</p>
+<p>The <a class="is-external-link" href="https://git.abscue.de/affe_null/weeknd-toolbox/">Nokia 2780 Hacking Toolbox</a> uses this to provide read-write access to the device's internal storage via USB. It lets you manually sideload apps and modify the preinstalled system.</p>
+<p>According to Nokia Mobile Care, this device is not debug enabled unlike <a class="is-internal-link is-invalid-page" href="/devices/nokia-800-tough">Nokia 800 Tough</a>, <a class="is-internal-link is-invalid-page" href="/devices/nokia-8110-4g">the BananaPhone</a> and other older Nokia devices. --Farooq</p>
+<h3 class="toc-header" id="flashing-vbmeta-and-custom-software"><a href="#flashing-vbmeta-and-custom-software" class="toc-anchor">¶</a> Flashing vbmeta and custom software</h3>
+<p>The story It has always been possible to "sideload" apps by uploading them to the KaiOS developer portal and adding the device's IMEI to the testing list.</p>
+<p>This <a class="is-external-link" href="https://searchfox.org/kaios/source/dom/webidl/B2G.webidl#175">line</a> in the B2G source code made it clear that KaiOS 3.x also has an engmode API, just like the one used to jailbreak older KaiOS 2.5.x devices. By using the above method to sideload a simple test app, it was possible to look for methods to gain root access. The <code>startUniversalCommand</code> function seems to have been removed, but it was possible to exploit some other functions vulnerable to shell command injection, e.g.:</p>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-plaintext">navigator.b2g.engmodeManager.execCmdLE(["rmgps", "; dd if=/dev/block/bootdevice/by-name/aboot of=/sdcard/aboot.img"], 2);
+</code></pre>
+<p>This does not give us full root access: SELinux is set to enforcing and restricts most privileged operations. Some operations are allowed, though:</p>
+<ul>
+<li>replacing /data/local/service/updater/updater-daemon to gain code execution on boot (unfortunately, updater-daemon runs in an even more restricted context, but at least it is allowed to run executables from the data partition)</li>
+<li>swapon() and swapoff()</li>
+<li>reading some partitions</li>
+</ul>
+<blockquote>
+<p>It took me a while to realize that partitions could be dumped like this, because this method only works for partitions not listed in /vendor/etc/selinux/vendor_file_contexts. For instance, this method can't be used to dump the recovery, system or boot partitions, so before I examined the SELinux policies more carefully, I had thought dumping partitions was impossible. -- Affe Null</p>
+</blockquote>
+<p>Dumping the bootloader in <code>aboot</code> made it possible to search for OEM commands. One of these commands, <code>fastboot oem sudo</code>, allows flashing without unlocking the bootloader.</p>
+<p>Requires fastboot, openssl, and <a class="is-external-link" href="https://android.googlesource.com/platform/external/avb/+/refs/heads/master/avbtool.py">avbtool.py</a>.</p>
+<blockquote>
+<p><strong>KaiOS will not boot</strong> unless you add dm-verity related hashtree descriptors and command line parameters from the <a class="is-external-link" href="https://storage.abscue.de/private/zImage/wnd-vbmeta.img">stock vbmeta</a>.</p>
+</blockquote>
+<pre class="prismjs line-numbers" v-pre="true"><code class="language-plaintext">&lt; reboot and hold the Volume Down key, plug in the device &gt;
+$ fastboot oem sudo
+$ openssl genrsa 2048 &gt; key.pem
+$ avbtool extract_public_key --key key.pem --output pkmd.bin
+$ avbtool make_vbmeta_image --padding_size 4096 --algorithm SHA512_RSA2048 --key key.pem --public_key_metadata pkmd.bin --output vbmeta_custom.img &lt;additional parameters&gt;
+$ fastboot flash avb_custom_key pkmd.bin
+$ fastboot flash vbmeta vbmeta_custom.img
+</code></pre>
+<p>This makes it possible to flash <strong>custom recovery</strong> or <strong>boot</strong> images. You might want to use the <a class="is-external-link" href="https://storage.abscue.de/private/zImage/wnd-recovery.img">stock recovery</a> as a reference.</p>
+<blockquote>
+<p>The stock recovery image has a <strong>recovery DTBO</strong> and the stock boot image is <strong>missing the ramdisk</strong> because this device uses <strong>system-as-root</strong>, which <code>abootimg</code> doesn't understand. It is recommended to use Android's official <code>unpack_bootimg</code> and <code>mkbootimg</code> tools instead.</p>
+</blockquote>
+<blockquote>
+<p>You can make it <strong>boot from the SD card</strong> by adding <code>--kernel_cmdline 'root=PARTUUID=&lt;partition-uuid&gt;'</code> to the make_vbmeta_image parameters (requires a compatible ext4 partition on the SD card with an <code>init</code> executable, which you will have to write yourself). This way, you do not have to replace the boot image.</p>
+</blockquote>
+<h3 class="toc-header" id="unlocking-the-bootloader"><a href="#unlocking-the-bootloader" class="toc-anchor">¶</a> Unlocking the bootloader</h3>
+<blockquote>
+<p>This is <strong>unnecessary</strong> because flashing works anyway and unlocking has at least one bad side effect: It seems to break KaiOS completely, forcing it to reboot back to fastboot. An unlocked boot loader can be relocked using <code>fastboot oem lock</code>.</p>
+</blockquote>
+<p>To allow <strong>unlocking the bootloader</strong> (indirectly, since flashing the config partition from fastboot is prohibited), boot with an init script that writes a 1 to the last bit in the config partition.</p>
+<h2 class="toc-header" id="availability"><a href="#availability" class="toc-anchor">¶</a> Availability</h2>
+<p>While this device is officially available only in the US, from third party sources like Amazon one can import the device to other countries.</p>
+<h2 class="toc-header" id="internal-photos-and-pcb-layout"><a href="#internal-photos-and-pcb-layout" class="toc-anchor">¶</a> Internal photos and PCB layout</h2>
+<ul>
+<li>Nokia 2760 "older" version <a class="is-external-link" href="https://fcc.report/FCC-ID/2AJOTTA-1398/5541262.pdf">https://fcc.report/FCC-ID/2AJOTTA-1398/5541262.pdf</a></li>
+<li>Nokia 2760 "newer" version <a class="is-external-link" href="https://fcc.report/FCC-ID/2AJOTTA-1451/5703362.pdf">https://fcc.report/FCC-ID/2AJOTTA-1451/5703362.pdf</a></li>
+<li>Nokia 2780 <a class="is-external-link" href="https://fcc.report/FCC-ID/2AJOTTA-1420/6144974.pdf">https://fcc.report/FCC-ID/2AJOTTA-1420/6144974.pdf</a></li>
+</ul>
+<h3 class="toc-header" id="testpoints"><a href="#testpoints" class="toc-anchor">¶</a> Testpoints</h3>
+<p>Some testpoints have been removed (replaced with stubs) on production devices, including the UART testpoints (pair of testpoints located next to the display/camera connector).</p>
+<h2 class="toc-header" id="see-also"><a href="#see-also" class="toc-anchor">¶</a> See also</h2>
+<ul>
+<li><a class="is-external-link" href="https://www.reddit.com/r/KaiOS/comments/13w4ez3/nokia_27602780_recovery_mode_howto/">https://www.reddit.com/r/KaiOS/comments/13w4ez3/nokia_27602780_recovery_mode_howto/</a></li>
+</ul>
+<h2 id="device-specifications" class="small-caps toc-header"><a href="#device-specifications" class="toc-anchor">¶</a> Device specifications</h2>
+<ul>
+<li><strong>Released</strong>: 15 November 2022</li>
+<li><strong>Model</strong>: TA-1420</li>
+<li><strong>SoC</strong>: Qualcomm QM215 Snapdragon 215 (4 × 1.3GHz Cortex-A53)</li>
+<li><strong>RAM</strong>: 512MB LPDDR3</li>
+<li><strong>GPU</strong>: Adreno 308</li>
+<li><strong>Storage</strong>: 4GB (+ up to 32GB microSDHC card)</li>
+<li><strong>Network</strong>: 2G GSM, 3G UMTS, 4G LTE Cat4 150/50Mbps; supports VoLTE, VoWiFi and HD Voice
+<ul>
+<li>US: band 2, 4, 5, 7, 12, 13, 17, 25, 26, 66, 71, 41 (HPUE)</li>
+</ul>
+</li>
+<li><strong>SIM</strong>: Single SIM (Nano-SIM)</li>
+<li><strong>Screen</strong>:
+<ul>
+<li>Main: 320 × 240 @ 143 PPI; 2.8-inch TFT LCD, 1M colors</li>
+<li>External: 160 × 128 @ 115 PPI; 1.77-inch TFL LCD</li>
+</ul>
+</li>
+<li><strong>Bluetooth</strong>: 4.2, A2DP</li>
+<li><strong>Wi-Fi</strong>: 802.11b/g/n, 2.4GHz, Hotspot</li>
+<li><strong>Peripherals</strong>: GPS</li>
+<li><strong>Cameras</strong>:
+<ul>
+<li>Rear: 5MP with fixed focus, LED flash</li>
+</ul>
+</li>
+<li><strong>Dimensions (HWD)</strong>:
+<ul>
+<li>Open: 202.1 × 58 × 11.47 (mm) / 7.96 × 2.28 × 0.45 (in)</li>
+<li>Closed: 110.2 × 58 × 19.5 (mm) / 4.33 × 2.28 × 0.77 (in)</li>
+</ul>
+</li>
+<li><strong>Weight</strong>: 131.2g (4.62oz)</li>
+<li><strong>Ports</strong>:
+<ul>
+<li>USB Type-C 2.0 charging &amp; data transferring port</li>
+<li>3.5mm headphone jack</li>
+</ul>
+</li>
+<li><strong>Specials</strong>:
+<ul>
+<li>SOS emergency button: text location and call 5 preset contacts</li>
+<li>M4/T4 hearing aid compatibility</li>
+</ul>
+</li>
+<li><strong>Battery</strong>: Li-Ion 1450mAh, removable (HE402), 5W wired charging (up to 18 days of 4G standby advertised)</li>
+<li><strong>KaiOS version</strong>: KaiOS 3.1</li>
+<li><strong><abbr title="WhatsApp voice call">WhatsApp VoIP</abbr></strong>: Not available</li>
+<li><strong>Build numbers</strong>: 00.2238.20.13</li>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>webAcitivity-snippets</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="development/webAcitivity-snippets">
+<meta name="wikijs:id" content="119">
+</head>
+<body>
+<h2 class="toc-header" id="photo"><a href="#photo" class="toc-anchor">¶</a> photo</h2>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-JS">const photo = function () {
+
+
+    try {
+      let activity = new WebActivity("record", {
+        data: {
+          type: ["photos", "videos"],
+        },
+      });
+      activity.start().then(
+        (rv) =&gt; {
+          console.log("Results passed back from activity handler:");
+          console.log(rv);
+        },
+        (err) =&gt; {
+          console.log(err);
+        }
+      );
+    } catch (e) {}
+  };
+</code></pre>
+<h2 class="toc-header" id="share"><a href="#share" class="toc-anchor">¶</a> share</h2>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-JS">let share_position = function () {
+   let a = "url"
+     
+   try {
+     let activity = new WebActivity("share", { type: "url", url: a });
+     activity.start().then(
+       (rv) =&gt; {
+         console.log("Results passed back from activity handler:");
+         console.log(rv);
+       },
+       (err) =&gt; {
+         console.log(err);
+       }
+     );
+   } catch (e) {}
+ };</code></pre>
+
+</body>
+</html>

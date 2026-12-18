@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Debug mode</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="development/debug-mode">
+<meta name="wikijs:id" content="7">
+</head>
+<body>
+<h1 class="toc-header" id="debug-mode"><a href="#debug-mode" class="toc-anchor">¶</a> Debug mode</h1><div>
+</div><p>Having the ability to debugging on a device allows you, in a complete way,<br>
+through ADB, to check data and analyze processes, act in case of malfunctions,<br>
+develop and install apps, root and customize your device <strong>freely....as it should<br>
+be for anyone purchasing a product!</strong></p><div>
+</div><h3 class="toc-header" id="ways-to-get-debugging-tools"><a href="#ways-to-get-debugging-tools" class="toc-anchor">¶</a> Ways to get debugging tools</h3><div>
+</div><h4 class="toc-header" id="debug-codes-on-kaios"><a href="#debug-codes-on-kaios" class="toc-anchor">¶</a> Debug codes on KaiOS</h4><div>
+</div><ul>
+<li>Dial the secert code <code>*#*#33284#*#*</code>, to simplify the memory suppose you write<br>
+<code>*#*#debug#*#*</code> with your keypad. A bug icon should appear in the system taskbar<br>
+above.</li>
+</ul><div>
+</div><p>This won't work for all KaiOS devices, just try if it is enabled. If it is not<br>
+enough to get debugging with ADB try to add another code, for example on some Spreadtrum<br>
+models (such as Positivo P70S) works <code>*#*#0574#*#*</code>. You should enable the voice<br>
+from a menu.</p><div>
+</div><p><img class="align-center" alt="bug_icon.jpg" src="/bug_icon.jpg"></p><div>
+</div><h4 class="toc-header" id="enable-the-debugger-from-settings"><a href="#enable-the-debugger-from-settings" class="toc-anchor">¶</a> Enable the debugger from Settings</h4><div>
+</div><ul>
+<li>Open the <strong>Settings</strong> app and follow this flow: <strong>Device &gt; Developer &gt; Debugger &gt;<br>
+ADB and DevTools</strong><br>
+After that, you should see your device on the USB DEVICES list...should!</li>
+</ul><div>
+</div><p><img alt="developer_menu.png" src="/developer_menu.png"></p><div>
+</div><p>The menu exists, is the <code>/elements/developer.html</code> file hidden by default in the<br>
+Settings app (<code>/system/b2g/webapps/settings.gaiamobile.org/application.zip</code>), by<br>
+choice of the manufacturer of the device. Enforcing a <strong>privileged factory reset</strong><br>
+enables all debugging facilities. The apps <a class="is-internal-link is-valid-page" href="/install-omnisd">OmniSD</a><br>
+and Wallace by Luxferre includes a function where you can perform this special<br>
+kind of factory reset by pressing the # key. In the <code>/js/app.js</code> of OmniSD we<br>
+can read:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-javascript">case '#': //run the privileged factory reset
+  if(navigator.mozPower &amp;&amp; navigator.mozPower.factoryReset) {
+    if(confirm('Do you really want to perform privileged factory reset? All your data will be wiped!'))
+    navigator.mozPower.factoryReset('root')
+  } else {
+    alert('Error: factory reset capabilities not available')
+  }
+  break;
+</code></pre><div>
+</div><p>The problem would be solved by installing one of these apps on the affected<br>
+device...but how?</p><div>
+</div><h4 class="toc-header" id="devices-that-do-not-allow-for-adb-rootremount"><a href="#devices-that-do-not-allow-for-adb-rootremount" class="toc-anchor">¶</a> Devices that do not allow for adb root/remount</h4><div>
+</div><p>If you have ADB access but without debugging, you can check the problem in this<br>
+way:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-">adb shell getprop ro.secure
+</code></pre><div>
+</div><p>It should return 1 as output. You basically have to repack (which is complicated),<br>
+or <a class="is-internal-link is-invalid-page" href="/docs/root/custom-firmware">get a different boot.img</a>. The things that are blocking<br>
+are in the <code>default.prop</code> file, which has to be set to:</p><div>
+</div><ul>
+<li><code>ro.secure=0</code></li>
+<li><code>ro.debuggable=1</code></li>
+<li><code>persist.service.adb.enable=1</code></li>
+</ul><div>
+</div><p>Unforuntately without mount/remount/root it's difficult to do this.</p><div>
+</div><p>Related topics:</p><div>
+</div><ul>
+<li><a class="is-internal-link is-invalid-page" href="/docs/install-omnisd/enable-adb-devtools">Enable ADB and DevTools</a></li>
+</ul><div>
+</div>
+</body>
+</html>

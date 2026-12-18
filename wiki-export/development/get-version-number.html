@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Get version number from manifest file</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="development/get-version-number">
+<meta name="wikijs:id" content="94">
+</head>
+<body>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-JS">  let getManifest = function (callback) {
+    if (!navigator.mozApps) {
+      let t = document.getElementById("kaisos-ads");
+      t.remove();
+      return false;
+    }
+    let self = navigator.mozApps.getSelf();
+    self.onsuccess = function () {
+      callback(self.result);
+    };
+    self.onerror = function () {};
+  };
+  //call function
+  getManifest(manifest);
+  
+  //callback
+  //for example use version number
+  //or show/hidde ads
+  
+  
+    let manifest = function(a) {
+    document.getElementById("intro-footer").innerText =
+      "O.MAP Version " + a.manifest.version;
+    if (a.installOrigin == "app://kaios-plus.kaiostech.com") {
+      general.ads = true;
+    } else {
+      let t = document.getElementById("kaisos-ads");
+      t.remove();
+    }
+  }
+</code></pre>
+
+</body>
+</html>

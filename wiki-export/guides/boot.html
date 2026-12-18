@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Special boot modes</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="guides/boot">
+<meta name="wikijs:id" content="150">
+</head>
+<body>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><a class="is-internal-link is-valid-page" href="/guides/boot/recovery">Recovery mode</a></dt>
+<dd>
+<p>Located in a separate bootable partition from the main operating system, Recovery mode gives you a small environment to do maintenance tasks, such as resetting the device to the factory state or installing <em>signed</em> ZIP updates from phone manufacturers. You can also flash a custom recovery partition, which gives you access to more stuff.</p>
+<div class="paragraph">
+<p><em>To boot from ADB:</em> <code>adb reboot recovery</code></p>
+</div>
+</dd>
+<dt class="hdlist1"><a class="is-internal-link is-invalid-page" href="/guides/boot/fastboot">Fastboot mode</a></dt>
+<dd>
+<p>TBD</p>
+</dd>
+<dt class="hdlist1"><a class="is-internal-link is-valid-page" href="/guides/boot/edl">EDL mode</a></dt>
+<dd>
+<p><strong>E</strong>mergency <strong>D</strong>own<strong>l</strong>oad mode is a low-level boot mode for devices with Qualcomm chipsets, which allows technicians and experienced users to bypass KaiOS and flash partitions to perform repairs, unbrick devices or modify the operating system. In this mode, the host device communicates with the phone over the proprietary Sahara and Firehose protocols.</p>
+<div class="paragraph">
+<p><em>To boot from ADB:</em> <code>adb reboot edl</code></p>
+</div>
+</dd>
+</dl>
+</div>
+</body>
+</html>

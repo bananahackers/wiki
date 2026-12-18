@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>notification</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="development/notification">
+<meta name="wikijs:id" content="106">
+</head>
+<body>
+<h1 class="toc-header" id="basic-notification"><a href="#basic-notification" class="toc-anchor">¶</a> basic notification</h1><div>
+</div><pre class="prismjs line-numbers"><code class="language-JS">
+
+  const pushLocalNotification = function (title, body) {
+    window.Notification.requestPermission().then((result) =&gt; {
+      var notification = new window.Notification(title, {
+        body: body,
+        //requireInteraction: true,
+      });
+
+      notification.onerror = function (err) {
+        console.log(err);
+      };
+      notification.onclick = function (event) {
+        if (window.navigator.mozApps) {
+          var request = window.navigator.mozApps.getSelf();
+          request.onsuccess = function () {
+            if (request.result) {
+              notification.close();
+              //open app
+              request.result.launch();
+            }
+          };
+        } else {
+          window.open(document.location.origin, "_blank");
+        }
+      };
+      notification.onshow = function () {
+        // notification.close();
+      };
+    });
+  };```</code></pre><div>
+</div>
+</body>
+</html>

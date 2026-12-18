@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SIM &amp; Internet tweaks</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="Customizations/sim-internet-tweaks">
+<meta name="wikijs:id" content="45">
+</head>
+<body>
+<blockquote class="is-info">
+<p>This guide has been written originally by <a class="is-external-link" href="https://bananahackers.net">Ivan Alex HC</a></p>
+</blockquote><div>
+</div><h2 class="toc-header" id="turn-off-the-second-sim"><a href="#turn-off-the-second-sim" class="toc-anchor">¶</a> Turn off the second SIM</h2><div>
+</div><p>If you own a dual-SIM version of 8110 but never need another SIM card,<br>
+you can switch the phone to a single-SIM mode to conserve some battery<br>
+life. To do this, run the following commands:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-">adb shell setprop persist.radio.multisim.config none
+adb reboot
+</code></pre><div>
+</div><p>After reboot, the phone will completely start acting as a single-SIM model.</p><div>
+</div><p>To change the settings back, you'll need to run:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-">adb shell setprop persist.radio.multisim.config dsds
+adb shell setprop persist.moz.ril.0.network_types gsm,wcdma,lte
+adb shell setprop persist.moz.ril.1.network_types gsm,wcdma,lte
+adb reboot
+</code></pre><div>
+</div><p>If the data transfer settings still cannot be restored to the second<br>
+SIM, you might want to run the adb shell setprop<br>
+persist.moz.ril.1.network_types gsm,wcdma,lte command again and reboot<br>
+or perform a factory reset.</p><div>
+</div><h2 class="toc-header" id="enable-networks-for-both-sims"><a href="#enable-networks-for-both-sims" class="toc-anchor">¶</a> Enable networks for both SIMs</h2><div>
+</div><p>By default, Nokia 8110 4G allows you to only select 3G or 4G network<br>
+for the SIM that has data transfer enabled, other being always 2G. To<br>
+enable selection of all network types for both SIMs, issue the following<br>
+commands:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-">adb shell setprop persist.moz.ril.0.network_types gsm,wcdma,lte
+adb shell setprop persist.moz.ril.1.network_types gsm,wcdma,lte
+adb reboot
+</code></pre><div>
+</div><p>After reboot, you should be able to select any combination of network<br>
+types for both SIMs in the "Mobile Network &amp; Data" settings submenu.</p><div>
+</div><h2 class="toc-header" id="internet-faster-tweak"><a href="#internet-faster-tweak" class="toc-anchor">¶</a> Internet Faster Tweak</h2><div>
+</div><p>This is an old tweak for Android that works on KaiOS too. Add these<br>
+lines in your list using these commands from the shell:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-">adb shell 
+setprop persist.net.tcp.buffersize.wifi 524288,1048576,2097152,524288,1048576,2097152
+setprop persist.net.tcp.buffersize.umts 6144,87380,1048576,6144,87380,524288
+setprop persist.net.tcp.buffersize.gprs 6144,87380,1048576,6144,87380,524288
+setprop persist.net.tcp.buffersize.edge 6144,87380,524288,6144,16384,262144
+setprop persist.net.tcp.buffersize.hspa 6144,87380,524288,6144,16384,262144
+setprop persist.net.tcp.buffersize.lte 524288,1048576,2097152,524288,1048576,2097152
+setprop persist.net.tcp.buffersize.evdo 6144,87380,1048576,6144,87380,1048576
+exit
+adb reboot
+</code></pre><div>
+</div><p>Now your internet surfing is faster!</p><div>
+</div>
+</body>
+</html>

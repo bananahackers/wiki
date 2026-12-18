@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Change icon theme</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="Customizations/change-icon-theme">
+<meta name="wikijs:id" content="80">
+</head>
+<body>
+<blockquote class="is-info">
+<p>This guide has been written originally by <a class="is-external-link" href="https://bananahackers.net">Ivan Alex HC</a></p>
+</blockquote><div>
+</div><blockquote class="is-success">
+<p>This hack is safe meaning no changes are made to <code>/system</code> partition and changes are reverted back after factory reset or after an OTA update</p>
+</blockquote><div>
+</div><ol>
+<li>
+<p>Get a copy of the desired application's folder from the system (for example the Contact app):<br>
+<code>adb pull /system/b2g/webapps/contact.gaiamobile.org</code></p>
+</li>
+<li>
+<p>Extract the application.zip, search the path of the icons (by reading the manifest.webapp file) and replace the icon with a custom one.</p>
+</li>
+<li>
+<p>Push the app and its folder on the data partition, exactly in <code>/data/local/webapps</code> while using a <a class="is-internal-link is-valid-page" href="/root/temporary-root">temporary root access</a>:<br>
+<code>adb push contact.gaiamobile.org /data/local/webapps</code></p>
+</li>
+<li>
+<p>Get the <strong>webapps.json</strong> file:<br>
+<code>adb pull /data/local/webapps/webapps.json</code></p>
+</li>
+</ol><div>
+</div><p>And change the value of the contact․gaiamobile․org app<br>
+<code>"basePath": "/system/b2g/webapps",</code><br>
+in this way:<br>
+<code>"basePath": "/data/local/webapps",</code></p><div>
+</div><p>Use the <a class="is-external-link" href="https://jsonlint.com/">JSONLint website</a> to verify that the format is correct for any json file you want to modify.</p><div>
+</div><ol start="5">
+<li>After this change push the webapps.json file in its place and reboot the phone:</li>
+</ol><div>
+</div><pre class="prismjs line-numbers"><code class="language-">adb push webapps.json /data/local/webapps/
+adb reboot
+</code></pre><div>
+</div><p>After rebooting you will see the new icon theme on your app. You can do the same in bulk, by apply the changes in the whole folder.</p><div>
+</div>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Keyboard Events</title>
+<meta name="description" content="When ANY key is pressed and then, when ANY key is released">
+<meta name="wikijs:path" content="development/device-api/keyevents">
+<meta name="wikijs:id" content="46">
+</head>
+<body>
+<p>Reacting to user pressing keys.</p><div>
+</div><h2 class="toc-header" id="repeating-key"><a href="#repeating-key" class="toc-anchor">¶</a> Repeating Key</h2><div>
+</div><p>At least on 8110, the only keys that appear repeated in events are the arrow keys (D-Pad). These will have the <code>event.repeat</code> set accordently.</p><div>
+</div><p>Other keys can be emulated.</p><div>
+</div><h3 class="toc-header" id="example-code"><a href="#example-code" class="toc-anchor">¶</a> Example code</h3><div>
+</div><p>Here is a way of doing it.</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-js">const KEYDELAY = 1000;  /* ms to start repeating */
+const KEYINTERVAL = 40; /* ms between repetitions */
+const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
+
+const keystate = {};
+
+document.addEventListener('keydown', function(event) {
+  if (KEYS.indexOf(event.key) !== -1 &amp;&amp; !(event.key in keystate)) {
+    keystate[event.key] = {
+      ts: Date.now(),
+      delay: setTimeout(function() {
+        keystate[event.key].interval = setInterval(function() {
+          // key is being holding, repeating
+        }, KEYINTERVAL);
+      }, KEYDELAY),
+      interval: null,
+    };
+  }
+});
+
+document.addEventListener('keyup', function(event) {
+  if (KEYS.indexOf(event.key) !== -1 &amp;&amp; event.key in keystate) {
+    if (keystate[event.key].delay) {
+      clearTimeout(keystate[event.key].delay);
+    }
+    if (keystate[event.key].interval) {
+      clearInterval(keystate[event.key].interval);
+    }
+    const keyts = keystate[event.key].ts;
+    delete keystate[event.key];
+    if (Date.now() &gt;= keyts + KEYDELAY) {
+      // key was looong-pressed
+      return;
+    }
+  }
+
+  // key was normal pressed
+});
+</code></pre><div>
+</div><h2 class="toc-header" id="holding-key"><a href="#holding-key" class="toc-anchor">¶</a> Holding Key</h2><div>
+</div><p>To know if the user is loooong-pressing a key, you could set a timeout on <code>keydown</code> and cancel it on <code>keyup</code>: so if the user press it longer that the timeout, it will be executed, if not cancelled.</p><div>
+</div><h3 class="toc-header" id="example-code-1"><a href="#example-code-1" class="toc-anchor">¶</a> Example code</h3><div>
+</div><p>This piece of code shows a "Mooo" alert whenever user holds <kbd>Call</kbd> key for more than 1 second:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-javascript">var T = null;
+document.onkeydown = event =&gt; {
+  if (event.key === "Call") {
+    T = setTimeout(() =&gt; {
+      alert("Mooo");
+    }, 1000);
+  }
+}
+
+document.onkeyup = event =&gt; {
+ if (event.key === "Call" &amp;&amp; T) { 
+   clearTimeout(T);
+ }
+}
+</code></pre><div>
+</div><h2 class="toc-header" id="repeating-an-action-as-long-as-user-holds-a-key"><a href="#repeating-an-action-as-long-as-user-holds-a-key" class="toc-anchor">¶</a> Repeating an action as long as user holds a key</h2><div>
+</div><p>Imagine you need to do something rapidly with an interval in between as long as user holds some key. You should write a code similar to the "Holding key" section: Start an interval when <code>keydown</code> and clear it on <code>keyup</code></p><div>
+</div><h3 class="toc-header" id="example-code-2"><a href="#example-code-2" class="toc-anchor">¶</a> Example code</h3><div>
+</div><p>This code writes an increasing number every 100 miliseconds as long as user holds <kbd>Call</kbd> key:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-javascript">var j = 0;
+var I = null;
+
+document.onkeydown = event =&gt; {
+  if (event.key === "Call") {
+    I = setInterval(() =&gt; {
+      document.write(i++);
+    }, 100);
+  }
+}
+
+document.onkeyup = event =&gt; {
+  if (event.key === "Call" &amp;&amp; I) {
+    clearInterval(I); 
+  }
+}
+</code></pre><div>
+</div><h2 class="toc-header" id="external-links"><a href="#external-links" class="toc-anchor">¶</a> External links</h2><div>
+</div><ul>
+<li><a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Web/API/Document/keydown_event"><code>keydown</code></a> and <a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Web/API/Document/keyup_event"><code>keyup</code></a> events.</li>
+<li><a class="is-external-link" href="http://ukaiosdev.wikidot.com/buttons">Buttons</a> and <a class="is-external-link" href="http://ukaiosdev.wikidot.com/device#toc0">Button Behaviour</a> in KaiOS Development Wiki.</li>
+<li><a class="is-external-link" href="https://developer.kaiostech.com/core-developer-topics/dpad-navigation">D-Pad navigation</a> and <a class="is-external-link" href="https://developer.kaiostech.com/core-developer-topics/softkeys">SoftKeys</a> topics on KaiOs Tech.</li>
+</ul><div>
+</div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Debugging service workers on KaiOS</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="development/debugging-service-workers-on-kaios">
+<meta name="wikijs:id" content="101">
+</head>
+<body>
+<p>While debugging regular parts of your app, thanks to WebIDE, is much easier as you can see results of your <code>console.log</code>s but having logs of your service worker, which I call SW from now on, is a bit tricky.</p><div>
+</div><p>Gecko logs its stuff to ADB's <code>logcat</code> instead of writing it to <code>stdout</code> or <code>stderr</code> and it has been a long time being like this. But to see the logs you must enable 2 preferences:</p><div>
+</div><ul>
+<li><code>consoleservice.enabled</code></li>
+<li><code>consoleservice.logcat</code></li>
+</ul><div>
+</div><p>Feel free to create them as boolean preferences if they are not already there. Afterwards, assuming you're on Linux or any other Unix-like OS:</p><div>
+</div><ul>
+<li><code>adb logcat '*:V' | grep Chooj</code></li>
+</ul><div>
+</div><p>Where <code>Chooj</code> is replaced with the name of your app.</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-">[19:04:05]:~/playground/chooj/src$ adb logcat  '*:V'  | grep Chooj
+94:12-09 20:28:28.765  6657  6657 I Chooj   : Content JS LOG: TURN creds are valid for another 2400612 ms: not fetching new ones. 
+95:12-09 20:28:28.765  6657  6657 I Chooj   :     at ["./node_modules/matrix-js-sdk/lib/logger.js"]/_loglevel.default.methodFactory/&lt; (app://chooj.bananahackers.net/static/js/0.chunk.js:94358:15)
+941:12-09 20:38:28.765  6657  6657 I Chooj   : Content JS LOG: TURN creds are valid for another 1800612 ms: not fetching new ones. 
+942:12-09 20:38:28.765  6657  6657 I Chooj   :     at ["./node_modules/matrix-js-sdk/lib/logger.js"]/_loglevel.default.methodFactory/&lt; (app://chooj.bananahackers.net/static/js/0.chunk.js:94358:15)
+</code></pre><div>
+</div><p>It might be a good idea to prefix all SW messages with something like <code>[Chooj SW]</code> which is so easy to <code>grep</code>.</p><div>
+</div>
+</body>
+</html>

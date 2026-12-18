@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Screen mirroring</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="development/screen-mirroring">
+<meta name="wikijs:id" content="9">
+</head>
+<body>
+<blockquote class="is-info">
+<p>KaiScr is a project released by <a class="is-external-link" href="https://notabug.org/farooqkz/kaiscr">Farooq Karimi Zadeh on NotABug</a>.</p>
+</blockquote><div>
+</div><p>KaiScr is is a project with two scripts: <code>kailive.py</code> and <code>kaiscr.py</code>. The first one is for screen mirroring and the other for taking screenshots, one or more, from your KaiOS or FFOS device.</p><div>
+</div><blockquote class="is-info">
+<p><a class="is-external-link" href="https://peertube.linuxrocks.online/w/1mzy1A3qgFxVpTKmWmot6H">This Peertube video</a> shows usage of the scripts. <a class="is-external-link" href="https://youtu.be/59DsLyKeeUk">Same video on Youtube</a></p>
+</blockquote><div>
+</div><h2 class="toc-header" id="usage"><a href="#usage" class="toc-anchor">¶</a> Usage</h2><div>
+</div><h3 class="toc-header" id="before-anything"><a href="#before-anything" class="toc-anchor">¶</a> Before anything</h3><div>
+</div><ol>
+<li>
+<p>Plug the <a class="is-internal-link is-valid-page" href="/devices">device</a> while in <a class="is-internal-link is-valid-page" href="/development/debug-mode">debug mode</a> with a USB cable.</p>
+</li>
+<li>
+<p>Execute this command <code>adb forward tcp:6000 localfilesystem:/data/local/debugger-socket</code></p>
+</li>
+<li>
+<p>Fetch <a class="is-external-link" href="https://notabug.org/farooqkz/kaiscr">the repository</a> either by downloading one of the archives or by cloning it using <code>git clone https://notabug.org/farooqkz/kaiscr</code></p>
+</li>
+<li>
+<p>Now proceed to one of the next sections depending on your need.</p>
+</li>
+</ol><div>
+</div><h3 class="toc-header" id="kaiscrpy"><a href="#kaiscrpy" class="toc-anchor">¶</a> <code>kaiscr.py</code></h3><div>
+</div><p>Run the script with <code>-h</code> to see how you should use it:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-">python3 kaiscr.py -h
+</code></pre><div>
+</div><p>Then it will print the usage to standard output:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-">usage: kaiscr.py [-h] [--host host] [--port port] [--prefix prefix]
+                 [--count count]
+
+Take screenshot(s) from a KaiOS/FFOS device
+
+optional arguments:
+  -h, --help       show this help message and exit
+  --host host      The host to connect to
+  --port port      The port to connect to
+  --prefix prefix  The prefix for naming files
+  --count count    How many times should I take screenshot? 0 does
+                   nothing and negative values take screenshot forever
+</code></pre><div>
+</div><p><code>host</code> and <code>port</code> default to <code>localhost:6000</code> and it takes just one screenshot if you don't specify <code>count</code>.</p><div>
+</div><h4 class="toc-header" id="example-making-a-gif-animation"><a href="#example-making-a-gif-animation" class="toc-anchor">¶</a> Example: Making a GIF animation</h4><div>
+</div><p>Assuming you are on Linux and you have ImageMagick installed, use these commands to take 100 screenshots and then convert them to a GIF:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-">python3 kaiscr.py --count 100 --prefix shot
+# ... after the script finished its task ...
+convert -delay 5 -loop 0 shot*.png shots.gif
+</code></pre><div>
+</div><p>Then you'll have <code>shots.gif</code>.</p><div>
+</div><h4 class="toc-header" id="example-making-a-mp4"><a href="#example-making-a-mp4" class="toc-anchor">¶</a> Example: Making a .mp4</h4><div>
+</div><p>convert them to a .mp4 with memcoder</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-">mencoder mf://*.png -mf w=800:h=600:fps=20:type=png   -ovc lavc -lavcopts vcodec=mpeg4:mbd=2:trell -oac copy -o output.mp4
+</code></pre><div>
+</div><h3 class="toc-header" id="kailivepy"><a href="#kailivepy" class="toc-anchor">¶</a> <code>kailive.py</code></h3><div>
+</div><p>You only need to run the script after you have forwarded the debugger-socket:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-">python3 kailive.py
+</code></pre><div>
+</div><p>Press <kbd>q</kbd> anytime to exit.</p><div>
+</div><h2 class="toc-header" id="other-methods-for-mirroring-screen"><a href="#other-methods-for-mirroring-screen" class="toc-anchor">¶</a> Other methods for mirroring screen</h2><div>
+</div><h3 class="toc-header" id="taking-screenshots-without-encoding-and-decoding-to-or-from-png"><a href="#taking-screenshots-without-encoding-and-decoding-to-or-from-png" class="toc-anchor">¶</a> Taking screenshots without encoding and decoding to or from PNG</h3><div>
+</div><blockquote class="is-info">
+<p>This part has been written directly by Farooq Karimi Zadeh</p>
+</blockquote><div>
+</div><p>The System app uses a code like this to take screenshot of the screen:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-js">let window = Services.wm.getMostRecentWindow(DebuggerServer.chromeWindowType);
+let canvas = document.createElement("canvas");
+let width = window.innerWidth;
+let height = window.innerHeight;
+let pixelRatio = window.devicePixelRatio;
+canvas.setAttribute("width", Math.round(width * pixelRatio));
+canvas.setAttribute("height", Math.round(height * pixelRatio));
+let context = canvas.getContext("2d");
+let flags = context.DRAWWINDOW_DRAW_CARET |
+            context.DRAWWINDOW_DRAW_VIEW |
+            context.DRAWWINDOW_USE_WIDGET_LAYERS;
+context.scale(pixelRatio, pixelRatio);
+context.drawWindow(window, 0, 0, width, height, 'black', flags);
+let dataURL = canvas.toDataURL();
+// ...
+</code></pre><div>
+</div><p>However adding these options to <code>getContext</code> and replacing <code>toDataURL</code> with a <code>setInterval</code> with <code>context.getImageData</code> inside slows down the device and doesn't bring high FPS, not even 20.</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-js">{
+  desynchronized: true,
+  willReadFrequently: true
+}
+</code></pre><div>
+</div>
+</body>
+</html>

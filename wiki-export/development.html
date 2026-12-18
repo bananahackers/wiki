@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Developer resources</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="development">
+<meta name="wikijs:id" content="3">
+</head>
+<body>
+<p><em>There should be some banners here that encourage you to <a class="is-external-link" href="https://discord.gg/rQ93zEu">join our Discord server</a> or <a class="is-external-link" href="https://matrix.to/#/#bananahackers:mozilla.org">bridged Matrix space</a> for discussion, but we haven't got around to make those yet.</em></p>
+<p>KaiOS 1: Gecko 36, KaiOS 2.5: Gecko 48.0a1, KaiOS 3: Gecko 84, KaiOS 4: Gecko 123</p>
+<blockquote class="is-info">
+<p>Before developing, if you're looking to testing applications on your KaiOS device, <a class="is-internal-link is-valid-page" href="/devices">please make sure that it supports sideloading and debugging</a>. Just don't want you to deal with the hassle of testing through KaiStore's Submission Portal.</p>
+</blockquote>
+<h2 class="toc-header" id="getting-started-on-kaios-development"><a href="#getting-started-on-kaios-development" class="toc-anchor">¶</a> Getting started on KaiOS development</h2>
+<ul>
+<li>KaiOS Technologies' <a class="is-external-link" href="https://developer.kaiostech.com">Official documentation portal</a></li>
+<li>KaiOS Technologies' <a class="is-external-link" href="https://www.kaiostech.com/learn-to-develop-for-the-kaios-operating-system-with-these-resources">List of recommended resources for developing KaiOS apps</a></li>
+<li><a class="is-external-link" href="https://w3schools.com">W3schools.com</a> for learning to code HTML5, CSS and JavaScript and make KaiOS apps</li>
+<li><a class="is-external-link" href="https://sites.google.com/view/bananahackers/development/your-first-app">YOUR FIRST APP, a little tutorial on how a KaiOS application works</a> on BananaHackers website
+<ul>
+<li>A summary of this page has been archived in the Wiki: <a class="is-internal-link is-valid-page" href="/development/your-first-app">YOUR FIRST APP</a></li>
+</ul>
+</li>
+<li>farooqkz's <a class="is-external-link" href="https://blog.bananahackers.net/farooqkz/a-not-so-brief-introduction-to-kaios-and-app-development-for-it">A not so brief introduction to KaiOS and app development for it</a> on BananaHackers Blog</li>
+<li><a class="is-external-link" href="https://gamedevacademy.org/kaios-game-development-tutorials">KaiOS Game Development Tutorials – Complete Guide</a></li>
+<li>u/tbrrss's <a class="is-external-link" href="https://kaios.dev">KaiOS development blog</a></li>
+<li>Huzaifa Arif's <a class="is-external-link" href="https://medium.com/proximity-labs/kaios-everything-you-need-to-know-383bd0c3d081">KaiOS: Everything you need to know!</a> on Proximity Labs/Medium</li>
+<li>Nolan Lawson's <a class="is-external-link" href="https://nolanlawson.com/2019/09/22/the-joy-and-challenge-of-developing-for-kaios">The joy and challenge of developing for KaiOS</a></li>
+</ul>
+<h2 class="toc-header" id="api-documentations"><a href="#api-documentations" class="toc-anchor">¶</a> API documentations</h2>
+<ul>
+<li><a class="is-external-link" href="https://contest-server.cs.uchicago.edu/ref/JavaScript/developer.mozilla.org/en-US/docs/Archive/B2G_OS/API.html">List of B2G device APIs</a>
+<ul>
+<li>A summary of this page has been archived in the Wiki: <a class="is-internal-link is-valid-page" href="/development/device-api">Device APIs</a></li>
+</ul>
+</li>
+<li><a class="is-external-link" href="https://caniuse.com">Can I Use utility</a> to check API compatibility with v2.5 (Gecko 48.0a1) or v3 (Gecko 84)</li>
+<li><a class="is-external-link" href="https://www.kaiads.com/publishers/sdk.html">KaiAds SDK implementing instructions</a></li>
+</ul>
+<p><strong>Snippets</strong></p>
+<ul>
+<li>Interacting with files on device storage: <a class="is-internal-link is-valid-page" href="/development/device-api/device-storage/delete-file">delete a file</a>, <a class="is-internal-link is-valid-page" href="/development/device-api/device-storage/rename-file">rename a file</a>, <a class="is-internal-link is-valid-page" href="/development/device-api/device-storage/create-new-file">create new file</a>, <a class="is-internal-link is-valid-page" href="/development/device-api/device-storage/list-files">list files</a> and <a class="is-internal-link is-valid-page" href="/development/device-api/device-storage/update-file">update a file</a></li>
+<li>Managing user interactions of <a class="is-internal-link is-valid-page" href="/development/keys-file">soft-keys</a> (you can <a class="is-internal-link is-valid-page" href="/development/simulate-softkeys">simulate those</a> while testing as well)</li>
+<li>Creating a quick <a class="is-internal-link is-valid-page" href="/development/toaster">toast</a> or a longer-lasting <a class="is-internal-link is-valid-page" href="/development/notification">notification</a></li>
+<li><a class="is-internal-link is-valid-page" href="/development/get-version-number">Getting the version number</a> so your app knows what the phone is capable of and what feature to deliver</li>
+<li>Get to know <a class="is-internal-link is-valid-page" href="/development/mozActivity-webActivity">mozActivity and webActivity</a></li>
+</ul>
+<h2 class="toc-header" id="testing-your-app-kaios-25"><a href="#testing-your-app-kaios-25" class="toc-anchor">¶</a> Testing your app (KaiOS 2.5)</h2>
+<ul>
+<li>Include your app details in a good <a class="is-internal-link is-valid-page" href="/development/manifest"><code>manifest.webapp</code></a></li>
+<li><a class="is-external-link" href="https://kaptein.me/blog/sideloading-and-deploying-apps-to-kai-os/">Martin Kaptein's guide to sideloading apps on KaiOS</a> (<a class="is-external-link" href="https://www.youtube.com/watch?v=wI-HW2cLrew">video by KaiOS Technologies</a>)
+<ul>
+<li>Looking for a beginner-friendly version of this guide? <a class="is-internal-link is-valid-page" href="/development/webide">WebIDE</a></li>
+</ul>
+</li>
+<li><a class="is-internal-link is-valid-page" href="/development/debugging-service-workers-on-kaios">Debugging service workers on KaiOS</a></li>
+</ul>
+<blockquote class="is-info">
+<p>Hey rooting people, why are you wandering around here? This place is for developing apps on KaiOS, not destroying the OS itself! <a class="is-internal-link is-valid-page" href="/root">Go back to where you belong!</a></p>
+</blockquote>
+<hr>
+<hr>
+<blockquote class="is-warning">
+<p><strong>The below portion of the page is deprecated due to being too complicated.</strong></p>
+</blockquote>
+<h2 class="toc-header" id="get-to-know-kaios-and-all-the-tools-and-guides-to-tame-it"><a href="#get-to-know-kaios-and-all-the-tools-and-guides-to-tame-it" class="toc-anchor">¶</a> Get to know KaiOS and all the tools and guides to tame it!</h2>
+<ul>
+<li><a class="is-external-link" href="https://www.youtube.com/playlist?list=PLrmJqZiRHC9MOyfHtlf-nL4f2c7DxotrR">Tutorials for KaiOS development - all YouTube videos</a></li>
+<li><a class="is-external-link" href="https://blog.bananahackers.net/farooqkz/a-not-so-brief-introduction-to-kaios-and-app-development-for-it">What is KaiOS?</a></li>
+</ul>
+<h2 class="toc-header" id="requirements-for-app-development"><a href="#requirements-for-app-development" class="toc-anchor">¶</a> Requirements for app development</h2>
+<ol>
+<li><a class="is-internal-link is-valid-page" href="/development/debug-mode">Debug mode</a>: Your <a class="is-internal-link is-valid-page" href="/devices">device</a> must be debug-enabled.</li>
+<li><a class="is-internal-link is-valid-page" href="/development/adb-and-fastboot">ADB and fastboot</a>: A versatile command line tool for Android/KaiOS</li>
+<li><a class="is-internal-link is-valid-page" href="/development/webide">WebIDE</a></li>
+</ol>
+<p><a class="is-internal-link is-invalid-page" href="/development/developer-menu">How to enable the Developer menu</a>: The hidden menu can be activated using an app or an ADB shell with root privileges.</p>
+<h2 class="toc-header" id="snippets"><a href="#snippets" class="toc-anchor">¶</a> Snippets</h2>
+<ul>
+<li><a class="is-internal-link is-valid-page" href="/development/device-api/device-storage/delete-file">delete a file</a></li>
+<li><a class="is-internal-link is-valid-page" href="/development/device-api/device-storage/rename-file">rename a file</a></li>
+<li><a class="is-internal-link is-valid-page" href="/development/device-api/device-storage/create-new-file">create new file</a></li>
+<li><a class="is-internal-link is-valid-page" href="/development/device-api/device-storage/list-files">list files</a></li>
+<li><a class="is-internal-link is-valid-page" href="/development/device-api/device-storage/update-file">update file</a></li>
+<li><a class="is-internal-link is-valid-page" href="/development/keys-file">keys</a></li>
+<li><a class="is-internal-link is-valid-page" href="/development/toaster">toaster</a></li>
+<li><a class="is-internal-link is-valid-page" href="/development/notification">notification</a></li>
+<li><a class="is-internal-link is-valid-page" href="/development/get-version-number">get version number</a></li>
+<li><a class="is-internal-link is-invalid-page" href="/development/mozAcitivity-open-settings-app">mozActivity</a></li>
+<li><a class="is-internal-link is-valid-page" href="/development/webAcitivity-snippets">webActivity</a></li>
+<li><a class="is-internal-link is-valid-page" href="/development/smooth-center-scrolling">smooth-center-scrolling</a></li>
+<li><a class="is-internal-link is-valid-page" href="/development/simulate-softkeys">simulate SoftKeys</a></li>
+</ul>
+<h2 class="toc-header" id="other-useful-tools"><a href="#other-useful-tools" class="toc-anchor">¶</a> Other useful tools</h2>
+<ul>
+<li><a class="is-internal-link is-valid-page" href="/development/screen-mirroring">Screen mirroring</a>: Scripts to take screenshot and mirror the screen of your KaiOS(or FFOS) device.</li>
+<li><a class="is-internal-link is-valid-page" href="/development/edl">EDL tools</a>: Firehose/Sahara client fork for MSM890x development.</li>
+<li><a class="is-external-link" href="https://www.evagabond.me/2018/01/install-use-sp-flash-tool-linux-ubuntu.html">SP Flash Tool</a>: Use SP Flash Tool in Linux/Ubuntu systems.</li>
+</ul>
+<h3 class="toc-header" id="other-development-tools"><a href="#other-development-tools" class="toc-anchor">¶</a> Other development tools</h3>
+<ul>
+<li><a class="is-external-link" href="https://gitlab.com/suborg/gdeploy">GdeploY (on Gitlab)</a>: CLI application manager for KaiOS using Node.js</li>
+<li><a class="is-external-link" href="https://github.com/jkelol111/make-kaios-install">XPCshell (on Github)</a>: Command line tools to install KaiOS apps.</li>
+<li><a class="is-external-link" href="https://github.com/jkelol111/make-kaios-install">make-kaios-install</a>: Command-line tools to install packaged and hosted apps using the KaiOS remote debugging protocols.</li>
+</ul>
+<h2 class="toc-header" id="resources-for-kaios-developers"><a href="#resources-for-kaios-developers" class="toc-anchor">¶</a> Resources for KaiOS developers</h2>
+<ul>
+<li>
+<p><a class="is-internal-link is-valid-page" href="/development/your-first-app">Your first app</a>: Basic guide provided by us, BananaHackers.</p>
+</li>
+<li>
+<p><a class="is-internal-link is-valid-page" href="/development/device-api">Device APIs</a>: a wide variety of APIs.</p>
+</li>
+<li>
+<p><a class="is-internal-link is-valid-page" href="/development/manifest"><code>manifest.webapp</code></a>: application name, version, etc.</p>
+</li>
+<li>
+<p><a class="is-internal-link is-invalid-page" href="/development/installation">Import apps</a>: How to import/install apps</p>
+</li>
+<li>
+<p><a class="is-internal-link is-valid-page" href="/development/developing-for-kaios-wirelessly">Developing for KaiOS wirelessly(for example with an Android tablet)</a></p>
+</li>
+</ul>
+<h3 class="toc-header" id="external-resources"><a href="#external-resources" class="toc-anchor">¶</a> External resources</h3>
+<ul>
+<li><a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Web">MDN web docs</a>: Documentation and tutorials for web development, essential resource for every web developer.</li>
+<li><a class="is-external-link" href="https://developer.kaiostech.com">Developer.kaiostech.com</a>: Official KaiOS sources portal for developers.</li>
+<li><a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Archive/B2G_OS/Firefox_OS_apps/App_development_FAQ">FFOS Appdev FAQ</a>: could be out-of-date but some Q/A might still be useful.</li>
+<li><a class="is-external-link" href="http://ukaiosdev.wikidot.com/">KaiOS Development Wiki</a>: Usermade wiki with KaiOS development experience.</li>
+<li><a class="is-external-link" href="https://stackoverflow.com/">StackOverflow.com</a>: When you have a problem, this place has the answer most of the time. (high quality Q/A site)</li>
+<li><a class="is-external-link" href="https://www.w3schools.com/">W3schools.com</a>: Learn HTML, JS and CSS from scratch.</li>
+<li><a class="is-external-link" href="http://busybox.net">Busybox.net</a>: Linux sources for ROOT development.</li>
+<li><a class="is-external-link" href="https://contest-server.cs.uchicago.edu/ref/JavaScript/developer.mozilla.org/en-US/docs/Archive/B2G_OS/API.html">B2G Web APIs (mirror)</a>: You will definitely need this to develop for KaiOS 2.x which is mostly just B2G for phones with keypad and without touch.</li>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Locked devices</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="devices/locked-devices">
+<meta name="wikijs:id" content="14">
+</head>
+<body>
+<blockquote class="is-info">
+<p>with ADB access, but without debugging</p>
+</blockquote>
+<h3 class="toc-header" id="where-is-the-problem"><a href="#where-is-the-problem" class="toc-anchor">¶</a> Where is the problem?</h3>
+<p>We often find devices on the market that have the ability to run ADB, but not debug. This means that it is not possible for a developer to work on it easily. You can check the problem with this command:</p>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">adb shell getprop ro.secure
+</code></pre>
+<p>it should return 1 as output.</p>
+<p>To solve this problem you should edit the <strong>"default.prop"</strong> file in the "boot" partition, in this way:</p>
+<ul>
+<li>ro.secure=0</li>
+<li>ro.debuggable=1</li>
+<li>persist.service.adb.enable=1</li>
+</ul>
+<p>"ro.secure=0" allows you the permissions, "ro.debuggable=1" allows you to debug and "persist.service.adb.enable=1" is needed to enable adb. Everything seems easy, except that you must have root access first. Unforuntately without mount/remount/root it's difficult to do this. Learn more: <a class="is-internal-link is-valid-page" href="/root/custom-firmware">Custom Firmware</a></p>
+<h3 class="toc-header" id="how-to-enable-a-simple-adb-shell-on-some-devices"><a href="#how-to-enable-a-simple-adb-shell-on-some-devices" class="toc-anchor">¶</a> How to enable a simple "adb shell" on some devices</h3>
+<p>In some devices <strong>"persist.service.adb.enable=1"</strong> already exists, but it becomes useless without <strong>"ro.secure=0"</strong> and <strong>"ro.debuggable=1".</strong></p>
+<p>There are two known ways to get ADB shell on some locked devices:</p>
+<ol>
+<li>just dial the secret code <code>*#*#33284#*#*</code>, a bug icon should appear in the taskbar</li>
+</ol>
+<p><img class="align-center" alt="kaios-lock-device.png" src="/devices/kaios-lock-device.png"></p>
+<p>this code normally allows you to use debugging on other normal devices, but not for these. As you can see, almost all Alcatels sold in the United States have this same problem (with the exception of some other variants of Alcatel OT-4044);</p>
+<ol start="2">
+<li>Sometimes getting ADB access is possible by starting the device in a different mode than normal, when it is turned off. We see this unusual behavior in <a class="is-internal-link is-invalid-page" href="/devices/doro-devices">Doro 7060 (Europe), Doro 7070 (Sweden) and Doro 7050 (USA)</a> where by pressing the "VolumeDown + Power" buttons, the phone will start in FFBM, and from there its also possible to boot the phone with the command <code>adb shell start b2g</code>.</li>
+</ol>
+<figure>
+<img src="https://i.postimg.cc/h4Cdc5wc/unnamed-7.jpg">
+</figure>
+<p>Normally we have to connect the phone to any Devevelopment Tool with the command<code>adb forward tcp:6000 localfilesystem:/data/local/debugger-socket</code> but for all these devices <code>debugger-socket</code> seems to be missing.</p>
+<p>NOTE that all devices can be unlocked using flash tools (being many of them Qualcomm-based, it will be possible to use the EDL mode), once you have the correct firehose or firmware files. Learn more: <a class="is-internal-link is-valid-page" href="/development">Development</a></p>
+<h3 class="toc-header" id="searches-that-everyone-can-do-on-a-locked-phone"><a href="#searches-that-everyone-can-do-on-a-locked-phone" class="toc-anchor">¶</a> Searches that everyone can do on a locked phone</h3>
+<p>In this guide I will show you how to use some simple ADB commands in detail to perform searches like secret codes, run scripts locally or explore the device without root permissions, where possible.</p>
+<h4 class="toc-header" id="explore-your-phone-and-discover-its-structure"><a href="#explore-your-phone-and-discover-its-structure" class="toc-anchor">¶</a> Explore your phone and discover its structure</h4>
+<p>Where read-only can be accessed we can explore the device, particularly in the system partition, using the "ls" command. To know the basic commands available on the system, we can type the command:</p>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">adb shell ls /system/bin
+</code></pre>
+<h4 class="toc-header" id="download-folders-and-files-from-system-and-find-secret-codes"><a href="#download-folders-and-files-from-system-and-find-secret-codes" class="toc-anchor">¶</a> Download folders and files from /system and find secret codes</h4>
+<p>Often the pull command works to extract single files or even a complete folder (unless it contains some files with special permissions). The files will be downloaded in alphabetical order.</p>
+<ul>
+<li>To get the folder containing all the pre-installed applications:</li>
+</ul>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">adb pull /system/b2g/webapps 
+</code></pre>
+<p>Now you can start a thorough search to find all possible information, such as secret codes.</p>
+<ul>
+<li>The <code>grep</code> command is used to search for terms and combinations of symbols (which can be replaced with numbers and letters):</li>
+</ul>
+
+<ol>
+<li>Now that you've downloaded the "webapps" folder, extract all the application.zip files contained in the sub-folders:</li>
+</ol>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">for f in $(find . -type d); do
+    unzip $f/application.zip -d $f/app/;
+done 
+</code></pre>
+<p>in this way all the content of the application.zip files will be extracted into several new folders named "app".</p>
+<ol start="2">
+<li>Run the search filter, here for example there are the various correspondences to the sequences between # and * and the numbers from 0 to 9:</li>
+</ol>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">grep -EIro 'debug' . 
+</code></pre>
+<p>this will list all the files containing the word "debug", but this is just an example.</p>
+<ol start="3">
+<li>Read inside the file of each path the functions of those codes extracted. Be careful not to type in the codes right away, you may have unwanted effects on your device.</li>
+</ol>
+<h4 class="toc-header" id="use-busybox-to-extract-as-many-system-files-as-possible"><a href="#use-busybox-to-extract-as-many-system-files-as-possible" class="toc-anchor">¶</a> Use busybox to extract as many system files as possible</h4>
+<p>Busybox is a very important binary file within Linux systems, as it allows you to perform all possible actions with root privileges, that's why many manufacturers remove it from their devices. It is usually found in /system/bin, but if it is removed you can take advantage of it from the <a class="is-external-link" href="https://busybox.net">busybox official website</a> (you can also rename it to made it easier to use, for example "busybox-armv7l" become "busybox") from a more accessible path for a common user:</p>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">adb push busybox /data/local/tmp
+adb shell
+cd /data/local/tmp
+chmod +x busybox
+./busybox
+</code></pre>
+<p>The shell will respond by showing all commands available in busybox. You can repeat the same operation with any file or folder you wish to insert in "tmp". Note that to use any file from /data/local/tmp or in any other path, you must always add './" if the shell starts from there (we used <code>cd /data/local/tmp</code> for convenience).</p>
+<p>After placing "busybox" in /data/local/tmp and enabling local permissions, you can extract a copy of many system files to a .tar archive on the SD card with the command:</p>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">./busybox tar -cvf /sdcard/system.tar /system 
+</code></pre>
+<p>now you can study many more things about the system.</p>
+<h3 class="toc-header" id="learn-about-root-scripts-if-they-still-work"><a href="#learn-about-root-scripts-if-they-still-work" class="toc-anchor">¶</a> Learn about root scripts (if they still work)</h3>
+<p>In the past on the Nokia 8110 4G to run a root shell we needed to use scripts to insert in /data/local/tmp using a link from the internal browser app, and thanks to a security bug of the 8110 firmware versions prior to 14 (never released in the West perhaps for this reason) and solved with firmware updates 15 and 16 <a class="is-external-link" href="https://groups.google.com/forum/#!searchin/bananahackers/kaiosExtension%7Csort:date/bananahackers/LMmvJnVxBEY/XfE1edqBBwAJ">learn more about navigator.kaiosExtension</a>.</p>
+<p>Obviously nowadays these scripts are useless if you want to use them to get root privileges on a newer phone (KaiOS 2.5.1 and above), but it is always possible to modify them for different purposes, in order to learn and discover new ways of use.</p>
+<blockquote class="is-info">
+<p>Here's a <a class="is-external-link" href="https://youtube.com/_a3bdf-dfUo">Youtube video</a></p>
+</blockquote>
+<p>Here are what the scripts were and how they worked:</p>
+<ul>
+<li>tnroot (video) uses busybox over telnet, then after the installation you need to perform the command busybox telnet localhost to get the root shell;</li>
+<li>adbroot is more direct, because you can use a root shell directly after adb shell.<br>
+Download one between <a class="is-external-link" href="https://groups.google.com/group/bananahackers/attach/6266bc52c7998/tnroot?part=0.1&amp;authuser=0">tnroot</a> or <a class="is-external-link" href="https://groups.google.com/group/bananahackers/attach/6266bc52c7998/tnroot?part=0.1&amp;authuser=0">adbroot</a>, in the following example replace the word "SCRIPT" with one between them:</li>
+</ul>
+<ol>
+<li>perform the commands -</li>
+</ol>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-">adb push SCRIPT /data/local/tmp
+adb shell
+cd /data/local/tmp
+chmod +x SCRIPT
+./SCRIPT 
+</code></pre>
+<ol start="2">
+<li>
+<p>Open the following url in phone's browser: <a class="is-external-link" href="http://localhost:8080">http://localhost:8080</a></p>
+</li>
+<li>
+<p>click the button on the phone's browser to confirm (for adbroot this will close "adb shell")</p>
+</li>
+<li>
+<p>Perform the command:</p>
+</li>
+</ol>
+<ul>
+<li>
+<p>For adbroot you have to re-open <code>adb shell</code></p>
+</li>
+<li>
+<p>For tnroot, that doesn't close the shell, just perform <code>busybox telnet localhost</code></p>
+</li>
+</ul>
+
+</body>
+</html>

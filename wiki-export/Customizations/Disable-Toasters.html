@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Disabling Text Input Method Toasters</title>
+<meta name="description" content="Modify the System Application to disable text input method toasters">
+<meta name="wikijs:path" content="Customizations/Disable-Toasters">
+<meta name="wikijs:id" content="84">
+</head>
+<body>
+<p>The drop-down toasters can be disabled by modifying the system application. It only takes removing a couple lines of javascript code, but we are going to be modifying the system application, so all precautions should be taken to be able to restore the phone to a working state should something go wrong.</p><div>
+</div><p>This is a guide for version 2.5 devices, 1.0 devices are similar but not exactly the same.</p><div>
+</div><p>This modification does require root ADB access.</p><div>
+</div><blockquote class="is-warning">
+<p>Be sure to take a full backup of some sort, a backup of all partitions via EDL is recommended.</p>
+</blockquote><div>
+</div><ol>
+<li>Gain root ADB access</li>
+<li>pull system app with adb:<br>
+<code>adb pull /system/b2g/webapps/system.gaiamobile.org</code></li>
+<li>create a working directory and extract the application.zip file:<br>
+<code>mkdir source</code><br>
+<code>unzip system.gaiamobile.org/application.zip -d source</code></li>
+<li>make a backup of js/keyboard_manager.js just in case<br>
+<code>cp js/keyboard_manager.js js/bak.keyboard_manager.js</code></li>
+<li>Because the file is minified, copy the entirety of js/keyboard_manager.js into an online "javascript beautifier" tool</li>
+<li>We need this block of code:</li>
+</ol><div>
+</div><pre class="prismjs line-numbers"><code class="language-js">     _publishModeChanged: function(value) {
+         var idMap = {
+             'abc': 'ime-lowercase',
+             'ABC': 'ime-uppercase',
+             '123': 'ime-number',
+             'Abc': 'ime-capitalize',
+             'T9': 'ime-predictive'
+         };
+         var displayName = this.keypadHelper.DISPLAY_LANGUAGES[this.activeLayout];
+         var iconText = this.keypadHelper.LANGUAGES_ICON_TEXT[this.activeLayout];
+         window.dispatchEvent(new CustomEvent('keyboard-mode-changed', {
+             detail: {
+                 mode: value.mode,
+                 iconText: iconText,
+                 activeLayout: this.activeLayout
+             }
+         }));
+         if (value.byUser) {
+             var ariaLabel = navigator.mozL10n.get(idMap[value.mode]);
+             if (iconText &amp;&amp; value.mode === 'abc') {
+                 this._showToaster({
+                     text: displayName
+                 });
+                 return;
+             }
+             if (value.mode === 'T9') {
+                 if (this.activeLayout.indexOf('chinese') &gt; -1 || this.activeLayout === 'korean') {
+                     this._showToaster({
+                         text: displayName,
+                         ariaLabel: ariaLabel
+                     });
+                 } else {
+                     this._showToaster({
+                         text: ariaLabel,
+                         ariaLabel: ariaLabel
+                     });
+                 }
+                 return;
+             }
+             this._showToaster({
+                 text: value.mode,
+                 ariaLabel: ariaLabel
+             });
+         }
+     },
+</code></pre><div>
+</div><p>All we need to do is remove all calls to <code>this._showToaster()</code>. They are split into multiple lines, so be sure to remove the entire block, like:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-js">      this._showToaster({
+          text: value.mode,
+          ariaLabel: ariaLabel
+       });
+</code></pre><div>
+</div><ol start="7">
+<li>Copy the entire file back into js/keyboard_manager.js (optionally, you can run it through an online "Javascript Minifier" to squish it all back together)</li>
+<li>Time to put the system app back on the phone! zip up the source and use ADB to push the entire package back onto the phone, but this time we will push it to <code>/data/local/webapps</code>.<br>
+<code>cd source</code><br>
+<code>rm ../system.gaiamobile.org/application.zip</code><br>
+<code>zip -r ../system.gaiamobile.org/application.zip ./*</code><br>
+<code>cd ..</code><br>
+<code>adb push system.gaiamobile.org /data/local/webapps</code></li>
+<li>Almost there! We just need to tell the phone to launch our newly modified system app. Pull the webapps.json file:<br>
+<code>adb pull /data/local/webapps.json</code></li>
+<li>Change the <a class="is-external-link" href="http://system.gaiamobile.org">system.gaiamobile.org</a> basePath value:<br>
+<code>"basePath": "/system/b2g/webapps",</code><br>
+needs to change to:<br>
+<code>"basePath": "/data/local/webapps",</code></li>
+<li>Push webapps.json back to the phone and reboot:<br>
+<code>adb push webapps.json /data/local/webapps/</code><br>
+<code>adb reboot</code></li>
+</ol><div>
+</div><p>Ta-da! All done!</p><div>
+</div>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Manual Jailbreak</title>
+<meta name="description" content="Enable ADB and DevTools in a data partition image">
+<meta name="wikijs:path" content="install-omnisd/manual-jailbreak">
+<meta name="wikijs:id" content="59">
+</head>
+<body>
+<blockquote class="is-info">
+<p>This guide is by <a class="is-external-link" href="https://groups.google.com/d/msg/bananahackers/Nen8rXcBlso/sQUpzb8vAQAJ">Luxferre</a></p>
+</blockquote><div>
+</div><p>Unfortunately not all KaiOS devices have the same possibilities. To help users better understand which installation method is more suitable for their device, we have classified KaiOS devices based on two difficulty levels: <a class="is-internal-link is-valid-page" href="/devices/debug-enabled">Debug-enabled</a> and <a class="is-internal-link is-valid-page" href="/devices/locked-devices">locked</a>.</p><div>
+</div><ul>
+<li>
+<p><strong>Debug-enabled</strong>, for these devices it is sufficient to type one or two codes to enable USB debugging (Nokia phones, Energizer, Positivo, etc...), you can apply the natural sideload methods and the official jailbreak guide for these devices without any problem.</p>
+</li>
+<li>
+<p><strong>Locked devices</strong> have no working codes because blocked by the OEM by default. All devices with a relative loader can be used to flash in EDL mode a data partition image (CAT B35 and Jio Phone first of all).</p>
+</li>
+</ul><div>
+</div><blockquote class="is-info">
+<p><a class="is-external-link" href="https://youtu.be/aKMLZ3mK3wM">Video on Youtube</a></p>
+</blockquote><div>
+</div><p>If your device is locked and without working codes or ADB and DevTools access, this method is for you.</p><div>
+</div><p>In this guide we need to do is to enable the "developer menu" and ADB if unauthorized/disabled on the device. This should ensure the normal functioning of KaiOS according to the nature of Firefox OS, and without losing updates. The basic requirements are:</p><div>
+</div><ul>
+<li>
+<p>Your PC with <a class="is-internal-link is-valid-page" href="/development/adb">ADB</a> installed and configured.</p>
+</li>
+<li>
+<p>A way to get your userdata.img file from your phone (for example using <a class="is-internal-link is-invalid-page" href="/development/edl">EDL.PY</a> and the correct <a class="is-external-link" href="http://edl.bananahackers.net/">firehose</a> for your device).</p>
+</li>
+<li>
+<p>An Hex editor, like <a class="is-external-link" href="https://www.wxhexeditor.org/">wxHexEditor</a>, to read and manage the <code>usedata.img</code> file.</p>
+</li>
+<li>
+<p>A root shell on your PC.</p>
+</li>
+</ul><div>
+</div><blockquote class="is-info">
+<p>NOTE: To activate ADB on your device in some cases it is not enough to patch only the data partition. In fact the drivers for ADB are contained within the firmware. This could involve adding another partition to be modified, but more often adding the ADB public key is enough.</p>
+</blockquote><div>
+</div><h3 class="toc-header" id="before-starting"><a href="#before-starting" class="toc-anchor">¶</a> Before starting</h3><div>
+</div><p>Using <a class="is-external-link" href="http://EDL.PY">EDL.PY</a> for your device (for example your-firehose-x0000b.mbn) you must know how to:</p><div>
+</div><ul>
+<li>First get the partition table layout with <code>-printgpt</code> option:</li>
+</ul><div>
+</div><pre class="prismjs line-numbers"><code class="language-">python3 edl.py -loader your-firehose-x0000b.mbn -printgpt
+</code></pre><div>
+</div><ul>
+<li>Backup any partition from the device with <code>-r [partname] [filename]</code> option. For instance (in our case we need to work on <code>userdata</code>):</li>
+</ul><div>
+</div><pre class="prismjs line-numbers"><code class="language-">python3 edl.py -loader your-firehose-x0000b.mbn -r recovery userdata.img
+</code></pre><div>
+</div><ul>
+<li>To erase the partition, supply the <code>-e [partname]</code> option:</li>
+</ul><div>
+</div><pre class="prismjs line-numbers"><code class="language-">python3 edl.py -loader your-firehose-x0000b.mbn -e userdata
+</code></pre><div>
+</div><ul>
+<li>To flash the new partition image, supply the <code>-w [partname] [filename]</code> option:</li>
+</ul><div>
+</div><pre class="prismjs line-numbers"><code class="language-">python3 edl.py -loader your-firehose-x0000b.mbn -w userdata userdata.img
+</code></pre><div>
+</div><p>Related: <a class="is-internal-link is-invalid-page" href="/development/edl">EDL</a></p><div>
+</div><h3 class="toc-header" id="enable-the-developer-menu"><a href="#enable-the-developer-menu" class="toc-anchor">¶</a> Enable the developer menu</h3><div>
+</div><p>The simplest way to do this is to patch the runtime setting <code>developer.menu.enabled</code> in the userdata partition image. The only problem is that, unlike system partition, this setting in <code>userdata</code> resides in some kind of database. So, to avoid unpacking, searching, patching and repacking, we can resort to dirty direct patching of a dumped <code>userdata</code> partition:</p><div>
+</div><ol>
+<li>
+<p>Open the userdata partition dump in a hex editor like <a class="is-external-link" href="https://www.wxhexeditor.org/">wxHexEditor</a>.</p>
+</li>
+<li>
+<p>Look for the <code>developer.menu.enabled</code> string in the dump.</p>
+</li>
+</ol><div>
+</div><p><img alt="enable-adb-devtools0.png" src="/enable-adb-devtools0.png"></p><div>
+</div><ol start="3">
+<li>Find the closest "faultValu" string fragment next to it.</li>
+</ol><div>
+</div><p><img alt="enable-adb-devtools3.png" src="/enable-adb-devtools3.png"></p><div>
+</div><ol start="4">
+<li>Measure exactly 8 bytes from that last 'u' letter (the target byte should be 00) and change the value of that byte from 00 <strong>to 01</strong>.</li>
+</ol><div>
+</div><p><img alt="enable-adb-devtools1.png" src="/enable-adb-devtools1.png"><br>
+<img alt="enable-adb-devtools2.png" src="/enable-adb-devtools2.png"></p><div>
+</div><p>Yes, we change a single bit in the huge image that weights over 1GB, and after the device reboot the developer menu appears where it should: in the Settings - Device - Developer. You get both rooted ADB and DevTools access.</p><div>
+</div><ol start="5">
+<li>"Save as", in this way we'll create a backup copy of our file without modify the original.</li>
+</ol><div>
+</div><h3 class="toc-header" id="enable-adb-on-the-data-partition"><a href="#enable-adb-on-the-data-partition" class="toc-anchor">¶</a> Enable ADB on the data partition</h3><div>
+</div><p>To be able to use ADB on your device there are two methods. The easiest is to patch the firmware directly (a fundamental partition, different from the userdata one), this is the topic of <a class="is-internal-link is-valid-page" href="/root/custom-firmware">another guide</a>.</p><div>
+</div><p>The availability of ADB depends on its presence inside the boot partition (containing the drivers). Anyway, if you prefer to continue working on the data partition, this guide is for you.</p><div>
+</div><p>Now that we have enabled the Developer menu in Settings, we have to enable the adbkey on the partition. Add the <code>/home/.android/adbkey.pub</code> file from your PC to <code>/data/misc/adb/adb_keys</code> in this way:</p><div>
+</div><ol>
+<li>Mount the custom <code>userdata.img</code> and use root privileges to navigate/edit the file, for example:</li>
+</ol><div>
+</div><pre class="prismjs line-numbers"><code class="language-">mkdir /MOUNTPOINT
+mount -o loop /LOCATION/userdata.img /MOUNTPOINT*
+</code></pre><div>
+</div><p>where <code>LOCATION</code> is the folder containing the <code>userdata.img</code> file and <code>MOUNTPOINT</code> is the folder where you have mounted it, for example <code>/mnt/img</code></p><div>
+</div><p><img alt="data-partition-adb-enable.png" src="/data-partition-adb-enable.png"></p><div>
+</div><ol start="2">
+<li>Copy the <code>adb-publick-key</code> on <code>/data/misc/adb/adb_keys</code> using these commands:</li>
+</ol><div>
+</div><pre class="prismjs line-numbers"><code class="language-">cd ~/.android
+cp -R adbkey.pub /MOUNTPOINT/misc/adb/adb_keys
+</code></pre><div>
+</div><ol start="3">
+<li>Unmount the userdata.img file with the command <code>umount /MOUNTPOINT/</code></li>
+</ol><div>
+</div><p>Now your custom <code>userdata.img</code> file is ready to be flashed. This method is the safest way that does not stop the updates, however if you find it difficult try to patch the firmware using a backup <code>boot.img</code> that you can flash again in the notification of updates. <a class="is-external-link" href="https://stackoverflow.com/questions/26213954/how-to-solve-adb-device-unauthorized-in-android-adb-host-device?answertab=votes#tab-top">(source)</a></p><div>
+</div><h3 class="toc-header" id="re-flash-the-data-partition"><a href="#re-flash-the-data-partition" class="toc-anchor">¶</a> Re-flash the data partition</h3><div>
+</div><p>Our custom data partition is ready to make the app sideload. Using <a class="is-internal-link is-invalid-page" href="/development/edl">EDL.PY</a>  and the loader for your device (for example your-firehose-x0000b.mbn):</p><div>
+</div><ul>
+<li>To erase the partition, supply the -e [partname] option:</li>
+</ul><div>
+</div><pre class="prismjs line-numbers"><code class="language-">python3 edl.py -loader your-firehose-x0000b.mbn -e userdata
+</code></pre><div>
+</div><ul>
+<li>To flash a new partition image, supply the <code>-w [partname] [filename]</code> option:</li>
+</ul><div>
+</div><pre class="prismjs line-numbers"><code class="language-">python3 edl.py -loader your-firehose-x0000b.mbn -w userdata userdata.img
+</code></pre><div>
+</div><h2 class="toc-header" id="see-also"><a href="#see-also" class="toc-anchor">¶</a> See also</h2><div>
+</div><ul>
+<li><a class="is-internal-link is-valid-page" href="/install-omnisd">INSTALL OMNISD</a></li>
+<li><a class="is-internal-link is-valid-page" href="/install-omnisd/omnisd-manual-install">OmniSD: Manual install</a></li>
+</ul><div>
+</div>
+</body>
+</html>

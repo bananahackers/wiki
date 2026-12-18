@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alcatel Go Flip 3 (alcatel-4052woz)</title>
+<meta name="description" content="also known as Alcatel SMARTFLIP (alcatel-4052rc)">
+<meta name="wikijs:path" content="devices/tcl/alcatel-4052">
+<meta name="wikijs:id" content="22">
+</head>
+<body>
+<p>In mid-September 2019, after a series of trial models, Alcatel launched “two” new flip phones in the US market, in partnership with T-Mobile and AT&amp;T. Both the Alcatel Go Flip 3 and the Alcatel SMARTFLIP are affordable devices that support 4G LTE connectivity on each network. Running on the same KaiOS 2.5.2 as the internationally-acclaimed Nokia 2720 Flip, people in the US can now enjoy some of the best KaiOS features such as WhatsApp messaging and voice dictation with a simplified version of Google Assistant.</p>
+<p>Note that despite having different names and <a class="is-external-link" href="https://www.reddit.com/r/dumbphones/comments/lu36eh/alcatel_go_flip_3_4052_o_variant/">multiple variants being released under different carriers</a>, all variants are basically the same device, with the receiving LTE bands tailored to each of the carriers.</p>
+<p><img alt="" src="https://i.postimg.cc/VsJW7mfG/alcateli.png"></p>
+<h2 class="toc-header" id="secret-codes"><a href="#secret-codes" class="toc-anchor">¶</a> Secret codes</h2>
+<p><em>Tip: You can save these codes as contacts for quick dialing later. When the phone suggests a saved code, you’ll have to press Call to activate the code’s function.</em></p>
+<p>Big thanks to <a class="is-external-link" href="https://www.reddit.com/r/KaiOS/comments/hav4qp/comment/fv5lw7p/?context=3">u/dhruvkar on Reddit</a> for pulling the system apps on his SMARTFLIP and documenting this list of secret codes. Note that some codes here may not work in normal userspace: if you happen to also have a Go Flip 3 or SMARTFLIP and stumble when dialing any of these codes, please let me know!</p>
+
+<ul>
+<li><code>*#*#33284#*#*</code>: Toggle debugging mode. A bug will appear in the status bar letting you know debugging mode is on. (However, debugging is not possible on this device unless boot partition is patched.)</li>
+<li><code>*#*#28865625#*#*</code>: Display a pop-up allowing you to enter Device unlock code to free the phone from network restrictions.</li>
+<li><code>#865625#</code>/<code>#825625688#</code>: Attempt to unlock the phone from network restrictions.</li>
+<li><code>*#*#3646633#*#*</code>: Switch network types between LTE, GSM, WCDMA and Automatic. This can also be toggled under Settings, Network &amp; Connectivity, Mobile network &amp; Data.</li>
+<li><code>*#06#</code>: Display the hidden International Mobile Equipment Identity (IMEI) on GSM networks and SVN numbers. Do not show them to anyone else: they’re crucial for calling functions on the phone.</li>
+<li><code>##6343#</code>: Display the Mobile Equipment Identifier (MEID) number to uniquely identify a specific cell phone on CDMA networks.</li>
+<li><code>*#07#</code>: Open More information page under Settings, Device, Device information.</li>
+<li><code>*#16#</code>: Check the <code>ro.sar.enabled</code> property, if enabled check the current SAR level and display SAR-related health and safety information.</li>
+<li><code>*#33#</code> (call): Check the <a class="is-external-link" href="https://www.communityphone.org/blogs/call-barring">Call barring</a> service status from carrier for blocking or whitelisting calls, whether incoming or outgoing, domestic or international. Requires a 4-digit passcode to use. To toggle, go to Settings, Network &amp; Connectivity, Calling, Call barring.</li>
+<li><code>*#43#</code> (call): Check the <a class="is-external-link" href="https://en.wikipedia.org/wiki/Call_waiting">Call waiting</a> service status from carrier. To toggle, go to Settings, Network &amp; Connectivity, Calling, Call waiting.</li>
+<li><code>*#2886#</code>: Open KaiOS MMI Test, an internal tool to test hardware performance of a KaiOS device through an automatic routine or manually by hand, including LCD backlight, T9 keyboard, camera, LED flash, RTC, speaker, microphone, vibrator, 3.5mm audio jack, SIM trays, Wi-Fi, Bluetooth, NFC, microSD and microUSB slots etc.</li>
+<li><code>*#3228#</code>: Display internal version numbers of system partitions such as /boot, /system, /recovery, /modem and the bootloader.</li>
+<li><code>*#4636#</code>: Display the production code, hardware revision and software build number.</li>
+<li><code>*#7810#</code>/<code>##4382#</code>: Open Wireless Emergency Alerts settings under Settings, Network &amp; Connectivity, allowing to toggle if you want to receive Required Monthly Test, Exercise Alert or Commercial Mobile Service Providers (CMSP) Alert from the government, specifically the Federal Emergency Management Agency.</li>
+<li><code>*#*#825364#*#*</code>: Toggle Power Saving Mode under Settings, Device, Battery, which would turn off Wi-Fi, mobile data and Bluetooth to reserve remaining battery juice.</li>
+<li><code>*#8378269#</code>/<code>*#*#2637643#*#*</code>: Open Testbox engineering menu with predecessor Firefox OS design, usually used by OEMs to test various hardware of the phone.</li>
+<li><code>###232#</code>: Check the total call duration since the phone was last turned on.</li>
+<li><code>###3424#</code>: Open a menu, allowing to toggle Qualcomm diagnostic port and serial port for fixing null/invalid IMEI or baseband via QPST.</li>
+<li><code>*#*#123321#*#*</code>: DM Configuration (?)</li>
+<li><code>##66236#</code>: Edit DMAcc (?)</li>
+</ul>
+<p><strong>Codes that don't work/Unknown codes</strong></p>
+<ul>
+<li><code>*#*#0574#*#*</code>: Open LogManager utility which allows you to fully enable ADB and DevTools on Spreadtrum devices.</li>
+<li><code>*#*#212018#*#*</code>: Toggle privileged access (including rooted ADB shell) to the phone.</li>
+<li><code>*#*#2887#*#*</code></li>
+<li><code>*#*#86583#*#*</code></li>
+<li><code>*#*#9663223#*#*</code></li>
+<li><code>*#22384#*</code></li>
+<li><code>*#573564#</code></li>
+</ul>
+<h2 class="toc-header" id="root-patching-the-boot-partition"><a href="#root-patching-the-boot-partition" class="toc-anchor">¶</a> ROOT: Patching the boot partition</h2>
+<p>TBD</p>
+<hr>
+<p>As it was possible to see in its predecessor <a class="is-asset-link" href="./alcatel-4044">Alcatel OT-4044</a>, different variants may undergo different modifications, which can more or less complicate the work for a developer, thus leading him to different approach choices.</p>
+<p>This phone is Qualcomm-based.</p>
+<h2 class="toc-header" id="rooting-procedure"><a href="#rooting-procedure" class="toc-anchor">¶</a> Rooting Procedure</h2>
+<p>It is possible to modify the firmware to gain root access on this phone through the following procedure. This requires a working EDL loader as described elsewhere on BananaHackers. This procedure has been tested on the 4052R (AT&amp;T) and 4052C (Cricket) variants.</p>
+<p>The EDL firehose programmer file is found here: <a class="is-external-link" href="https://github.com/programmer-collection/alcatel/blob/master/Gflip3_ATT/Gflip3_ATT_NPRG.mbn">https://github.com/programmer-collection/alcatel/blob/master/Gflip3_ATT/Gflip3_ATT_NPRG.mbn</a></p>
+<blockquote>
+<p><strong>The very first thing you should do is take a FULL backup of your phone, of the following partitions via EDL: boot, cache, misc, recovery, splash, system, userdata.</strong> This has the added benefit of testing your EDL environment to make sure it works.</p>
+</blockquote>
+<p>Unpack the boot.img partition image you just created as part of your backup procedure with this Android Boot Image Editor Tool: <a class="is-external-link" href="https://github.com/cfig/Android_boot_image_editor">https://github.com/cfig/Android_boot_image_editor</a></p>
+<ol>
+<li>
+<p>In the file <code>default.prop</code>, change the following lines:</p>
+<ul>
+<li><code>ro.secure=1</code> --&gt; <code>ro.secure=0</code></li>
+<li><code>ro.debuggable=1</code> --&gt; <code>ro.debuggable=0</code></li>
+<li><code>security.perf_harden=1</code> --&gt; <code>security.perf_harden=0</code></li>
+<li><code>ro.adb.secure=1</code> --&gt; <code>ro.adb.secure=0</code></li>
+</ul>
+</li>
+<li>
+<p>In the file <code>init.rc</code>, comment out the line <code>setprop selinux.reload_policy 1</code>.</p>
+</li>
+<li>
+<p>In the file <code>init.qcom.early_boot.sh</code>, add to the end of the file on a new line: <code>setenforce 0</code>.</p>
+</li>
+<li>
+<p>In the file <code>boot.json</code>, add to the end of the "cmdline" line: <code> androidboot.selinux=permissive enforcing=0</code>.</p>
+</li>
+<li>
+<p>Replace the file sbin/adbd with the following file, ensuring it has executable permissions: <a class="is-external-link" href="https://gitlab.com/suborg/8k-boot-patcher/-/blob/master/adbd">https://gitlab.com/suborg/8k-boot-patcher/-/blob/master/adbd</a></p>
+</li>
+<li>
+<p>Repack the image with Android Boot Image Editor and load it onto the phone with EDL.</p>
+</li>
+<li>
+<p>Reboot and enable debugging with <a class="is-external-link" href="http://w2d.bananahackers.net">w2d.bananahackers.net</a> or debug code <code>*#*#33284#*#*</code>. You should now have a root shell when doing <code>adb shell</code>!</p>
+</li>
+</ol>
+<h3 class="toc-header" id="difference-between-the-various-american-alcatels"><a href="#difference-between-the-various-american-alcatels" class="toc-anchor">¶</a> Difference between the various American Alcatels</h3>
+<p>Alcatel Go Flip 3 / SMARTFLIP was released on September 2019, and it is just the successful experiment of a long series of prototypes marketed under various telephone operators in the United States and which marked the birth and experimentation of KaiOS, on July 2017, with Alcatel OT-4044 and Alcatel A405DL, even before it spread to India with Jio Phone and immediately after the failure of the Mozilla's Firefox OS project, which is the open source base of KaiOS:</p>
+<ul>
+<li>
+<p>Alcatel OT-4044 (also known as Alcatel Go Flip 2 or Alcatel Cingular Flip 2) runs KaiOS 1.0.</p>
+</li>
+<li>
+<p>Alcatel A405DL (also known as Alcatel MyFlip, by Tracfone) runs KaiOS 2.5.</p>
+</li>
+</ul>
+<p>In some videos of the OSReview YouTube channel is possible to have a direct comparison between Firefox OS and KaiOS, in addition of course to the difference between the 1.0 and 2.5 versions of the latter:</p>
+
+<p>Only some models of the Alcatel OT-4044 series (including Alcatel Cingular Flip 2) are enabled for debugging, while other variants of the same series are blocked just like Alcatel A405DL MyFlip and the newer SMARTFLIP / Go Flip 3.</p>
+<p>It therefore appears that by default all new KaiOS phones sold in the United States are always and irreparably blocked by the manufacturer, just like the Doro 7050, depriving aspiring US developers of the opportunity to participate in the experimentation and learn how the KaiOS ecosystem works.</p>
+<p><img alt="" src="https://i.postimg.cc/PrGY2DFJ/alcateli2.png"></p>
+<p>To find out more about Alcatel Go / Cingular Flip 2, go to the page dedicated to the OT-4044 series: <a class="is-external-link" href="https://ivan-hc.github.io/bananahackers/Alcatel%20OT-4044.html">Alcatel OT-4044</a></p>
+<h2 id="device-specifications" class="small-caps toc-header"><a href="#device-specifications" class="toc-anchor">¶</a> Device specifications</h2>
+<ul>
+<li><strong>Announced</strong>: 17th–19th September 2019</li>
+<li><strong>Released</strong>: 27th September 2019</li>
+<li><strong>Model</strong>: 4052r (AT&amp;T), 4052w (T-Mobile), 4052c (Cricket), 4052z (Metro by T-Mo), 4052o (Rogers/Canada)</li>
+<li><strong>SoC</strong>: Qualcomm MSM8909 Snapdragon 210 (4 × 1.1GHz Cortex-A7)</li>
+<li><strong>RAM</strong>: 512MB LPDDR3</li>
+<li><strong>GPU</strong>: Adreno 304</li>
+<li><strong>Storage</strong>: 4GB (+ up to 32GB microSDHC card)</li>
+<li><strong>Network</strong>: 2G GSM, 3G UMTS, 4G LTE; supports VoLTE support with HD Voice (all models), VoWiFi (4052woz only)
+<ul>
+<li>4052rc: band 2, 4, 5, 12 (MFBI), 14</li>
+<li>4052woz: band 2, 4, 5, 12, 25, 26, 41 (HPUE), 66, 71</li>
+</ul>
+</li>
+<li><strong>SIM</strong>: Single SIM (Nano-SIM)</li>
+<li><strong>Screens</strong>:
+<ul>
+<li>Main: 320 × 240 @ 143 PPI, 2.8-in TN TFT LCD</li>
+<li>External: 128 × 128 @ 125 PPI, 1.44-in TN TFT LCD</li>
+</ul>
+</li>
+<li><strong>Bluetooth</strong>: 4.1/4.2, A2DP</li>
+<li><strong>Wi-Fi</strong>: 802.11b/g/n, 2.4GHz, Hotspot (up to 8 devices)</li>
+<li><strong>Peripherals</strong>:
+<ul>
+<li>GPS, GLONASS</li>
+<li>Speaker size: 0.7W (4052rc), 1W (4052woz)</li>
+<li>Dual microphones with noise cancellation</li>
+</ul>
+</li>
+<li><strong>Cameras</strong>:
+<ul>
+<li>Rear: 2MP with fixed focus, LED flash, video recording 720p@30fps</li>
+</ul>
+</li>
+<li><strong>Dimensions</strong> (HWD): 104.9 × 53.1 × 20.1 (mm) / 4.13 × 2.09 × 0.79 (in)</li>
+<li><strong>Weight</strong>: 118g (4.16oz)</li>
+<li><strong>Ports</strong>:
+<ul>
+<li>microUSB 2.0 charging &amp; data transferring port</li>
+<li>3.5mm headphone jack</li>
+</ul>
+</li>
+<li><strong>Specials</strong>: M4/T4 hearing aid compatibility</li>
+<li><strong>Battery</strong>: Removable Li-Ion 1350mAh (up to 13.3 days of 4G standby advertised)</li>
+<li><strong>KaiOS version</strong>: KaiOS 2.5.2</li>
+<li><strong>WhatsApp VoIP</strong>: Not supported</li>
+<li><strong>Build numbers</strong>: N/A</li>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smooth center scrolling</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="development/smooth-center-scrolling">
+<meta name="wikijs:id" content="98">
+</head>
+<body>
+<pre class="prismjs line-numbers"><code class="language-Javascript">// smooth center scrolling
+const rect = document.activeElement.getBoundingClientRect();
+const elY = rect.top - document.body.getBoundingClientRect().top + rect.height / 2;
+
+document.activeElement.parentNode.scrollBy({
+  left: 0,
+  top: elY - window.innerHeight / 2,
+  behavior: "smooth",
+});
+</code></pre><div>
+</div><blockquote class="is-info">
+<p>Snippet by Jip [2720]<br>
+</p>
+</blockquote><div>
+</div>
+</body>
+</html>

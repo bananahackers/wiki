@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jiophone</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="devices/jio-phone">
+<meta name="wikijs:id" content="16">
+</head>
+<body>
+<p>Lyf JioPhone is a line of phones marketed by Jio, in India, which includes 19 different models running KaiOS 2.5. The first model, released in August 2017 (candybar), is divided into 18 different variants, 9 with Qualcomm chipsets and 9 with Spreadtrum. In July 2018, the company unveiled JioPhone 2, F300B (with a QWERTY keyboard and a horizontal display), with Spreadtrum chipset.</p>
+<p>Both models include a Jio branded application store instead of KaiStore, named <strong>Jio Store</strong>, and the number of applications is limited by the company's choices, including their apps and services, unlike all the other KaiOS devices sold worldwide that instead rely on the same KaiStore in a global way. However, it was possible to sideload third-party apps, such as<br>
+<a class="is-internal-link is-invalid-page" href="/install-omnisd/">OmniSD</a>, until the release of a new targeted OTA update in the autumn of 2019, wich disabled compatibility with extensions needed(<a class="is-external-link" href="https://groups.google.com/forum/#!msg/bananahackers/XSGHJV1p3X8/yTfsKmbGBgAJ">learn more</a>) and preventing the compatibility with old firehose loaders used to flash a <a class="is-internal-link is-valid-page" href="/install-omnisd/manual-data-patch">patched data partition</a> (the only safe way not to break the updates). This constraint for all Jio users was a real declaration of war!</p>
+<p>Fortunately, the best minds have managed to circumvent this problem, also thanks to the user base, which is the largest for KaiOS devices worldwide, making it the second most used mobile OS in India, more than Apple's iOS!</p>
+<p>Jio Phone can be manually updated to a newer firmware version, with all the advantages included in KaiOS 2.5.1 and later, and which enables the WiFi hotspot and the debug code thanks to the porting of system ROMs from other KaiOS devices!</p>
+<p>However, it is possible to test the site <a class="is-external-link" href="http://W2D.bananahackers.net">W2D.bananahackers.net</a> to enable debugging.</p>
+<p>On this page you will find all the guidelines to have full control on your Jio Phone device, whatever your variant. More information will be introduced as new open source solutions become available. If that's not enough, I'll provide links to all the major sources (blogs and YouTube channels) if it's too difficult (or too English) to understand. OK? let's go!</p>
+<h2 class="toc-header" id="safe-jailbreak-and-root"><a href="#safe-jailbreak-and-root" class="toc-anchor">¶</a> Safe Jailbreak and Root</h2>
+<p>For F90M, F120B, F220B, LF2403N, F30C , F50Y, F250Y, F10Q and LF2403</p>
+<h3 class="toc-header" id="h-1-download-the-firmware-files-for-your-variant"><a href="#h-1-download-the-firmware-files-for-your-variant" class="toc-anchor">¶</a> 1. Download the firmware files for your variant</h3>
+<p>Here are listed the 18 different variations of Jio Phone (2017) and Jio Phone 2, connected to the best references of the DuckDuckGo search engine, trying to find the more recent firehose available:</p>
+<p>Qualcomm:</p>
+<ul>
+<li><a class="is-external-link" href="https://duckduckgo.com/?q=F30C+lyf&amp;atb=v199-4__&amp;ia=web">F30C</a></li>
+<li><a class="is-external-link" href="https://duckduckgo.com/?q=F90M+lyf&amp;atb=v199-4__&amp;ia=web">F90M</a></li>
+<li><a class="is-external-link" href="https://duckduckgo.com/?q=F120B+lyf&amp;atb=v199-4__&amp;ia=web">F120B</a></li>
+<li><a class="is-external-link" href="https://duckduckgo.com/?q=F50Y+lyf&amp;atb=v199-4__&amp;ia=web">F50Y</a></li>
+<li><a class="is-external-link" href="https://duckduckgo.com/?q=F250Y+lyf&amp;atb=v199-4__&amp;ia=web">F250Y</a></li>
+<li><a class="is-external-link" href="https://duckduckgo.com/?q=F220B+lyf&amp;atb=v199-4__&amp;ia=web">F220B</a></li>
+<li><a class="is-external-link" href="https://duckduckgo.com/?q=F10Q+lyf&amp;atb=v199-4__&amp;ia=web">F10Q</a></li>
+<li><a class="is-external-link" href="https://duckduckgo.com/?q=LF-2403+lyf&amp;atb=v199-4__&amp;ia=web">LF2403</a></li>
+<li><a class="is-external-link" href="https://duckduckgo.com/?q=LF-2403N&amp;atb=v199-4__&amp;ia=web">LF2403N</a></li>
+</ul>
+<p>Spreadtrum:</p>
+<ul>
+<li><a class="is-external-link" href="https://duckduckgo.com/?q=F101K+lyf&amp;atb=v199-4__&amp;ia=web">F101K</a></li>
+<li><a class="is-external-link" href="https://duckduckgo.com/?q=F61F&amp;atb=v199-4__&amp;ia=web">F61F</a></li>
+<li><a class="is-external-link" href="https://duckduckgo.com/?q=F81E+lyf&amp;atb=v199-4__&amp;ia=web">F81E</a></li>
+<li><a class="is-external-link" href="https://duckduckgo.com/?q=F41T+lyf&amp;atb=v199-4__&amp;ia=web">F41T</a></li>
+<li><a class="is-external-link" href="https://duckduckgo.com/?q=F211S+lyf&amp;atb=v199-4__&amp;ia=web">F211S</a></li>
+<li><a class="is-external-link" href="https://duckduckgo.com/?q=LF-2401+lyf&amp;atb=v199-4__&amp;ia=web">LF2401</a></li>
+<li><a class="is-external-link" href="https://duckduckgo.com/?q=LF-2402+lyf&amp;atb=v199-4__&amp;ia=web">LF2402</a></li>
+<li><a class="is-external-link" href="https://duckduckgo.com/?q=F221S+lyf&amp;atb=v199-4__&amp;ia=web">F221S</a></li>
+<li><a class="is-external-link" href="https://duckduckgo.com/?q=F271I+lyf&amp;atb=v199-4__&amp;ia=web">F271i</a></li>
+<li><a class="is-external-link" href="https://duckduckgo.com/?q=F300B+lyf&amp;atb=v199-4__&amp;ia=web">F300B</a></li>
+</ul>
+<p>Note: <a class="is-external-link" href="http://edl.bananahackers.net/loaders/uhwid_jio2.mbn">for JioPhone 2 (F300B) a firehose is also availabe on edl.bananahackers.net</a></p>
+<h3 class="toc-header" id="h-2-use-flashing-tools-for-your-chipset"><a href="#h-2-use-flashing-tools-for-your-chipset" class="toc-anchor">¶</a> 2. Use flashing tools for your chipset</h3>
+<p><img class="align-center" alt="Lyf F300B running wallace toolbox. Photo by tbrrss" src="/devices/jio-lyf-f300b-running-wallace-toolbox-by-tbrrss.jpeg"></p>
+<center>
+  <sup>Lyf F300B running wallace toolbox. Photo by tbrrss</sup></center>
+<p>Normally, along with the downloaded files, there are some tools that you can use to flash the phone.</p>
+<ul>
+<li>For Qualcomm use this multiplatform tool:</li>
+</ul>
+<p><a class="is-internal-link is-valid-page" href="/development/edl">EDL TOOLS</a></p>
+<ul>
+<li>For Spreadtrum use this tool(for Windows):</li>
+</ul>
+<p><a class="is-external-link" href="https://spdflashtool.com">SPD FLASH TOOL</a></p>
+<h3 class="toc-header" id="h-3-enable-adb-and-devtools-on-userdata"><a href="#h-3-enable-adb-and-devtools-on-userdata" class="toc-anchor">¶</a> 3. Enable ADB and DevTools on "userdata"</h3>
+<p>The best way to patch the image of the data partition is to enable ADB and Dev Tools using this guide:</p>
+<p><a class="is-internal-link is-valid-page" href="/install-omnisd/enable-adb-devtools">MANUAL JAILBREAK</a></p>
+<p>This should be enough to get ADB and WebIDE working as them should, so you will be able to perform the sideload and the jailbreak normally, like every other Debug-enabled device!</p>
+<h3 class="toc-header" id="h-4-enable-permanent-root-permissions-unsafe"><a href="#h-4-enable-permanent-root-permissions-unsafe" class="toc-anchor">¶</a> 4. Enable permanent root permissions (unsafe)</h3>
+<p>If the above procedure is not enough because "permissions are denied" on ADB, you can choose to flash the boot partition by enabling ADB support using this guide:</p>
+<p><a class="is-internal-link is-valid-page" href="/root/custom-firmware">CUSTOM FIRMWARE</a></p>
+<p>Remember to keep a clean copy of the <code>/boot</code> partition, in case of notification of the availability of new updates you will have to replace the partition again, but usually points 1, 2 and 3 are sufficient to obtain the privileged mode always, also after the update, without any problem!</p>
+<h2 class="toc-header" id="custom-roms-for-qualcomm"><a href="#custom-roms-for-qualcomm" class="toc-anchor">¶</a> Custom ROMs for Qualcomm</h2>
+<p>Using a custom ROM based on another Qualcomm-based KaiOS device such as Nokia 8110 4G allows Jio Phone to easily access the debug mode, for example, by typing the code <code>*#*#33284#*#*</code>, using the KaiStore and a more recent KaiOS firmware!</p>
+<p>After a long search on a Jio Phone Lyf F90M, Sachin Borkar has released some custom ROMs from the "bananaphone" for Qualcomm-based Jio Phone models, <a class="is-external-link" href="https://groups.google.com/forum/#!topic/bananahackers/J2eLr8zBnJI%5B1-25%5D">"GerdaOS"</a> and <a class="is-external-link" href="https://groups.google.com/d/msg/bananahackers/EHLoGMQzGOU/nVn88xBGAQAJ">"Nokia Stock OS"</a> or "Nokia Experience". All guides, downloads and insights are available on <a class="is-external-link" href="https://factopea.blogspot.com">https://factopea.blogspot.com</a></p>
+<h3 class="toc-header" id="gerdaos-kaios-25-for-the-privacy"><a href="#gerdaos-kaios-25-for-the-privacy" class="toc-anchor">¶</a> GerdaOS: KaiOS 2.5 for the privacy</h3>
+<p>Forked by the original project of Luxferre (<a class="is-external-link" href="http://gerda.tech">http://gerda.tech</a>), it's based on Nokia 8110 4G, KaiOS 2.5, firmware 13.00.17.01, and it's a privacy-oriented custom ROM (without KaiStore or Google services), with root access by default, GerdaPKG installer and an IMEI manipulation app included: <a class="is-external-link" href="https://groups.google.com/forum/#!topic/bananahackers/J2eLr8zBnJI%5B1-25%5D">Custom ROM and Recovery for Jio F90M</a></p>
+<p>"GerdaOS" on Lyf JioPhone F220B by <a class="is-external-link" href="https://www.youtube.com/c/TechwithKaiosAS">Tech with Kaios</a></p>
+<blockquote class="is-info">
+<p>You can achieve the functionality provided by GerdaOS such as root, installing packages, manipulating IMEI and much more by using  Wallace toolbox and staying on latest stock ROM.</p>
+</blockquote>
+<h3 class="toc-header" id="nokia-stock-kaios-251-and-kaistore"><a href="#nokia-stock-kaios-251-and-kaistore" class="toc-anchor">¶</a> Nokia Stock: KaiOS 2.5.1 and KaiStore</h3>
+<p>Forked from the original ROM of a Nokia 8110 4G, firmware 17.00.17.01, it's faster than GerdaOS, being a more recent KaiOS version. KaiStore, Assistant, Maps and all the apps and services you expect from a normal KaiOS phone are included. All you can do with GerdaOS can be implemented here using our apps and guides.</p>
+<p><a class="is-external-link" href="https://groups.google.com/d/msg/bananahackers/EHLoGMQzGOU/nVn88xBGAQAJ">Nokia Stock OS - KaiOS 2.5.1 - for Jio F90M</a></p>
+<p>"Nokia Stock OS" on Lyf JioPhone F220B by <a class="is-external-link" href="https://www.youtube.com/c/TechwithKaiosAS">Tech with Kaios</a></p>
+
+<h2 class="toc-header" id="custom-roms-for-spreadtrum"><a href="#custom-roms-for-spreadtrum" class="toc-anchor">¶</a> Custom ROMs for Spreadtrum</h2>
+<p>For F101K, F61F, F81E, F41T, F211S, LF2401, LF2402, F221S and F271I, maybe also F300B(Jio Phone 2)</p>
+<p>Sachin Borkar says that some devices provided by Jio using Spreadtrum cannot be able to use ROMs from Nokia or other Qualcomm-based phones, but there are phones on our "KaiOS DEVICES" section in which the firmware is the same as those SPD based phones, then you can base future ports on that models.</p>
+<p>Other custom ROMs for other models will be added based on your feedback on Google Groups! <a class="is-external-link" href="https://groups.google.com/forum/#!forum/bananahackers">BananaHackers forum</a></p>
+<h3 class="toc-header" id="external-links-and-sources"><a href="#external-links-and-sources" class="toc-anchor">¶</a> External Links and Sources</h3>
+<h3 class="toc-header" id="best-websites"><a href="#best-websites" class="toc-anchor">¶</a> Best Websites</h3>
+<p>. <a class="is-external-link" href="https://romstage.com/all-lyf-jio-mobile-phone-boot-key/">All Lyf Jio Mobile Phone Boot Key- RomStage</a><br>
+. <a class="is-external-link" href="http://factopea.blogspot.com">Factopea by Sachin Borkar</a><br>
+. <a class="is-external-link" href="https://www.techforus.in/2020/02/install-hotspot-in-jio-phone.html">Install Hotspot in Jio Phone after New update 2020 - Tech for Us %</a></p>
+<h3 class="toc-header" id="youtube-channels"><a href="#youtube-channels" class="toc-anchor">¶</a> Youtube Channels</h3>
+<p>. <a class="is-external-link" href="https://www.youtube.com/user/guddumishra59">Best Tutorials</a><br>
+. <a class="is-external-link" href="https://www.youtube.com/c/TechwithKaiosAS">Custom Roms</a><br>
+. <a class="is-external-link" href="https://www.youtube.com/channel/UCJkjMVmm0gpJ5yUyOuXMOVA">Infotainment</a></p>
+
+</body>
+</html>

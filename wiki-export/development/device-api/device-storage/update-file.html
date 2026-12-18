@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>update file</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="development/device-api/device-storage/update-file">
+<meta name="wikijs:id" content="100">
+</head>
+<body>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-Javascript">const fileName = data.filePath;
+const backupFileName = `${fileName}.opmltbackup`;
+
+// Backup original file
+const origXml = convertFileToXMLString(originalData);
+await saveFile(backupFileName, new Blob([origXml], { type: 'text/xml' }));
+await deleteFile(fileName);
+
+// Save new file
+const newXml = convertFileToXMLString(data);
+await saveFile(fileName, new Blob([newXml], { type: 'text/xml' }));
+
+// Cleanup
+await deleteFile(backupFileName);
+</code></pre>
+
+</body>
+</html>

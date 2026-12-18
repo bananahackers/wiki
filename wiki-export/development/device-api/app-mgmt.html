@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>App management</title>
+<meta name="description" content="APIs to install Apps and to manage them">
+<meta name="wikijs:path" content="development/device-api/app-mgmt">
+<meta name="wikijs:id" content="69">
+</head>
+<body>
+<h2 class="toc-header" id="installing-apps"><a href="#installing-apps" class="toc-anchor">¶</a> Installing apps</h2><div>
+</div><p>With this snippet you can install apps, as a parameter you have to enter the path to the app which is on SD card.</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-javascript">    function install(param) {
+
+        var request = sdcard.get(param);
+
+        request.onsuccess = function() {
+            var file = this.result;
+            installPkg(file);
+        };
+
+        request.onerror = function() {
+            console.log("Installation error: " + this.error);
+        };
+    }
+
+    function installPkg(packageFile) {
+        navigator.mozApps.mgmt
+            .import(packageFile)
+            .then(function(e) {
+            })
+            .catch((error) =&gt; {
+          
+                //alert("Installation error: " + error.name + " " + error.message);
+                if (error.name === "noMetadata") {
+                   
+                }
+                if (error.name === "AppAlreadyInstalled") {
+                    ("Installation error: App Already Installed.");
+                }
+
+                if (error.name === "InvalidPrivilegeLevel") {
+                 
+            });
+    }
+</code></pre><div>
+</div><h2 class="toc-header" id="listing-apps"><a href="#listing-apps" class="toc-anchor">¶</a> Listing apps</h2><div>
+</div><p>The <code>navigator.mozApps.mgmt.getAll()</code> function returns a request object, which can be assigned <code>onsuccess</code> and <code>onerror</code> events.<br>
+When <code>onsuccess</code> is called, the request's <code>result</code> property contains an array of app objects.<br>
+The following code shows a list of apps in an alert box:</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-javascript">    var request = navigator.mozApps.mgmt.getAll();
+    var list = "";
+
+    request.onsuccess = function(){
+        request.result.forEach(function(app){
+            list += "App name: " + app.manifest.name + "\n";
+        });
+        alert(list);
+    }
+</code></pre><div>
+</div><h2 class="toc-header" id="the-app-object"><a href="#the-app-object" class="toc-anchor">¶</a> The app object</h2><div>
+</div><h3 class="toc-header" id="properties"><a href="#properties" class="toc-anchor">¶</a> Properties</h3><div>
+</div><ul>
+<li><code>manifest</code>: The manifest of the app, represented as an object</li>
+<li><code>manifestURL</code>: The URL of the app manifest</li>
+</ul><div>
+</div><h3 class="toc-header" id="methods"><a href="#methods" class="toc-anchor">¶</a> Methods</h3><div>
+</div><ul>
+<li><code>launch([entry_point])</code>: Launch the app</li>
+</ul><div>
+</div><h2 class="toc-header" id="uninstalling-apps"><a href="#uninstalling-apps" class="toc-anchor">¶</a> Uninstalling apps</h2><div>
+</div><p>To uninstall an app, pass the app object to <code>navigator.mozApps.mgmt.uninstall</code>.</p><div>
+</div><h2 class="toc-header"><a href="#links" class="toc-anchor">¶</a> Links</h2><div>
+</div><ul>
+<li><a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Archive/B2G_OS/API/DOMApplication">App object documentation on MDN</a></li>
+<li><a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Archive/Marketplace/API/App_installation_and_management_APIs">Management API on MDN</a>
+<ul>
+<li><a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Archive/Marketplace/API/DOMApplicationsManager">navigator.mozApps.mgmt</a>
+<ul>
+<li><a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Archive/Marketplace/API/DOMApplicationsManager/getAll">getAll</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul><div>
+</div>
+</body>
+</html>

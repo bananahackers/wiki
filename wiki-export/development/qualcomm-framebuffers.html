@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Qualcomm (MSM) framebuffers</title>
+<meta name="description" content="Proprietary display APIs used on Qualcomm platforms">
+<meta name="wikijs:path" content="development/qualcomm-framebuffers">
+<meta name="wikijs:id" content="113">
+</head>
+<body>
+<h1 class="toc-header" id="api-definitions"><a href="#api-definitions" class="toc-anchor">¶</a> API Definitions</h1>
+<p>Defined in <a class="is-external-link" href="https://git.codelinaro.org/clo/la/kernel/msm-3.10/-/blob/caf_migration/LF.BR.1.2.8/include/uapi/linux/msm_mdp.h"><code>linux/msm_mdp.h</code></a> in the downstream kernel.</p>
+<h1 class="toc-header" id="mdssmdp"><a href="#mdssmdp" class="toc-anchor">¶</a> MDSS/MDP</h1>
+<p>On Qualcomm systems, there is a special block separate from the GPU called MDSS (mobile display subsystem). It contains a display controller called MDP, which is given access to image data from the GPU and other sources and returns an image buffer ready to be sent directly to the screen. It also supports some additional compositing and rendering features.</p>
+<p>MDP comes in three versions:</p>
+<ul>
+<li><strong>MDP3</strong> is the only supported version on low-end (Qualcomm 2xx) platforms such as MSM8909/MSM8905. It's also the only version that works with displays connected via SPI (that is the case on most feature phones). The MDP doesn't seem to do the actual SPI communication, it's implemented in the kernel instead. Compositing features are minimal.</li>
+<li><strong>MDP4</strong></li>
+<li><strong>MDP5</strong></li>
+</ul>
+<h1 class="toc-header" id="how-do-things-get-displayed"><a href="#how-do-things-get-displayed" class="toc-anchor">¶</a> How do things get displayed?</h1>
+<h2 class="toc-header" id="compatibility-fbdev-api"><a href="#compatibility-fbdev-api" class="toc-anchor">¶</a> Compatibility fbdev API</h2>
+<p>The framebuffer devices created by Qualcomm's driver are standard Linux fbdev devices. The usual fbdev ioctls and mmap() are implemented and apparently even work on some devices (see <a class="is-external-link" href="https://wiki.postmarketos.org/wiki/Nokia_2720_Flip_(nokia-beatles)#Display">https://wiki.postmarketos.org/wiki/Nokia_2720_Flip_(nokia-beatles)#Display</a>). But this doesn't seem to be the right way for three reasons:</p>
+<ul>
+<li>FPS appears to be low (at least when compared to the other methods on the 8110)</li>
+<li>Display looks glitchy on the Nokia 8110 4G: Small parts of it don't get updated when refreshed. Interestingly, after creating an overlay, the glitches disappear even when using the standard fbdev API.</li>
+<li>If this were the commonly used way, <code>fbcat</code> would work on stock. In reality, it returns a blank image.</li>
+</ul>
+<h2 class="toc-header" id="overlays"><a href="#overlays" class="toc-anchor">¶</a> Overlays</h2>
+<p>An overlay is a kind of buffer that gets rendered on top of the framebuffer. The actual framebuffer stays black, but the content of the overlay is shown on the display. Advanced MDP versions support multiple overlays with scaling, Z-Indexing and opacity control (this is the compositing feature mentioned above).</p>
+<p>Overlays are very useful if you have a buffer from some external source (camera, video decoder hardware, GPU, etc.) and you need to display it without copying the image in memory to achieve high performance.</p>
+<p>That's why most image-related custom APIs use ION buffers: they're Linux <code>dma_buf</code>s exported to userspace and may be passed around between drivers. The mainline Linux DRM framework provides a similar API, but Android needed its own for some reason.</p>
+<p>MDP3 might not support all of these advanced features, but it does work with one overlay and that's what is used on Bananian or in the recovery menu for example. It's highly likely that B2G uses overlays too.</p>
+<h2 class="toc-header" id="using-overlays-the-simple-way"><a href="#using-overlays-the-simple-way" class="toc-anchor">¶</a> Using overlays (the simple way)</h2>
+<ol>
+<li>Get the display dimensions using the traditional fbdev API (<code>FBIOGET_VSCREENINFO</code> ioctl)</li>
+<li>Allocate an ION buffer (see <a class="is-external-link" href="https://android.googlesource.com/platform/hardware/qcom/display/+/master/msm8909/gralloc/gr_ion_alloc.cpp">https://android.googlesource.com/platform/hardware/qcom/display/+/master/msm8909/gralloc/gr_ion_alloc.cpp</a>)</li>
+<li>Call <code>MSMFB_OVERLAY_SET</code> on the framebuffer device with all the struct parameters set. It only creates the overlay and sets its dimensions, but doesn't tell the driver anything about the image.</li>
+<li>Call <code>MSMFB_OVERLAY_PLAY</code> on the framebuffer device. You just need to set <code>id</code> to the returned overlay ID and <code>data.memory_id</code> to the ION memory descriptor.</li>
+<li>Call <code>MSMFB_DISPLAY_COMMIT</code> (<code>.flags = MDP_DISPLAY_COMMIT_OVERLAY</code>) on the framebuffer device. This displays the frame.</li>
+<li>Jump to step 4 for the next frame. (It doesn't update unless you call <code>MSMFB_OVERLAY_PLAY</code> again. Something might be wrong here)</li>
+</ol>
+<h2 class="toc-header" id="advanced-overlays-blit-api"><a href="#advanced-overlays-blit-api" class="toc-anchor">¶</a> Advanced overlays &amp; blit API</h2>
+<p>More research is needed here.</p>
+<h1 class="toc-header" id="screen-capturing"><a href="#screen-capturing" class="toc-anchor">¶</a> Screen capturing</h1>
+<p>When overlays are used, <code>fbcat</code> does not work. So how can the screen be captured?</p>
+<p>Just guessing the ID and retrieving the ION memory handle does not work because only the overlay metadata is accessible using the ioctl API.</p>
+<h2 class="toc-header" id="writeback-api"><a href="#writeback-api" class="toc-anchor">¶</a> Writeback API</h2>
+<p>Qualcomm seems to have designed a special API for this purpose (<a class="is-external-link" href="https://git.codelinaro.org/clo/la/kernel/msm-3.10/-/blob/caf_migration/LF.BR.1.2.8/include/uapi/linux/msm_mdp.h#L49"><code>msm_mdp.h:49</code></a>), but it is not implemented on MDP3.</p>
+<h2 class="toc-header" id="writeback-panels"><a href="#writeback-panels" class="toc-anchor">¶</a> Writeback panels??</h2>
+<p>The driver code also mentions "writeback panels". That could either be part of the Writeback API or some other screen capturing interface based on virtual displays.</p>
+<h2 class="toc-header" id="tweak-screencap"><a href="#tweak-screencap" class="toc-anchor">¶</a> Tweak screencap??</h2>
+<p>On Android-based systems like KaiOS, there is a <code>screencap</code> command that can dump the screen to a PNG file. It works but the returned image data looks skewed on some KaiOS devices, most notably the Nokia 8110 4G and 800 Tough, probably because the image format is specified incorrectly somewhere.</p>
+<p>The command does some <code>binder</code> IPC calls according to strace, so the screen buffer it uses is probably created somewhere in userspace and not inside the display driver.</p>
+
+</body>
+</html>

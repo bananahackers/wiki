@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DOMRequest</title>
+<meta name="description" content="">
+<meta name="wikijs:path" content="development/device-api/DOMRequest">
+<meta name="wikijs:id" content="135">
+</head>
+<body>
+<p>A <code>DOMRequest</code> object represents an ongoing operation. It provides callbacks that are called when the operation completes, as well as a reference to the operation's result. A DOM method that initiates an ongoing operation may return a <code>DOMRequest</code> object that you can use to monitor the progress of that operation.</p>
+<h2 class="toc-header" id="typescript"><a href="#typescript" class="toc-anchor">¶</a> Typescript</h2>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-TS">interface DOMRequest&lt;T&gt; extends EventTarget {
+    readonly error?: Error;
+    readonly result: T;
+    onsuccess: (e: Event &amp; { target: DOMRequest&lt;T&gt; }) =&gt; void;
+    onerror: (e: Event &amp; { target: DOMRequest&lt;T&gt; }) =&gt; void;
+    readonly then: Promise&lt;T&gt;["then"];
+    readonly readyState: "done" | "pending";
+}
+</code></pre>
+<h2 class="toc-header" id="properties"><a href="#properties" class="toc-anchor">¶</a> Properties</h2>
+<p><code>DOMRequest.readyState</code></p>
+<ul>
+<li>A string indicating whether or not the operation is finished running. Its value is either "done" or "pending".</li>
+</ul>
+<p><code>DOMRequest.result</code></p>
+<ul>
+<li>The operation's result.</li>
+</ul>
+<p><code>DOMRequest.error</code></p>
+<ul>
+<li>Error information, if any.</li>
+</ul>
+<h3 class="toc-header" id="event-handlers"><a href="#event-handlers" class="toc-anchor">¶</a> Event Handlers</h3>
+<p><code>DOMRequest.onsuccess</code></p>
+<ul>
+<li>A handler for the <code>success</code> event; it is triggered when the operation represented by the DOMRequest is completed.</li>
+</ul>
+<p><code>DOMRequest.onerror</code></p>
+<ul>
+<li>A handler for the <code>error</code> event; it is triggered when an error occurs while processing the operation.</li>
+</ul>
+<h2 class="toc-header" id="methods"><a href="#methods" class="toc-anchor">¶</a> Methods</h2>
+<p><code>DOMRequest.then()</code></p>
+<ul>
+<li>Equivalent to <a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/then"><code>Promise.then</code></a> where the result/error is the argument to the callbacks</li>
+</ul>
+<h2 class="toc-header" id="examples"><a href="#examples" class="toc-anchor">¶</a> Examples</h2>
+<p>An example of using the <code>onsuccess</code>, <code>onerror</code>, <code>result</code>, and <code>error</code> properties of a DOMRequest object.</p>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-JS">var pending = navigator.mozApps.install(manifestUrl);
+
+pending.onsuccess = function () {
+  // Save the App object that is returned
+  var appRecord = this.result;
+  alert('Installation successful!');
+};
+pending.onerror = function () {
+  // Display the name of the error
+  alert('Install failed, error: ' + this.error.name);
+};
+</code></pre>
+<p>An example using the Promise-based API.</p>
+<pre v-pre="true" class="prismjs line-numbers"><code class="language-JS">const pending = navigator.mozApps.install(manifestUrl);
+
+pending.then((result) =&gt; {
+    // Save the App object that is returned
+  const appRecord = result;
+  alert('Installation successful!');
+}, (error) =&gt; {
+  // Display the name of the error
+  alert('Install failed, error: ' + error.name);
+})
+</code></pre>
+
+</body>
+</html>

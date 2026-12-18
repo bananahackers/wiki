@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>manifest.webapp</title>
+<meta name="description" content="Provides information about an app">
+<meta name="wikijs:path" content="development/manifest">
+<meta name="wikijs:id" content="64">
+</head>
+<body>
+<p>Store the main information about an application on <code>manifest.webapp</code> on the root folder.</p><div>
+</div><h2 class="toc-header" id="origin"><a href="#origin" class="toc-anchor">¶</a> origin</h2><div>
+</div><p>This option is important if, for example, you're using "activities" or other method that calls the application by it's origin url (something like <code>app://name.example.com</code>). In case that the application was installed with a UUID instead of the origin, it allows to be found.</p><div>
+</div><p>This value will be given in <code>window.location.origin</code>.</p><div>
+</div><h2 class="toc-header" id="fullscreen"><a href="#fullscreen" class="toc-anchor">¶</a> fullscreen</h2><div>
+</div><p>Will start the application on fullscreen mode. Option value is a string that can be <code>"true"</code> or <code>"false"</code>.</p><div>
+</div><p>Temporal fullscreen can be request with <a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Web/API/Element/requestFullScreen"><code>element.requestFullscreen()</code></a>. See <a class="is-internal-link is-valid-page" href="/development/device-api/fullscreen">Fullscreen API</a>.</p><div>
+</div><p>See also <a class="is-external-link" href="http://ukaiosdev.wikidot.com/device#toc9">fullscreen behaviour</a> and <a class="is-external-link" href="http://ukaiosdev.wikidot.com/statusbar#toc0">hidding the status bar</a>.</p><div>
+</div><h2 class="toc-header" id="permissions"><a href="#permissions" class="toc-anchor">¶</a> permissions</h2><div>
+</div><p>Some APIs require certain permissions, these must be declared in the manifest.json file</p><div>
+</div><pre class="prismjs line-numbers"><code class="language-">"permissions": {
+  "contacts": {
+    "description": "Required for autocompletion in the share screen",
+    "access": "readcreate"
+    },
+  "alarms": {
+    "description": "Required to schedule notifications"
+  }
+}`
+</code></pre><div>
+</div><h2 class="toc-header" id="external-links"><a href="#external-links" class="toc-anchor">¶</a> External links</h2><div>
+</div><ul>
+<li><a class="is-external-link" href="https://developer.kaiostech.com/getting-started/main-concepts/manifest">Manifest</a> in KaiOS Tech under Main Concepts.</li>
+<li><a class="is-external-link" href="https://developer.mozilla.org/en-US/docs/Archive/B2G_OS/Firefox_OS_apps/Building_apps_for_Firefox_OS/Manifest">Manifest</a> in FFOS wiki.</li>
+<li><a class="is-external-link" href="http://ukaiosdev.wikidot.com/manifest">Manifest</a> on KaiOS Development Wiki.</li>
+</ul><div>
+</div>
+</body>
+</html>
