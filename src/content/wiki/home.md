@@ -13,8 +13,6 @@ wikijs:
   path: home
 ---
 
-<!-- DO NOT EDIT OR DELETE THIS PAGE WITHOUT PRIOR DISCLOSURE AND APPROVAL FROM CORE WIKI MAINTAINERS. FAILURE TO DO SO MAY RESULT IN THE TERMINATION OF THE EDITOR'S CONTRIBUTOR ACCESS ROLE. -->
-
 [BananaHackers Store](https://store.bananahackers.net)&emsp;&nbsp;[Google Forums](https://groups.google.com/g/bananahackers/)&emsp;&nbsp;[Discord](https://discord.gg/rQ93zEu)&emsp;&nbsp;[Reddit](https://www.reddit.com/r/KaiOS)
 {.text-center .mt-0}
 

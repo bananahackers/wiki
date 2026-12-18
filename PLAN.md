@@ -247,6 +247,8 @@ after the page-diff check passes.
   anyone without write access, so there's no CMS and no extra infrastructure.
 - **Devices.** The database stays on Notion, behind the external "Devices" nav link.
 - **Italian wiki.** Stays an external nav link.
+- **Donation links.** Postponed; tracked in issue #1. The home page keeps them as
+  they are for now (the LiberaPay link is known to be wrong).
 
 ## Future (not planned yet)
 
