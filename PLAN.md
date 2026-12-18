@@ -1,0 +1,244 @@
+# Plan: BananaHackers wiki → Astro
+
+Goal: replace wiki.bananahackers.net (Wiki.js) with a static Astro site built from
+Markdown in this repo. It should look like the live wiki, keep its URLs working, and
+render well on KaiOS 2.5 (Gecko 48).
+
+## Inventory (as of 2026-12-18)
+
+- **Pages.** `wiki-export/` holds 161 pages: 155 `.md` and 6 `.adoc`.
+  - The 155 `.md` files include 4 ckeditor pages (HTML inside `.md`) and 1 `code`
+    page.
+  - Every page has a rendered `.html` twin to use as reference.
+  - 8 pages are `published: false`.
+- **Duplicates.** There are 13 `*.NNN.md` files (e.g. `guides/boot/edl.74.md`). Each
+  has the same body as its base page and differs only in `tags`.
+- **Frontmatter.** Pages use `title, description?` (66 have one),
+  `published, date, dateCreated, authors[], tags[], editor, contentType, locale,
+  wikijs{id,path,hash}`. One page also has `extra`.
+- **Wiki.js markdown quirks.** These are markdown-it-attrs plus Wiki.js additions.
+  - **Line breaks:** a single newline renders as `<br>`.
+  - **Callouts:** `{.is-info|warning|success|danger}` (~165), mostly on blockquotes
+    and a few on plain paragraphs, plus the old forms `{.info}` and `{.warning}`.
+  - **GFM:** pipe tables (10 pages), footnotes (3) and task lists (1).
+  - **Classes:** `{.small}`, `{.small-caps}`, `{.sub}`, `{.text-center}`, and
+    `{.align-center|right}`, the last mostly on images (`![](x){.align-center}`).
+  - **Tabs:** `{.tabset}` is used on 2 pages, and only 1 of them (gdeploy) is
+    published.
+  - **Other:** `{.links-list}` (1), `<kbd>` (78), `<details>` (3), YouTube iframes
+    (5), and `<pre class="is-script">` button scripts (w2d only).
+- **URLs are mixed-case.** Examples: `Customizations/`, `Credits`, `find-IMEI`,
+  `Maxcom-MK281`. Content also links to them with other casings. Wiki.js matches
+  case-insensitively.
+- **Internal links.**
+  - There are 475 absolute internal links. About 50 of the 117 unique targets don't
+    match any page, e.g. `/docs/...`, `/development/adb`, `/devices/nokia-8110-4g`.
+  - There are also ~40–50 relative links (e.g. `](temporary-root)`). Wiki.js resolves
+    these against the page's own path.
+  - Heading ids in Wiki.js are `h-<slug>`. Home's AsciiDoc ids (e.g.
+    `#_donate_to_the_bananahackers_team`) are targets of nav links.
+- **Assets.** Content links assets from the site root (`/devices/x.png`,
+  `/bash4zip.sh`), and `assets/` mirrors those paths.
+  - Two image links are broken: `/images/webide_*_mode.png` in
+    `natural-sideload.md`. The files exist as `assets/webide-in-*-mode.png`.
+  - Some files are unused or duplicated, e.g. `1_o.png` and `kaios_flip-phone.png`
+    in two places, plus 3 `.webp` files of which only 1 is referenced.
+  - `assets/` is 52 MB, with many 1–3 MB photos.
+- **Current custom UI.**
+  - `fix4wiki.js` and `fix4wiki.css` replace the Wiki.js UI with a lightweight
+    layout: a nav sidebar, menu toggle, breadcrumbs, and a title + description
+    header. **This is the design reference.**
+  - `redirect-legacy-page.js` maps old device URLs to new ones. The Nokia targets
+    (`/devices/nokia/argon`, etc.) are wrong; the real pages are
+    `/devices/nokia/nokia-<name>`.
+  - `bh-wiki.css` and `color-override.css` are theme styles.
+  - `navigation.json` is the nav: links, headers, dividers, and some
+    restricted-visibility items.
+
+## Target layout
+
+```
+astro.config.mjs
+src/content.config.ts          # glob loader + zod schema
+src/content/wiki/**.md         # converted pages; path = URL (lowercased)
+src/data/nav.ts                # from navigation.json (json then deleted)
+src/components/                # Sidebar, Breadcrumbs, Callout, Toc
+src/layouts/WikiPage.astro
+src/plugins/remark-wikijs.ts   # {.class} attrs, callouts, link rewriting/checking
+public/                        # assets/ copied to the root (paths unchanged), minus old site JS/CSS/twemoji font/unused files
+public/CNAME
+.github/workflows/deploy.yml   # build → GitHub Pages (+ optional rsync to SSH host)
+CONTRIBUTING.md
+```
+
+The reference `.html` twins stay outside the build. They are deleted all at once
+after the page-diff check passes.
+
+## Phase 1: first version (parity + KaiOS basics)
+
+1. **Redirects without server rules.** The site is hosted on GitHub Pages, or `dist/`
+   is uploaded to a plain SSH host. GitHub Pages has no redirect rules and matches
+   paths case-sensitively, so everything is done statically:
+   - Astro's `redirects` config, built inline in `astro.config.mjs`, emits
+     meta-refresh stubs with `rel=canonical` for:
+     - `/en/[...slug]` → `/[...slug]` (one dynamic entry; verify this on the pinned
+       Astro version)
+     - each original mixed-case `wikijs.path`
+     - the legacy device map, re-targeted by hand: old slugs →
+       `/devices/nokia/nokia-<name>`, and `nokia-2760-flip` → `nokia-weeknd`.
+       Decide what `sparkler` points to while its page is unpublished.
+     - the moved-page stubs
+   - Mixed-case stubs collide with the lowercase pages on case-insensitive
+     filesystems (macOS, Windows). They are only emitted in CI on Linux, and
+     CONTRIBUTING.md says so.
+   - `404.html` runs a tiny ES5 script as a fallback. It lowercases the path, strips
+     any 2-letter locale prefix and trailing slash, looks the result up in a
+     generated path list and redirects; otherwise it shows the 404 page.
+   - The SSH host needs `error_page 404 /404.html` (nginx) or `ErrorDocument`
+     (Apache). Otherwise the same `dist/` works on both hosts.
+2. **Scaffold.**
+   - Astro static output, with `site` set for canonicals.
+   - Keep the default `build.format: 'directory'` and use `trailingSlash: 'ignore'`.
+     On GitHub Pages only this serves both `/x` and `/x/`.
+   - Use a non-`:where()` scoped style strategy (`'attribute'` or `'class'`), plus
+     `vite.build.cssTarget: 'firefox48'`.
+   - No prefetch and no view transitions.
+   - All JS goes in `is:inline` or one prebuilt esbuild file with
+     `target: firefox48`. No module scripts.
+   - esbuild only lowers syntax, so avoid post-2016 APIs such as `Array.flat`,
+     `Object.fromEntries` and `Promise.finally`.
+3. **Content schema.**
+   - Make `description` optional and allow `extra`.
+   - Drop `editor/contentType/hash`, and keep `wikijs.id`.
+   - Unpublished pages are not built.
+4. **Duplicates.** Merge each `.NNN.md` file's tags into its base page, then delete the
+   `.NNN.md` files.
+5. **Convert the non-markdown pages.**
+   - 6 AsciiDoc pages: use `downdoc`, or asciidoctor → pandoc gfm, then fix by hand.
+     The home, guides and backup hub pages need a careful check.
+   - ckeditor pages: convert with turndown.
+   - Compare each against its `.html` twin.
+   - Turn the one published tabset (gdeploy) into ordinary headings.
+   - On home, give the Donate, Accessibility and Privacy sections explicit ids
+     (`_donate_to_the_bananahackers_team`, etc.) so the nav links keep working.
+6. **Markdown pipeline.**
+   - Add `remark-gfm` explicitly (tables, footnotes, task lists) and `remark-breaks`.
+   - Add the `remark-wikijs` plugin:
+     - Parse `{...}` after images and at the end of paragraphs, blockquotes and
+       headings.
+     - Map callout classes, including `.info` and `.warning`, on blockquotes *and*
+       paragraphs to `<Callout>`.
+     - Pass unknown classes through as plain classes.
+   - Heading ids: a one-line slugger that produces `h-<slug>`, matching Wiki.js, so
+     old deep links keep working.
+7. **Links.**
+   - The plugin resolves relative links against the page's `wikijs.path`, then
+     lowercases internal links and strips `/en/`.
+   - It fails the build on a broken internal link or a missing asset.
+   - Fix the ~50 dead targets with a redirect or a rewrite.
+8. **Layout and style.**
+   - Port the `fix4wiki` look: sidebar, breadcrumbs, header, TOC.
+   - Port `bh-wiki.css` and `color-override.css`.
+   - Light and dark themes. Use a body class toggled by an inline ES5 script and
+     stored in `localStorage`, light by default. There is no `prefers-color-scheme`
+     on Gecko 48.
+   - Flexbox only: no grid and no flex `gap`.
+   - Single column at 240 px, with the nav reachable without JS and by D-pad.
+   - No webfonts; drop the 1.5 MB twemoji font.
+   - Plain `<kbd>` styled with CSS.
+   - YouTube becomes a thumbnail linking to the video.
+   - `<details>` stays as it is; it is always open on Gecko 48.
+   - w2d's script moves into one `is:inline` script on that page.
+9. **Assets.**
+   - Copy them to `public/` at the root.
+   - Convert the referenced `.webp` to `.jpg`.
+   - Do a one-off resize and recompress of images over 300 KB.
+   - Relink the two webide images to the existing files.
+   - The asset check also lists files that no page references; delete those.
+10. **CI guard.** Grep `dist/` for Gecko 48 breakers: `:where(`, `:is(`,
+    `:focus-visible`, `type="module"`, `display:grid`, `gap:`,
+    `prefers-color-scheme`, `inset:`, `aspect-ratio`, `clamp(`.
+11. **Contributing.** The repo lives at https://github.com/bananahackers/wiki/.
+    - Replace the restricted "Contributing to the Wiki" nav section with a public one:
+      - "How to contribute", a page converted from the Wiki.js editing guides
+        (templates, `wiki-ideas`) that explains editing via GitHub PRs
+      - "Source on GitHub"
+      - Announcements (`migration-progress`)
+    - Add `CONTRIBUTING.md` with the page frontmatter, callout/class syntax and
+      local preview steps.
+    - Each page gets an "Edit this page on GitHub" link
+      (`https://github.com/bananahackers/wiki/edit/main/src/content/wiki/<path>.md`),
+      and its author list comes from frontmatter.
+12. **Deploy.** A GitHub Actions workflow builds the site on every push to `main`.
+    - It deploys to GitHub Pages (custom domain via `CNAME`).
+    - Optionally, the same job `rsync`s `dist/` to the SSH host using a deploy key
+      stored in secrets.
+    - PRs get a build check, including the link check and the Gecko 48 guard, but
+      no deploy.
+13. **Cutover.**
+    - Freeze Wiki.js (read-only).
+    - Re-export, and diff the export against the repo to catch edits made since
+      2026-12-13.
+    - Add `public/CNAME` and switch DNS.
+    - Wait for the GitHub Pages certificate, then enable "Enforce HTTPS".
+    - Retire the old host.
+
+**Done when:**
+- Every published page builds with no broken internal links.
+- The nav and callouts match the reference.
+- Old URLs resolve, including `/en/...`, other casings and legacy device paths.
+- Pages are usable on a KaiOS 2.5 device.
+
+## Phase 2
+
+- **Tags.**
+  - Build `/tags/` and `/tags/[tag]/`.
+  - Normalise tags (lowercase, merge duplicates).
+  - Most pages have no tags yet, so a tagging pass is part of this.
+- **Search.**
+  - At build time, write a JSON index of title, headings, tags, description and a
+    short excerpt. Target well under 100 KB.
+  - Query it with MiniSearch (fuzzy and prefix), built with `target: firefox48`.
+  - Load it lazily on first focus.
+  - Pagefind is ruled out: it needs WebAssembly, which arrived in Firefox 52.
+- **Authors.**
+  - Build `/authors/[slug]/`.
+  - Add an alias map for name variants (e.g. `Cyan` / `cyan2048`).
+  - Leaderboard by pages authored and last edit, from frontmatter. Git stats can
+    come later.
+- **External links.** A scheduled lychee job that reports and does not block.
+- **KaiOS polish.** Test on a real device, with focus and softkey ergonomics and
+  page-weight budgets.
+
+## How the work gets done (agents)
+
+- **Scripts do the bulk** conversion and checks: frontmatter, duplicate diffs,
+  heading ids, links.
+- **Cheaper models (haiku/sonnet)** handle what's left:
+  - Hand-fixing converted pages
+  - Comparing pages against their `.html` twin
+  - Tag suggestions and alt text
+  - They work in batches by directory and never edit the same files at once.
+- **Review.** Opus and Fable each review every phase's diff on their own, focusing on
+  the remark plugin, redirects and the Gecko 48 output.
+- **Commits.** Agents never commit. Each change is handed to the maintainer with a
+  proposed commit message, and the maintainer reviews and commits.
+- **Humans decide:** unpublished pages, legacy redirect targets, tag
+  taxonomy, and the final look.
+
+## Decisions
+
+- **Hosting.** GitHub Pages, or upload of the static `dist/` to an SSH host. The
+  repo is https://github.com/bananahackers/wiki/.
+- **Editing.** Contributors use GitHub's built-in editor through each page's "Edit
+  this page on GitHub" link. GitHub forks the repo and opens a PR automatically for
+  anyone without write access, so there's no CMS and no extra infrastructure.
+- **Devices.** The database stays on Notion, behind the external "Devices" nav link.
+- **Italian wiki.** Stays an external nav link.
+
+## Future (not planned yet)
+
+- Mirror or integrate the Notion devices database.
+- i18n, and merging in the Italian wiki.
+- A form-based CMS, only if contributors ask for one. It would be Decap or Sveltia
+  with open authoring, which still produces fork-and-PR, plus a small OAuth worker.
