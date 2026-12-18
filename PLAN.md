@@ -141,6 +141,10 @@ after the page-diff check passes.
        to `is-info` and `is-warning`.
      - Attrs placed mid-paragraph after plain text stay literal, as in Wiki.js (e.g.
        the 36 `]{.small}` in adb-and-fastboot).
+     - Only `id`, `class`, `target`, `width` and `height` are emitted. Wiki.js allowed
+       id, class and target; anything else, e.g. `onerror` or `style`, is dropped with
+       a build warning.
+     - Unit tests: `pnpm test` (src/plugins/remark-wikijs.test.mjs).
      - Pass unknown classes through as plain classes.
      - Support ids, multiple classes and key=value attrs: `{#id}`,
        `{.text-center .mt-0}`, `{.align-center width="33.4%"}`, `{.object-cover
@@ -149,7 +153,8 @@ after the page-diff check passes.
      numbered duplicates), and an explicit `{#id}` wins. 586 of 587 ids in the export
      match; the one miss is the duplicate title removed from guides/test.
    - Footnotes render with remark's markup (`h2.sr-only`, `.footnotes`), so the
-     styling step needs CSS for `.sr-only`.
+     styling step needs CSS for `.sr-only`. Leave the `footnote-label` heading out of
+     the TOC.
 7. **Links.**
    - The plugin resolves relative links against the page's `wikijs.path`, then
      lowercases internal links and strips `/en/`.
