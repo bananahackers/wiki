@@ -1,0 +1,15 @@
+---
+import { getCollection, render } from 'astro:content';
+import WikiPage from '../layouts/WikiPage.astro';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('wiki', ({ data }) => data.published);
+  return pages.map((page) => ({ params: { slug: page.id }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const { Content } = await render(page);
+---
+<WikiPage title={page.data.title} description={page.data.description} authors={page.data.authors} date={page.data.date}>
+  <Content />
+</WikiPage>

@@ -8,7 +8,7 @@ render well on KaiOS 2.5 (Gecko 48).
 
 - **Pages.** `wiki-export/` holds 161 pages: 155 `.md` and 6 `.adoc`.
   - The 155 `.md` files include 4 ckeditor pages (HTML inside `.md`) and 1 `code`
-    page.
+    page (raw HTML, `guides/test`). After merging duplicates: 3 ckeditor + 1 code.
   - Every page has a rendered `.html` twin to use as reference.
   - 8 pages are `published: false`.
 - **Duplicates.** There are 13 `*.NNN.md` files (e.g. `guides/boot/edl.74.md`). Each
@@ -109,20 +109,29 @@ after the page-diff check passes.
      `Object.fromEntries` and `Promise.finally`.
 3. **Content schema.**
    - Make `description` optional and allow `extra`.
-   - Drop `editor/contentType/hash`, and keep `wikijs.id`.
+   - Strip `editor/contentType/wikijs.hash` from the files, and keep `wikijs.id/path`.
+   - `wikijs`, `date` and `dateCreated` are optional, so pages created on GitHub
+     need no Wiki.js metadata.
    - Unpublished pages are not built.
 4. **Duplicates.** Merge each `.NNN.md` file's tags into its base page, then delete the
    `.NNN.md` files.
 5. **Convert the non-markdown pages.**
    - 6 AsciiDoc pages: use `downdoc`, or asciidoctor → pandoc gfm, then fix by hand.
      The home, guides and backup hub pages need a careful check.
-   - ckeditor pages: convert with turndown.
+   - ckeditor pages and the `code` page (`guides/test`, which wraps itself in its
+     own `<main>` and `<h1>`): convert with turndown.
    - Compare each against its `.html` twin.
    - Turn the one published tabset (gdeploy) into ordinary headings.
+   - home becomes the `/` route (map the `home` id to the index).
    - On home, give the Donate, Accessibility and Privacy sections explicit ids
      (`_donate_to_the_bananahackers_team`, etc.) so the nav links keep working.
 6. **Markdown pipeline.**
-   - Add `remark-gfm` explicitly (tables, footnotes, task lists) and `remark-breaks`.
+   - Astro 7 defaults to the native Sätteri processor, which has no remark plugins.
+     Use `processor: unified({ gfm: true, remarkPlugins: [...] })` from
+     `@astrojs/markdown-remark`. GFM covers tables, footnotes and task lists. Add
+     `remark-breaks`.
+   - Normalise code-fence languages to lowercase (`JS`, `BASH`), and decide the
+     Shiki theme(s) during the styling step.
    - Add the `remark-wikijs` plugin:
      - Parse `{...}` after images and at the end of paragraphs, blockquotes and
        headings.

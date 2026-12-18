@@ -1,0 +1,31 @@
+---
+// Minimal page shell. The fix4wiki look (sidebar, breadcrumbs, header, TOC) is ported in a later step.
+interface Props {
+  title: string;
+  description?: string;
+  authors?: string[];
+  date?: Date;
+}
+const { title, description, authors = [], date } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | BananaHackers Wiki</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  </head>
+  <body>
+    <main>
+      <h1>{title}</h1>
+      {description && <p class="description">{description}</p>}
+      <slot />
+      <footer>
+        {authors.length > 0 && <p>Authors: {authors.join(', ')}</p>}
+        {date && <p>Last edited: <time datetime={date.toISOString()}>{date.toISOString().slice(0, 10)}</time></p>}
+      </footer>
+    </main>
+  </body>
+</html>
