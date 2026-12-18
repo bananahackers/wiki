@@ -35,7 +35,8 @@ render well on KaiOS 2.5 (Gecko 48).
     match any page, e.g. `/docs/...`, `/development/adb`, `/devices/nokia-8110-4g`.
   - There are also ~40–50 relative links (e.g. `](temporary-root)`). Wiki.js resolves
     these against the page's own path.
-  - Heading ids in Wiki.js are `h-<slug>`. Home's AsciiDoc ids (e.g.
+  - Heading ids in Wiki.js are `uslug(text)`, with an `h-` prefix only when the slug
+    starts with a digit and `-1`, `-2` suffixes for duplicates. Home's AsciiDoc ids (e.g.
     `#_donate_to_the_bananahackers_team`) are targets of nav links.
 - **Assets.** Content links assets from the site root (`/devices/x.png`,
   `/bash4zip.sh`), and `assets/` mirrors those paths.
@@ -62,9 +63,9 @@ astro.config.mjs
 src/content.config.ts          # glob loader + zod schema
 src/content/wiki/**.md         # converted pages; path = URL (lowercased)
 src/data/nav.ts                # from navigation.json (json then deleted)
-src/components/                # Sidebar, Breadcrumbs, Callout, Toc
+src/components/                # Sidebar, Breadcrumbs, Toc
 src/layouts/WikiPage.astro
-src/plugins/remark-wikijs.ts   # {.class} attrs, callouts, link rewriting/checking
+src/plugins/remark-wikijs.mjs  # {.class} attrs, callouts, heading ids, code langs (links: step 7)
 public/                        # assets/ copied to the root (paths unchanged), minus old site JS/CSS/twemoji font/unused files
 public/CNAME
 .github/workflows/deploy.yml   # build → GitHub Pages (+ optional rsync to SSH host)
@@ -135,14 +136,20 @@ after the page-diff check passes.
    - Add the `remark-wikijs` plugin:
      - Parse `{...}` after images and at the end of paragraphs, blockquotes and
        headings.
-     - Map callout classes, including `.info` and `.warning`, on blockquotes *and*
-       paragraphs to `<Callout>`.
+     - Callouts stay `<blockquote class="is-*">`, styled in CSS. There is no component,
+       since plain Markdown has no components. `.info` and `.warning` are normalised
+       to `is-info` and `is-warning`.
+     - Attrs placed mid-paragraph after plain text stay literal, as in Wiki.js (e.g.
+       the 36 `]{.small}` in adb-and-fastboot).
      - Pass unknown classes through as plain classes.
      - Support ids, multiple classes and key=value attrs: `{#id}`,
        `{.text-center .mt-0}`, `{.align-center width="33.4%"}`, `{.object-cover
        width="100%" height="200"}`. All of these are used by the converted pages.
-   - Heading ids: a one-line slugger that produces `h-<slug>`, matching Wiki.js, so
-     old deep links keep working.
+   - Heading ids reproduce the Wiki.js algorithm (uslug, `h-` for a leading digit,
+     numbered duplicates), and an explicit `{#id}` wins. 586 of 587 ids in the export
+     match; the one miss is the duplicate title removed from guides/test.
+   - Footnotes render with remark's markup (`h2.sr-only`, `.footnotes`), so the
+     styling step needs CSS for `.sr-only`.
 7. **Links.**
    - The plugin resolves relative links against the page's `wikijs.path`, then
      lowercases internal links and strips `/en/`.

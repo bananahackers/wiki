@@ -17,7 +17,7 @@ wikijs:
 > Credit to Bitflip for finding this method, which was based off an earlier method in [this guide](/guides/removing-preinstalled-apps).
 {.is-info}
 
-## Prerequisites
+## Prerequisites {#_prerequisites}
 
 - Temporary root access to your device, most likely acquired via jailbreaking. I used Jax's method Also useful for reference is the nokia-weeknd toolbox wiki page on github. That can be viewed here: <https://github.com/gogogoghost/nokia-2780-flip-jailbreak-tutorial>
 
@@ -29,7 +29,7 @@ wikijs:
 
 Once you've verified you are able to access your device via `adb shell` as *su*, you are good to proceed onwards.
 
-## Using ADBshell
+## Using ADBshell {#_using_adbshell}
 
 First, acquire temporary root access via the methods detailed above.
 

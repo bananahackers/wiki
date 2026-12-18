@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import remarkBreaks from 'remark-breaks';
+import remarkWikijs from './src/plugins/remark-wikijs.mjs';
 
 export default defineConfig({
   site: 'https://wiki.bananahackers.net',
@@ -20,8 +21,8 @@ export default defineConfig({
     processor: unified({
       gfm: true,
       smartypants: false,
-      // Wiki.js renders single newlines as <br>.
-      remarkPlugins: [remarkBreaks],
+      // Wiki.js dialect first ({.attrs}, callouts, heading ids); then single newlines -> <br>.
+      remarkPlugins: [remarkWikijs, remarkBreaks],
     }),
   },
 });
