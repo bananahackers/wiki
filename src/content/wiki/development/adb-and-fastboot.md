@@ -51,7 +51,7 @@ official release for your platform from the developer.android.com website, by se
 
 4. Connect your phone to your Mac/PC with a USB cable. On Mac, change the USB connection mode to "file transfer (MTP)" mode.
 
-5. Dial the debug code `*#*#33284#*#*` or use a different way to enable ADB ([take a look to the KaiOS devices](/view/bananahackers/devices)).
+5. Dial the debug code `*#*#33284#*#*` or use a different way to enable ADB ([take a look to the KaiOS devices](/devices)).
 
 6. Once the Terminal is in the same folder your ADB tools are in, you can execute the following command to launch the ADB daemon: `adb devices`.
 
@@ -261,25 +261,25 @@ provide the expected functionality and behave very much like their GNU
 counterparts.
 
 Learn more on the official website of the project,
-[](https://busybox.net/) busybox.net
+[busybox.net](https://busybox.net/)
 
-[](https://busybox.net/)
 
-HOME - busybox
 
-[](https://busybox.net/downloads/BusyBox.html)
+[HOME - busybox](https://busybox.net/)
 
-COMMANDS - busybox
 
-[](https://busybox.net/downloads/)
 
-DOWNLOADS - busybox
+[COMMANDS - busybox](https://busybox.net/downloads/BusyBox.html)
+
+
+
+[DOWNLOADS - busybox](https://busybox.net/downloads/)
 
 ## Fastboot commands: functions and examples
 
 [\
 ]{.small} [ (
-[](https://www.gizmoadvices.com/fastboot-adb-commands/) source
+[source](https://www.gizmoadvices.com/fastboot-adb-commands/)
 ) ]{.small}
 
 Global options
@@ -321,7 +321,7 @@ version.]{.small} [*-h, \--help show this message.]{.small}
 - fastboot devices
 
 [*This command is similar to*
-[](https://www.gizmoadvices.com/fastboot-adb-commands/#adb_devices) *adb
+[*adb](https://www.gizmoadvices.com/fastboot-adb-commands/#adb_devices)
 devices it prints a list of all attached devices in fastboot mode. In
 response, it returns the serial number of the device.]{.small} [
 Syntax: *fastboot devices* ]{.small}

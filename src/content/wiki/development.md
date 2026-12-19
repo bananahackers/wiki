@@ -74,7 +74,7 @@ KaiOS 1: Gecko 36, KaiOS 2.5: Gecko 48.0a1, KaiOS 3: Gecko 84, KaiOS 4: Gecko 12
 2. [ADB and fastboot](/development/adb-and-fastboot): A versatile command line tool for Android/KaiOS
 3. [WebIDE](webide)
 
-[How to enable the Developer menu](developer-menu): The hidden menu can be activated using an app or an ADB shell with root privileges.
+[How to enable the Developer menu](/guides/omnisd#developer-menu): The hidden menu can be activated using an app or an ADB shell with root privileges.
 
 ## Snippets
 - [delete a file](device-api/device-storage/delete-file)
@@ -86,7 +86,7 @@ KaiOS 1: Gecko 36, KaiOS 2.5: Gecko 48.0a1, KaiOS 3: Gecko 84, KaiOS 4: Gecko 12
 - [toaster](toaster)
 - [notification](notification)
 - [get version number](get-version-number)
-- [mozActivity](mozAcitivity-open-settings-app)
+- [mozActivity](/development/mozactivity-webactivity)
 - [webActivity](webAcitivity-snippets)
 - [smooth-center-scrolling](smooth-center-scrolling)
 - [simulate SoftKeys](simulate-softkeys)
@@ -108,7 +108,7 @@ KaiOS 1: Gecko 36, KaiOS 2.5: Gecko 48.0a1, KaiOS 3: Gecko 84, KaiOS 4: Gecko 12
  - [Your first app](your-first-app): Basic guide provided by us, BananaHackers.
  - [Device APIs](device-api): a wide variety of APIs.
  - [`manifest.webapp`](manifest): application name, version, etc.
- - [Import apps](/development/installation): How to import/install apps
+ - [Import apps](/sideloading): How to import/install apps
 
  - [Developing for KaiOS wirelessly(for example with an Android tablet)](/development/developing-for-kaios-wirelessly)
 

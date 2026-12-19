@@ -44,7 +44,7 @@ There are two known ways to get ADB shell on some locked devices:
 
 this code normally allows you to use debugging on other normal devices, but not for these. As you can see, almost all Alcatels sold in the United States have this same problem (with the exception of some other variants of Alcatel OT-4044);
 
-2. Sometimes getting ADB access is possible by starting the device in a different mode than normal, when it is turned off. We see this unusual behavior in [Doro 7060 (Europe), Doro 7070 (Sweden) and Doro 7050 (USA)](/devices/doro-devices) where by pressing the "VolumeDown + Power" buttons, the phone will start in FFBM, and from there its also possible to boot the phone with the command `adb shell start b2g`.
+2. Sometimes getting ADB access is possible by starting the device in a different mode than normal, when it is turned off. We see this unusual behavior in [Doro 7060 (Europe), Doro 7070 (Sweden) and Doro 7050 (USA)](/devices/doro-706070507070) where by pressing the "VolumeDown + Power" buttons, the phone will start in FFBM, and from there its also possible to boot the phone with the command `adb shell start b2g`.
 
 <figure>
 <img src="https://i.postimg.cc/h4Cdc5wc/unnamed-7.jpg" />

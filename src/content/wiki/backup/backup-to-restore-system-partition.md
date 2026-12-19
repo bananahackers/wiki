@@ -20,7 +20,7 @@ wikijs:
 ## What you need
 
 - your kaiOS device
-- a computer with [ADB](https://wiki.bananahackers.net/en/development/adb) installed
+- a computer with [ADB](/development/adb-and-fastboot) installed
 - The [RestoreSystem_signed.zip](https://groups.google.com/group/bananahackers/attach/15596b0f0a6906/RestoreSystem_signed.zip?part=0.1&authuser=0) file
 
 ## Steps
@@ -38,7 +38,7 @@ file on the SD card, next to system.img:
 adb push RestoreSystem_signed.zip /sdcard/
 ```
 
-3. Permanently replace the recovery mode with a custom one ([read the guide](/root/recovery-mode)).
+3. Permanently replace the recovery mode with a custom one ([read the guide](/guides/boot/recovery)).
 4. Now you can safely customize the system. To receive official updates you will need to restore everything by running the `RestoreSystem_signed.zip` file from Recovery. Once the process is complete, a system script will reinstall the stock version of the recovery on first boot.
 
 **Repeat this procedure every time you decide to start customizing only the system partition.**

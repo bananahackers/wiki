@@ -58,7 +58,7 @@ Debugging cannot be enabled using any codes, and enabling it using W2D does not 
 
 The [Nokia 2780 Hacking Toolbox](https://git.abscue.de/affe_null/weeknd-toolbox/) uses this to provide read-write access to the device's internal storage via USB. It lets you manually sideload apps and modify the preinstalled system.
 
-According to Nokia Mobile Care, this device is not debug enabled unlike [Nokia 800 Tough](/devices/nokia-800-tough), [the BananaPhone](/devices/nokia-8110-4g) and other older Nokia devices. --Farooq
+According to Nokia Mobile Care, this device is not debug enabled unlike [Nokia 800 Tough](/devices/nokia/nokia-coconut), [the BananaPhone](/devices/nokia/nokia-argon) and other older Nokia devices. --Farooq
 
 ### Flashing vbmeta and custom software
 

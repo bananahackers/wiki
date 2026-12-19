@@ -1,6 +1,6 @@
 ---
 title: Connecting and transferring files between KaiOS and macOS
-published: false
+published: true
 date: "2026-04-14T08:07:29.206Z"
 dateCreated: "2026-04-08T14:36:36.131Z"
 authors:
@@ -64,7 +64,6 @@ If you cannot get Android File Transfer or OpenMTP to work, or if you don't have
 
 By default, KaiOS doesn't have the capability to browse files on your Mac over Bluetooth.
 
-## {.tabset}
 ### macOS 13 Ventura and later
 
 On macOS Ventura and later, open System Settings, navigate to General, Sharing, and turn on the Bluetooth Sharing feature under the Accessories & Internet section. Selecting the Info button next to the toggle opens a dialog, where you can choose the destination folder to save received files to.

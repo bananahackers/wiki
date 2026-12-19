@@ -21,7 +21,7 @@ All devices with Mediatek chipsets able to get the Developer menu in Settings us
 - `ro.debuggable` must be `1` (in this way the device is able to use debug);
 - `ro.adb.secure` must be `0` (needed to enable ADB).
 
-4. Use SP Flash Tool again to flash the boot partition. Now you're ready to use ADB normally using the jailbreak method for Mediatek-based KaiOS devices: [Mediatek Jailbreak](/install-omnisd/mediatek-jailbreak).
+4. Use SP Flash Tool again to flash the boot partition. Now you're ready to use ADB normally using the jailbreak method for Mediatek-based KaiOS devices: [Mediatek Jailbreak](/install-omnisd/cache-injection).
 
 ![mediatek.png](/devices/mediatek.png)
 

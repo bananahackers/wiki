@@ -87,7 +87,7 @@ Nokia 800 Tough EDL Test Points -->
 
 ## OTA update
 
-In 2021(or 2020?) an OTA Operating System update was released for this and [2720](/devices/2720-flip). The upside about this update was that with the upgrade of Operating System, **WhatsApp voice calls** were possible. However, sideloading apps and rooting was blocked. The only workaround on a 800T with upgraded OS is parament root through EDL.
+In 2021(or 2020?) an OTA Operating System update was released for this and [2720](/devices/nokia/nokia-beatles). The upside about this update was that with the upgrade of Operating System, **WhatsApp voice calls** were possible. However, sideloading apps and rooting was blocked. The only workaround on a 800T with upgraded OS is parament root through EDL.
 
 ## Firmware
 

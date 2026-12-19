@@ -49,7 +49,7 @@ In this way the systems version will be saved as webapps-system and we can work 
 2. Copy the system folders that you want to customize to the webapps one and start customizing it as you want. For example, here are listed other improvements:
 
  - [Change icon theme](/customizations/change-icon-theme)
- - [Fix the keypad speed](/customizations/fix-the-keypad-speed)
+ - [Fix the keypad speed](/customizations/fix-keypad-speed)
  - [Screenshots on 8110](/customizations/screenshots-on-8110)
 
 **At the webapp level you can make any changes you want.**
@@ -75,7 +75,7 @@ After rebooting your changes will be applied. Them will be restored after a fact
 
 ### Manually add apps that are not installed
 
-If you want to add other apps that were not installed on your phone to share a custom rom to your friends, you must edit the `/data/local/permissions.sqlite` file to add the permissions. An example is [the manual installation guide of OmniSD](/install-omnisd/omnisd-manual-install).
+If you want to add other apps that were not installed on your phone to share a custom rom to your friends, you must edit the `/data/local/permissions.sqlite` file to add the permissions. An example is [the manual installation guide of OmniSD](/install-omnisd/manual-data-patch).
 
 The simplest method is to install the desired application directly on the phone, before sharing it. Otherwise we can proceed in this way:
 
@@ -89,7 +89,7 @@ The simplest method is to install the desired application directly on the phone,
 
 For more details, find out more here:
 
-[OmniSD: Manual install](/install-omnisd/omnisd-manual-install)
+[OmniSD: Manual install](/install-omnisd/manual-data-patch)
 
 ## How to share your custom ROM
 

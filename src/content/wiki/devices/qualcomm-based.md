@@ -12,7 +12,7 @@ wikijs:
   path: devices/qualcomm-based
 ---
 
-Qualcomm-based KaiOS devices should all work with a single code, `*#*#33284#*#*`, but really only for Nokia 8110 4G, Nokia 2720 Flip and Nokia 800 Tough (all sold all over the world except in North America) and on a couple of very early [Alcatel OT-4044x models](/devices/alcatel-4044) with KaiOS 1.0 (exactly 4044O and 4044T) this rule can be applied.
+Qualcomm-based KaiOS devices should all work with a single code, `*#*#33284#*#*`, but really only for Nokia 8110 4G, Nokia 2720 Flip and Nokia 800 Tough (all sold all over the world except in North America) and on a couple of very early [Alcatel OT-4044x models](/devices/tcl/alcatel-4044) with KaiOS 1.0 (exactly 4044O and 4044T) this rule can be applied.
 
 The two Alcatel just mentioned were just the first US prototypes put on the market prematurely, that is, before all the US manufacturers of Alcatel devices with KaiOS began to disable the debug mode on them.
 
@@ -55,7 +55,7 @@ Here are listed the nine Qualcomm-based variations of Jio Phone (2017), connecte
 
 Find out more about JioPhone on the dedicated page: [Jio Phone](/devices/jio-phone)
 
-Other debug-enabled qualcomm phones [Debug-Enabled](devices/debug-enabled)
+Other debug-enabled qualcomm phones [Debug-Enabled](/devices/debug-enabled)
 
 
 ## Jailbreak and root on debug-locked phones

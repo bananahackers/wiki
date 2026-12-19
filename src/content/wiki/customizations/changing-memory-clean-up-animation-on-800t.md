@@ -19,7 +19,7 @@ wikijs:
   path: Customizations/changing-memory-clean-up-animation-on-800t
 ---
 
-On [Nokia 800T](/devices/nokia-800-tough), there is a menu which appears once you hold the power button while on homescreen with an option to "Clean up memory" and this clean up happens while showing an animation.
+On [Nokia 800T](/devices/nokia/nokia-coconut), there is a menu which appears once you hold the power button while on homescreen with an option to "Clean up memory" and this clean up happens while showing an animation.
 
 This animation is stored in the System app and you can replace it with whatever you like. The file is in `/resources/power/clean_up_memory.mp4` and you must replace it with a new file with the same name and properties:
 

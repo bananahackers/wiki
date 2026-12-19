@@ -86,7 +86,7 @@ However, this app differs from one device to another, in particular as regards t
 
 This guide aims to get around this by downloading and modifying a
 simpler version of the Clock app, from a Nokia 8110 4G, so that you can
-install it on any KaiOS phone, [](/install-omnisd) using WebIDE or manually replacing it on `/data`, without losing updates.
+install it on any KaiOS phone, using WebIDE or manually replacing it on `/data`, without losing updates.
 
 ## Download and editing
 
@@ -132,9 +132,9 @@ Where SAMPLE is the name of the track that will be shown on the list. Use the [J
 
 ## How to replace the stock one
 
-[](/install-omnisd) To install our custom Clock app, use WebIDE, like any other third party app. The only problem though is that we will have two Clock apps in our menu. [](/customizations/uninstalling-pre-installed-apps) The first option to solve this problem is to uninstall the existing one through the appropriate guide, as I have already mentioned at the top of this page... or alternativelly, the second option is to replace the stock one in `/data` manually, like this:
+To install our custom Clock app, use WebIDE, like any other third party app. The only problem though is that we will have two Clock apps in our menu. The first option to solve this problem is to uninstall the existing one through [the appropriate guide](/guides/removing-preinstalled-apps), as I have already mentioned at the top of this page... or alternativelly, the second option is to replace the stock one in `/data` manually, like this:
 
-1. Push the app and its folder on the data partition, exactly in `/data/local/webapps` using a [temporary root access](/temporary-root):
+1. Push the app and its folder on the data partition, exactly in `/data/local/webapps` using a [temporary root access](/root/temporary-root):
 
 `adb push clock.gaiamobile.org /data/local/webapps`
 

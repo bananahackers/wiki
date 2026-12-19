@@ -44,7 +44,7 @@ MediaTek-based devices can instead rely on the other cache injection methods on 
 
 - Wallace Toolbox from the official repository, https://gitlab.com/suborg/wallace-toolbox
 
-- [WebIDE](/development/webide) and [ADB](/development/adb) (if you're using Windows, macOS or Linux), or just [KaiosRT Emulator](/development/webide) if you're using some Linux distro.
+- [WebIDE](/development/webide) and [ADB](/development/adb-and-fastboot) (if you're using Windows, macOS or Linux), or just [KaiosRT Emulator](/development/webide) if you're using some Linux distro.
 
 ### Proceedings
 
@@ -100,7 +100,7 @@ If the flashing doesn't succeed:
 
 ### Requirements
 
-- Install a [root app](/root/temporary-root) (safe) using* [ADB](/development/adb) or [WebIDE](/development/webide). If your device have not "busybox", also install [OmniBB](/root/temporary-root).
+- Install a [root app](/root/temporary-root) (safe) using* [ADB](/development/adb-and-fastboot) or [WebIDE](/development/webide). If your device have not "busybox", also install [OmniBB](/root/temporary-root).
 
 - If your phone is unable to install apps, you need to patch the `/boot` partition (unsafe).
 
@@ -126,13 +126,13 @@ In theory, you can also just modify `/cache` partition to include this `__post_r
 
 - [Python 3](https://www.python.org/) 
 
-- [ADB and Fastboot](/development/adb) 
+- [ADB and Fastboot](/development/adb-and-fastboot) 
 
 - If necessary, additional drivers on Windows
 
 ### Proceedings
 
-1. Install [ADB](/development/adb) and Fastboot. Install necessary drivers if on Windows.
+1. Install [ADB](/development/adb-and-fastboot) and Fastboot. Install necessary drivers if on Windows.
 
 2. Put the phone into the Fastboot mode. Do the following steps (2.1 to 2.3) if your phone does not have Fastboot key combination:
 

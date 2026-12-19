@@ -41,7 +41,7 @@ After that, you should see your device on the USB DEVICES list...should!
 The menu exists, is the `/elements/developer.html` file hidden by default in the 
 Settings app (`/system/b2g/webapps/settings.gaiamobile.org/application.zip`), by 
 choice of the manufacturer of the device. Enforcing a **privileged factory reset** 
-enables all debugging facilities. The apps [OmniSD](/install-omnisd) 
+enables all debugging facilities. The apps [OmniSD](/guides/omnisd) 
 and Wallace by Luxferre includes a function where you can perform this special 
 kind of factory reset by pressing the # key. In the `/js/app.js` of OmniSD we 
 can read:
@@ -67,7 +67,7 @@ adb shell getprop ro.secure
 ```
 
 It should return 1 as output. You basically have to repack (which is complicated),
-or [get a different boot.img](/docs/root/custom-firmware). The things that are blocking 
+or [get a different boot.img](/root/custom-firmware). The things that are blocking 
 are in the `default.prop` file, which has to be set to:
 
  - `ro.secure=0`
@@ -77,4 +77,4 @@ are in the `default.prop` file, which has to be set to:
 Unforuntately without mount/remount/root it's difficult to do this.
 
 Related topics:
- - [Enable ADB and DevTools](/docs/install-omnisd/enable-adb-devtools)
+ - [Enable ADB and DevTools](/install-omnisd/enable-adb-devtools)

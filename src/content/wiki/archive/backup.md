@@ -34,7 +34,7 @@ In this section you will find useful tools and guides that will orient you betwe
  
 Now that we have [temporary root apps like Wallace and ADBroot](/root/), running them we can easily extract or restore everything simply using a command from the shell.
 
- - [Only data and settings](data-and-configurations)
- - [Dump all partitions](dump-all-partitions)
- - [List of partitions](list-of-partitions)
- - [Repair everything (using  Custom Recovery Mode)](repair-everything)
+ - [Only data and settings](/backup/data-and-configurations)
+ - [Dump all partitions](/backup/dump-all-partitions)
+ - [List of partitions](/backup/list-of-partitions)
+ - [Repair everything (using  Custom Recovery Mode)](/backup/repair-everything)

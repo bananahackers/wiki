@@ -26,7 +26,7 @@ BananaHackers was formed in 2018 as a group of amateur hackers and developers, w
 Some links you may find interesting:
 - [check if your phone is debug-enabled](/devices)
 - [learn how to install third-party apps with ADB and WebIDE](/development/webide)
-- [remove "bloatwares" pre-installed by phone manufacturers](/guides/debloat)
+- [remove "bloatwares" pre-installed by phone manufacturers](/guides/removing-preinstalled-apps)
 
 > Please proceed at your own risk and with caution. Tempering with system software or hardware may damage your phone, void its warranty and in some cases, break local laws. We are not liable for any damage or loss resulting from these actions.
 {.is-warning}

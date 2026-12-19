@@ -29,7 +29,7 @@ If your device is locked and without working codes or ADB and DevTools access, t
 
 In this guide we need to do is to enable the "developer menu" and ADB if unauthorized/disabled on the device. This should ensure the normal functioning of KaiOS according to the nature of Firefox OS, and without losing updates. The basic requirements are:
 
-- Your PC with [ADB](/development/adb) installed and configured.
+- Your PC with [ADB](/development/adb-and-fastboot) installed and configured.
 
 - A way to get your userdata.img file from your phone (for example using [EDL.PY](/development/edl) and the correct [firehose](http://edl.bananahackers.net/) for your device).
 
@@ -141,5 +141,5 @@ python3 edl.py -loader your-firehose-x0000b.mbn -w userdata userdata.img
 
 ## See also
 
- - [INSTALL OMNISD](/install-omnisd)
- - [OmniSD: Manual install](/install-omnisd/omnisd-manual-install)
+ - [INSTALL OMNISD](/guides/omnisd)
+ - [OmniSD: Manual install](/install-omnisd/manual-data-patch)

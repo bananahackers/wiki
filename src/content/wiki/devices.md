@@ -28,7 +28,7 @@ wikijs:
 
 This device table is taken from [tbrrss's blog](https://kaios.dev/2024/03/the-complete-list-of-kaios-phones-2024/), some information taken from bmndc's device table.
 
-This list was possible thanks to the feedbacks of our users, all people like you, and serves to guide developers in choosing a KaiOS device on which they can test applications, study bugs and improve the operating system as freely as possible using [ADB](/development/adb) and [development tools](/development/webide).
+This list was possible thanks to the feedbacks of our users, all people like you, and serves to guide developers in choosing a KaiOS device on which they can test applications, study bugs and improve the operating system as freely as possible using [ADB](/development/adb-and-fastboot) and [development tools](/development/webide).
 
 Its thanks to the research of the community that it was possible to "free" these phones by bringing together the experiences of each of us.
 
@@ -220,7 +220,7 @@ The devices supported by the Development Tools (WebIDE, kaiosrt, ADB, etc...) re
 
 After two years of research, since summer 2018, we have finally come to a precise pattern on how jailbreak works on different KaiOS devices.
 
-The approach is based on the type of processor used on the device, Qualcomm, Spreadtrum or Mediatek ([learn more here](/install-omnisd/)):
+The approach is based on the type of processor used on the device, Qualcomm, Spreadtrum or Mediatek ([learn more here](/guides/omnisd)):
 
 **Qualcomm** devices are the most prone to OEM blocking (CAT, Doro, Alcatel...), but for some of them debugging is the easier (Nokia), using just one code.
 
@@ -250,7 +250,7 @@ This solution is not based on any particular situation, as it is a natural capab
 
 Listed below are all devices on which Development Tools have been proven to work properly and without adding patches to the boot partition:
 
-- [Alcatel 4044C/N/W](/devices/alcatel-ot-4044)
+- [Alcatel 4044C/N/W](/devices/tcl/alcatel-4044)
 - AT&T Cingular Flip IV \[U102AA\]
 - [BLU Zoey Smart](/devices/spreadtrum-based)
 - [Doro 7050 \[DFC-0180\]](/devices/doro-706070507070)
@@ -272,18 +272,18 @@ This situation is typical of Qualcomm-based devices. If the code `*#*#33284#*#*`
 
 Listed below are all Qualcomm-based devices where this rule is confirmed:
 
-- [Alcatel 4044O](/devices/alcatel-ot-4044)
-- [Alcatel 4044T](/devices/alcatel-ot-4044)
-- [Nokia 800 Tough](/devices/nokia-coconut)
+- [Alcatel 4044O](/devices/tcl/alcatel-4044)
+- [Alcatel 4044T](/devices/tcl/alcatel-4044)
+- [Nokia 800 Tough](/devices/nokia/nokia-coconut)
 - [Nokia 2720 Flip](/devices/debug-enabled)
-- [NOKIA 8110 4G](/devices/nokia-8110-4g)
-- [Nokia 8110 4G (Jio version)](/devices/nokia-8110-4g)
+- [NOKIA 8110 4G](/devices/nokia/nokia-argon)
+- [Nokia 8110 4G (Jio version)](/devices/nokia/nokia-argon)
 
 Although this situation is the easiest to move into, many other Qualcomm-based devices (for example Doro, CAT and Maxcom) are more likely to be "debug-locked" by their manufacturers, so by knowing this rule, we can be more aware of the problems we might encounter if we wanted to develop applications on a KaiOS device (skip to the points 4 and 5 for more information about debug-locked Qualcomm phones).
 
 ### Using two codes(situation 2)
 
-This situation is typical of Spreadtrum-based devices. If the code `*#*#33284#*#*` needed for debugging works, we must verify if we have access to ADB and WebIDE. If the result is negative, enable debugging using the code `*#*#0574#*#*` and retry the access to [ADB](/development/adb) and [WebIDE](/development/webide). If all goes well we can use [Wallace-toolbox](/root/temporary-root) to perform a "privileged factory reset" and make the jailbreak permanent. Like before, all Spreadtrum-based phones where this rule is confirmed are listed here:
+This situation is typical of Spreadtrum-based devices. If the code `*#*#33284#*#*` needed for debugging works, we must verify if we have access to ADB and WebIDE. If the result is negative, enable debugging using the code `*#*#0574#*#*` and retry the access to [ADB](/development/adb-and-fastboot) and [WebIDE](/development/webide). If all goes well we can use [Wallace-toolbox](/root/temporary-root) to perform a "privileged factory reset" and make the jailbreak permanent. Like before, all Spreadtrum-based phones where this rule is confirmed are listed here:
 
 - Energizer E241
 - Energizer E241s
@@ -314,7 +314,7 @@ Listed below are some unknown Spreadtrum-based phones that should work the same 
 
 ### Using cache-injection (situation 3)
 
-This situation is typical of Mediatek-based devices. The debug code does not work, let's check if [Fastboot](/development/adb) is available and if it is possible to flash the "cache" partition. If all goes well, use the ["cache injection" method](/install-omnisd/cache-injection), and we will get the Developer menu. This rule was tested and confirmed on:
+This situation is typical of Mediatek-based devices. The debug code does not work, let's check if [Fastboot](/development/adb-and-fastboot) is available and if it is possible to flash the "cache" partition. If all goes well, use the ["cache injection" method](/install-omnisd/cache-injection), and we will get the Developer menu. This rule was tested and confirmed on:
 
 - [Hape Online](/devices/mediatek-based)
 - [Jazz Digit 4G](/devices/mediatek-based)
@@ -345,8 +345,8 @@ This situation is typical for devices that are no longer locked (see "situation 
 
 - [Alcatel A405DL](/devices/qualcomm-based)
 - [Alcatel A406DL](/devices/qualcomm-based)
-- [Alcatel Go Flip 3](/devices/alcatel-4052rcwz)
-- [Alcatel SMARTFLIP](/devices/alcatel-4052rcwz)
+- [Alcatel Go Flip 3](/devices/tcl/alcatel-4052)
+- [Alcatel SMARTFLIP](/devices/tcl/alcatel-4052)
 - [CAT B35](/devices/qualcomm-based)
 - [Jio Lyf F211S/F221S/F271I](/devices/jio-phone)
 - [Jio Lyf F41T/F61F/F81E](/devices/jio-phone)
@@ -358,7 +358,7 @@ This situation is typical for devices that are no longer locked (see "situation 
 
 The situation 5 includes all the devices in which the debug code does not work, Fastboot is not available and we do not even have the tools to perform the partition flash. Those interested in developing applications for KaiOS are advised to do not buy one of these phones:
 
-All of the known locked phones are Qualcomm-based and sold exclusively in Europe (CAT, Doro and Maxcom) and the United States (Alcatel and Doro), however, with the right tools we would be able to bring them back to situation 4, (see above), unlocking them, as has already happened for CAT B35, Alcatel A405DL and Maxcom MK241. Although debugging is not possible, you can use a non-root "adb shell" on them. [Find out how to do on their common page](/devices/adb-no-debugging)
+All of the known locked phones are Qualcomm-based and sold exclusively in Europe (CAT, Doro and Maxcom) and the United States (Alcatel and Doro), however, with the right tools we would be able to bring them back to situation 4, (see above), unlocking them, as has already happened for CAT B35, Alcatel A405DL and Maxcom MK241. Although debugging is not possible, you can use a non-root "adb shell" on them. [Find out how to do on their common page](/devices/locked-devices)
 
 ## Non-classifiable devices
 
@@ -378,7 +378,7 @@ To receive more support and report useful news and information about your device
 
 Some KaiOS phones are not sold as KaiOS phones, and or/feature modified versions of KaiOS. One example are the phones made by Alcatel for Greatcall/Lively, which feature custom versions of KaiOS. In this case these phones were targeted towards elderly Americans with large buttons and a custom OS.
 
-- [Alcatel 4043S](/devices/Alcatel-4043s) (Greatcall Jitterbug Flip)
+- [Alcatel 4043S](/devices/tcl/alcatel-4043s) (Greatcall Jitterbug Flip)
 - [Alcatel 4053S](/devices/qualcomm-based) (Greatcall Lively Flip) (Some [attempts have been made to root it](https://groups.google.com/g/bananahackers/c/7yiTPlFDpV0))
 
 ### Unreleased KaiOS phones

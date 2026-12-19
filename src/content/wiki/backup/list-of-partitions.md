@@ -97,9 +97,9 @@ command: ]{.small}
 
 ## Know the partitions
 
-[](/backup/dump-all-partitions)We can use a simple
-command to extract all the partitions if we have*
-[](/root/temporary-root)root privileges on our
+We can use [a simple
+command](/backup/dump-all-partitions) to extract all the partitions if we have*
+[root privileges](/root/temporary-root) on our
 device. But what role do all these dumps play in the functioning of the
 system? Let's find out together:
 
@@ -122,11 +122,10 @@ system? Let's find out together:
     partition will remove KaiOS from the device without rendering it
     unbootable, and you will still be able to put the phone into
     recovery or bootloader mode to install a new ROM (*
-    [](/root/recovery-mode)if the latter have test
+    if the latter have test
     keys ).
 
--   [](/root/recovery-mode) recovery
-    [](/root/recovery-mode) : it can be considered
+-    [recovery](/guides/boot/recovery): it can be considered
     as an alternative boot partition that lets you boot the device into
     a recovery console for performing advanced recovery and maintenance
     operations on it. An entire page on this site is dedicated to it.
@@ -161,8 +160,8 @@ system? Let's find out together:
     card and wiping this partition will make you lose all that data.
 
 [*(*
-[](https://www.addictivetips.com/mobile/android-partitions-explained-boot-system-recovery-data-cache-misc/)
-*source )*]{.small}
+
+[*source*](https://www.addictivetips.com/mobile/android-partitions-explained-boot-system-recovery-data-cache-misc/) *)*]{.small}
 
 ### Unique to your phone
 

@@ -31,7 +31,7 @@ This page will explain everything you need to know about installing third-party 
 > [Related video on Youtube](https://youtu.be/IVKY-XY0Hac)
 {.is-info}
 
-The sideload is the process of transferring files between two local devices, in particular between a computer and a mobile device. On Firefox OS it was a natural property, and it can be done using [ADB](/development/adb) and [DevTools](/development/webide) also on more KaiOS devices ([source](https://developer.kaiostech.com/getting-started/env-setup/os-env-setup)). The [installation of OmniSD](/install-omnisd/official-jailbreak) is a classic example.
+The sideload is the process of transferring files between two local devices, in particular between a computer and a mobile device. On Firefox OS it was a natural property, and it can be done using [ADB](/development/adb-and-fastboot) and [DevTools](/development/webide) also on more KaiOS devices ([source](https://developer.kaiostech.com/getting-started/env-setup/os-env-setup)). The [installation of OmniSD](/install-omnisd/official-jailbreak) is a classic example.
 
 Many devices can sideload third-party apps, but other devices require special patches ([check the list](/devices)). Let's start by seeing how to sideload naturally, before moving on to jailbreak.
 
@@ -40,7 +40,7 @@ Many devices can sideload third-party apps, but other devices require special pa
 1.  [Debug mode](/development/debug-mode), your [device](/devices) must be able to do
 this. Normally it is sufficient to dial the debug code `*#*#33284#*#*`(on Qualcomm), or in addition `*#*#0574#*#*` (on Spreadtrum) to enable the USB debugging.
     
-2. [ADB](/development/adb), a versatile command-line tool that allows you to communicate with a KaiOS device(or an Android one).
+2. [ADB](/development/adb-and-fastboot), a versatile command-line tool that allows you to communicate with a KaiOS device(or an Android one).
     
 3. [WebIDE](/development/webide), the most common and complete of development tools. Choose an old version of Firefox (59 or earlier), Pale Moon (28.6.1 or earlier), Waterfox Classic, or use the official KaiOS emulator (KaiOSRT). Alternatively to WebIDE you can use other command line development tools like [Gdeploy](https://gitlab.com/suborg/gdeploy) which uses NodeJS, or [XPCshell](https://github.com/jkelol111/make-kaios-install), an XPConnect-enabled JavaScript Shell that lets you run JavaScript code. If you also want to take screenshots from your device through command line see [kaiscr.py](/development/screen-mirroring).
     
@@ -66,7 +66,7 @@ The official jailbreak method differs from the normal sideload only in the fact 
 
  - **Jailbreak** is a process that enables the development menu and allows installing third-party apps.
     
- - **Rooting** is a process that allows root-level of [ADB](/development/adb) console access (for more info visit the [Root](/root)" section).
+ - **Rooting** is a process that allows root-level of [ADB](/development/adb-and-fastboot) console access (for more info visit the [Root](/root)" section).
 
 ### Privileged mode
 
@@ -81,7 +81,7 @@ This mode still allows you to obtain updates, and can be removed simply by perfo
 
 ### Developer menu
 
-The "Developer" menu allows you to [debug on a device](/development/debug-mode), in addition to accessing [ADB](/development/adb) and [DevTools](/development/webide), as well as various other utilities that can be consulted [here](https://developer.mozilla.org/en-US/docs/Archive/B2GOS/Debugging/Developersettings). It is hidden inside the "Settings" app, and is visible only when the device is in "privileged mode".
+The "Developer" menu allows you to [debug on a device](/development/debug-mode), in addition to accessing [ADB](/development/adb-and-fastboot) and [DevTools](/development/webide), as well as various other utilities that can be consulted [here](https://developer.mozilla.org/en-US/docs/Archive/B2GOS/Debugging/Developersettings). It is hidden inside the "Settings" app, and is visible only when the device is in "privileged mode".
 
 ### How jailbreak works on KaiOS (diagram)
 
@@ -128,7 +128,7 @@ As for usage, it's very simple for most KaiOS phones:
     
 2. Enable first ADB, then "ADB & DevTools" in the Debugger menu item. Check that the bug icon appears in the panel;
 
-3. Ensure that [ADB](/development/adb) and [WebIDE](/development/webide) connection works, connect via WebIDE or gdeploy and install [Wallace Toolbox version 0.0.5 or higher](/install-omnisd/cache-injection) or [OmniSD](/install-omnisd/official-jailbreak);
+3. Ensure that [ADB](/development/adb-and-fastboot) and [WebIDE](/development/webide) connection works, connect via WebIDE or gdeploy and install [Wallace Toolbox version 0.0.5 or higher](/install-omnisd/cache-injection) or [OmniSD](/install-omnisd/official-jailbreak);
 
 4. Using Wallace Toolbox, just select <kbd>#</kbd> key ("Enable developer menu") and reboot the phone when prompted, or perform a privileged factory reset using OmniSD;
 
@@ -146,7 +146,7 @@ OmniSD is a third-party application for KaiOS, [developed by Luxferre in August 
 
 OmniSD detects packaged applications in zip format present in the "downloads" or the "apps" folder of the sd card or the internal memory to then install them ([**jailbreak**](/install-omnisd/official-jailbreak)).
 
-Another feature of this application is the ability to get a "Privileged Factory Reset" by pressing the <kbd>#</kbd> key while the app is running. This enable the "Developer" menu within the "Settings" application on the system, allowing the user to access [ADB](/development/adb) and [DevTools](/development/webide) directly from the menu.
+Another feature of this application is the ability to get a "Privileged Factory Reset" by pressing the <kbd>#</kbd> key while the app is running. This enable the "Developer" menu within the "Settings" application on the system, allowing the user to access [ADB](/development/adb-and-fastboot) and [DevTools](/development/webide) directly from the menu.
 
 OmniSD accepts app packages in the .zip format. An archive must contain three files:
 
@@ -182,7 +182,7 @@ A safe jailbreak method consists in working exclusively on `/cache` or `/userdat
 
  - [Manual jailbreak](/install-omnisd/enable-adb-devtools), enable ADB & DevTools on the /data partition (without OmniSD)
 
-- [Manual data patch](/install-omnisd/omnisd-manual-install), put OmniSD directly on the `/data` partition.
+- [Manual data patch](/install-omnisd/manual-data-patch), put OmniSD directly on the `/data` partition.
 
 ## Extreme and unsafe jailbreak method
 
@@ -192,4 +192,4 @@ A safe jailbreak method consists in working exclusively on `/cache` or `/userdat
 Also known as [Omnijb-final.zip](/install-omnisd/extreme-jailbreak) or [Smith.zip](/install-omnisd/extreme-jailbreak) , the extreme method means stopping updates permanently. This guide is obsolete, not recommended and for educational purposes only! **Use at your own risk!**
 
 ## See also
- - [Gerda Files/PKG/GAB](gerda-filespkggab): Install OmniSD packages from the file manager.
+ - [Gerda Files/PKG/GAB](/install-omnisd/gerda-filespkggab): Install OmniSD packages from the file manager.

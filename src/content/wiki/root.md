@@ -19,5 +19,5 @@ Having root permissions on a KaiOS or Android device means being able to access 
 **Getting root privileges is not risky for the device, but the use you make of it can be!**
 
  - [Temporary root](temporary-root) (safest method): Enables you to made all the modifications you need manually on all the firmware versions using our apps.
- - [Recovery mode](recovery-mode) (safe and unsafe methods): A working recovery is needed for flash update zips and repair the system in case that your phone is brocken.
+ - [Recovery mode](/guides/boot/recovery) (safe and unsafe methods): A working recovery is needed for flash update zips and repair the system in case that your phone is brocken.
  - [Custom firmware](custom-firmware) (parmanet root method): Apply a patch to the boot partition using a root ADBD binary and change the device's default settings.

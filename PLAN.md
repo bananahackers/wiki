@@ -155,11 +155,19 @@ after the page-diff check passes.
    - Footnotes render with remark's markup (`h2.sr-only`, `.footnotes`), so the
      styling step needs CSS for `.sr-only`. Leave the `footnote-label` heading out of
      the TOC.
-7. **Links.**
-   - The plugin resolves relative links against the page's `wikijs.path`, then
-     lowercases internal links and strips `/en/`.
-   - It fails the build on a broken internal link or a missing asset.
-   - Fix the ~50 dead targets with a redirect or a rewrite.
+7. **Links.** `src/lib/links.mjs` holds the resolver, used by `src/plugins/remark-links.mjs`
+   and `pnpm check:links`.
+   - Relative links resolve as Wiki.js did: plain `x` on page `a/b` means `/a/b/x`,
+     while `./x` and `../x` resolve against the page URL as siblings.
+   - Absolute `wiki.bananahackers.net` URLs, `/en/` and `/e/en/` are stripped. Paths are
+     lowercased, and pages get a trailing slash. Assets are matched
+     case-insensitively against `public/`.
+   - Covers Markdown links, images, reference definitions and `href`/`src` in raw
+     HTML. A broken link fails the build; `pnpm check:links` reports all of them.
+   - Fixing the 59 dead targets (116 links): old and typo paths, `/docs/` and
+     legacy device slugs were rewritten. Links to pages that never existed became
+     plain text. The macOS and Sparkler pages were published, and the two
+     migration pages were deleted. Heading anchors (`#x`) are not checked yet.
 8. **Layout and style.**
    - Port the `fix4wiki` look: sidebar, breadcrumbs, header, TOC.
    - Port `bh-wiki.css` and `color-override.css`.
@@ -174,11 +182,12 @@ after the page-diff check passes.
    - `<details>` stays as it is; it is always open on Gecko 48.
    - w2d's script moves into one `is:inline` script on that page.
 9. **Assets.**
-   - Copy them to `public/` at the root.
+   - Copy them to `public/` at the root (done in step 7). The old site JS/CSS moved to
+     `wiki-export/site-assets/` as design reference.
    - Convert the referenced `.webp` to `.jpg`.
    - Do a one-off resize and recompress of images over 300 KB.
    - Relink the two webide images to the existing files.
-   - The asset check also lists files that no page references; delete those.
+   - `pnpm check:links --unused` lists files that no page references; delete those.
 10. **CI guard.** Grep `dist/` for Gecko 48 breakers: `:where(`, `:is(`,
     `:focus-visible`, `type="module"`, `display:grid`, `gap:`,
     `prefers-color-scheme`, `inset:`, `aspect-ratio`, `clamp(`.
@@ -187,7 +196,6 @@ after the page-diff check passes.
       - "How to contribute", a page converted from the Wiki.js editing guides
         (templates, `wiki-ideas`) that explains editing via GitHub PRs
       - "Source on GitHub"
-      - Announcements (`migration-progress`)
     - Add `CONTRIBUTING.md` with the page frontmatter, callout/class syntax and
       local preview steps.
     - Each page gets an "Edit this page on GitHub" link
@@ -264,6 +272,8 @@ after the page-diff check passes.
 
 ## Future (not planned yet)
 
+- Port the missing pages listed in `MISSING-PAGES.md` from their archived sources (port the
+  original text, write nothing new), then restore the links listed there.
 - Mirror or integrate the Notion devices database.
 - i18n, and merging in the Italian wiki.
 - A form-based CMS, only if contributors ask for one. It would be Decap or Sveltia

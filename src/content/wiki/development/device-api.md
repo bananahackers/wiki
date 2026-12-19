@@ -23,7 +23,7 @@ Check this [comprensible table with permissions](https://developer.mozilla.org/e
 ## Hardware and Sensors
 
  - [Geolocation](geolocation): uses a mixtue of cellular network data, GPS data, and/or Wi-Fi data to obtain your current geographic position.
- - [Device Storage](device-storage): access the file system, most notably the internal memory and SD card of the device.
+ - [Device Storage](/development/device-api/device-storage/device-storage): access the file system, most notably the internal memory and SD card of the device.
  - [Keyboard Events](keyevents): basically old `keydown` and `keyup`, with some gotchas.
 
 ## Communication APIs

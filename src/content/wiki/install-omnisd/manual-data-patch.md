@@ -133,5 +133,5 @@ app thanks to permissions.
 
 ## See also
 
- - [INSTALL OMNISD](/install-omnisd)
+ - [INSTALL OMNISD](/guides/omnisd)
  - [ENABLE ADB & DevTools](/install-omnisd/enable-adb-devtools)

@@ -3,6 +3,11 @@ import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import remarkBreaks from 'remark-breaks';
 import remarkWikijs from './src/plugins/remark-wikijs.mjs';
+import remarkLinks from './src/plugins/remark-links.mjs';
+import { fileURLToPath } from 'node:url';
+
+const contentDir = fileURLToPath(new URL('./src/content/wiki', import.meta.url));
+const publicDir = fileURLToPath(new URL('./public', import.meta.url));
 
 export default defineConfig({
   site: 'https://wiki.bananahackers.net',
@@ -22,7 +27,8 @@ export default defineConfig({
       gfm: true,
       smartypants: false,
       // Wiki.js dialect first ({.attrs}, callouts, heading ids); then single newlines -> <br>.
-      remarkPlugins: [remarkWikijs, remarkBreaks],
+      // remarkLinks rewrites internal links to canonical URLs and fails the build on broken ones.
+      remarkPlugins: [remarkWikijs, [remarkLinks, { contentDir, publicDir }], remarkBreaks],
     }),
   },
 });

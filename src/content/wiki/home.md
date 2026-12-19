@@ -46,7 +46,7 @@ Here are some links to help you get started, or you can use the navigation sideb
 
 Due to the team’s extremely limited operation, we cannot document all KaiOS devices, especially with many of KaiOS 3 devices which are only available to purchase network-locked in the United States. **We need your help!** If you have any insights or experience on a KaiOS device, or simply want to correct a typo because we’re not English natives, we encourage you to help shape the future of the Wiki.
 
-To contribute to the Wiki, [create an account](/login), then send us a message with your display name on the Wiki and whether you log in from Discord, GitHub, GitHub or locally to `bananahackers(at)ducmbui(dot)com` or in the #wiki-discussion channel of [r/KaiOS Discord server](https://discord.gg/rQ93zEu). A Wiki maintainer will verify and grant you the Contributor role.
+To contribute to the Wiki, [create an account](https://github.com/bananahackers/wiki/), then send us a message with your display name on the Wiki and whether you log in from Discord, GitHub, GitHub or locally to `bananahackers(at)ducmbui(dot)com` or in the #wiki-discussion channel of [r/KaiOS Discord server](https://discord.gg/rQ93zEu). A Wiki maintainer will verify and grant you the Contributor role.
 
 We might even choose to feature your page on the main bananahackers.net site!
 

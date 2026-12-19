@@ -35,7 +35,7 @@ To perform the Jailbreak, as for the installation of any other application, you 
 
 1. That your [device](/devices) must be able to get the [Debug mode](/development/debug-mode), normally it's enough to dial one or two codes.
 
-2. [ADB (Android Debug Bridge)](/development/adb) a versatile command-line tool for Android and KaiOS.
+2. [ADB (Android Debug Bridge)](/development/adb-and-fastboot) a versatile command-line tool for Android and KaiOS.
 
 3. [WebIDE](/development/webide), choose between Firefox 59 (or earlier), Pale Moon 28.6.1 (or earlier) and KAIOSRT. Alternatively you can use other command line development tools like [Gdeploy](https://gitlab.com/suborg/gdeploy) which uses NodeJS or [XPCshell](https://github.com/jkelol111/make-kaios-install).
 
@@ -84,5 +84,5 @@ Other than that, the application structure in `application.zip` must match the g
 More details on app development and related sources in the dedicated guide:
 
  - [Your app for OmniSD](/development/your-first-app)
- - [INSTALL OMNISD](/install-omnisd)
+ - [INSTALL OMNISD](/guides/omnisd)
  - [TEMPORARY ROOT](/root/temporary-root)

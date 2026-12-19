@@ -17,15 +17,15 @@ title: Natural Sideload
 ---
 ## Install apps normally using ADB and DevTools
 ### Requirements for the installation of any appliaction on KaiOS
-1. [Debug mode](/docs/development/debug-mode), your [device](/docs/devices/)
+1. [Debug mode](/development/debug-mode), your [device](/devices)
  must be able to do this. Normally it is sufficient to dial the debug code 
  `*#*#33284#*#*`, while on some devices (in addition) it is to open a menu using 
 the code `*#*#0574#*#*` and from there enable the USB
  debugging.
-2. [ADB (Android Debug Bridge)](/docs/development/adb), a versatile command-line
+2. [ADB (Android Debug Bridge)](/development/adb-and-fastboot), a versatile command-line
 tool that allows you to communicate with a device and that facilitates a variety
 of device actions.
-3. [WebIDE](/docs/development/webide), the most common and complete of development
+3. [WebIDE](/development/webide), the most common and complete of development
  tools. Choose an old version of Firefox (59 or earlier) or Pale Moon 
  (28.6.1 or earlier), or use the official Kaios emulator (KaiOSRT). 
 Alternatively you can use other command line development tools
@@ -55,9 +55,9 @@ components of the device, such as the "Developer" menu in the "Settings" app,
 you can also debug on the pre-installed applications and access the 
 "Device Preferences" from WebIDE.
 
-![WebIDE normal mode](/images/webide_normal_mode.png)
-![WebIDE privileged mode](/images/webide_privileged_mode.png)
+![WebIDE normal mode](/webide-in-normal-mode.png)
+![WebIDE privileged mode](/webide-in-privileged-mode.png)
 
 This mode still allows you to obtain updates, and can be removed simply by 
 performing a normal factory reset from the Settings app or from Recovery mode. 
-See more about the [official Jailbreak](/docs/install-omnisd/official-jailbreak).
+See more about the [official Jailbreak](/install-omnisd/official-jailbreak).

@@ -140,7 +140,7 @@ In this part of the guide we will follow two steps, everything depends on whethe
 ### Temporary replacement
 
 1. Use your custom recovery (if you have a Nokia 8110 4G you can
-   check the dumps [here](/devices/nokia-8110-4g));
+   check the dumps [here](/devices/nokia/nokia-argon));
 
 2. Rename the file as **recovery.img** to simplify the
    operation;

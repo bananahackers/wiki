@@ -18,7 +18,7 @@ wikijs:
 
   *To boot from ADB:* `adb reboot recovery`
 
-- [Fastboot mode](/guides/boot/fastboot)
+- Fastboot mode
 
   TBD
 

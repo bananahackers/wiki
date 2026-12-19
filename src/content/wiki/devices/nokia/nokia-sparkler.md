@@ -1,6 +1,6 @@
 ---
 title: Nokia 8000 4G (nokia-sparkler)
-published: false
+published: true
 date: "2025-08-30T17:15:38.572Z"
 dateCreated: "2025-08-30T12:48:14.739Z"
 authors:

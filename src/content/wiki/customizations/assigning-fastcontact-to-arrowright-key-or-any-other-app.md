@@ -24,7 +24,7 @@ wikijs:
 The stock Contact app in KaiOS pre-3.0 is very laggy and slow. Luxferre has written a nice replacement named FastContact which [Farooq has written a small blog post about it](https://blog.bananahackers.net/farooqkz/fastcontact-a-great-replacement-for-the-stock-kaios-contacts-app-by-luxferre).
 
 ## Summary
-In many phones, including [Nokia 800 Tough](/devices/nokia-800-tough), right arrow key opens the stock Contacts app. You can modify this behavior by modifying `launcher.gaiamobile.org` app. The app is in `/system` partition but you can get it from there, modify it and put it in `/data/local/webapps` and after modifying `/data/local/webapps/webapp.json` the Launcher app will get loaded from `/data` instead of `/system`. This way you won't lose OTA updates.
+In many phones, including [Nokia 800 Tough](/devices/nokia/nokia-coconut), right arrow key opens the stock Contacts app. You can modify this behavior by modifying `launcher.gaiamobile.org` app. The app is in `/system` partition but you can get it from there, modify it and put it in `/data/local/webapps` and after modifying `/data/local/webapps/webapp.json` the Launcher app will get loaded from `/data` instead of `/system`. This way you won't lose OTA updates.
 
 ## Steps
 

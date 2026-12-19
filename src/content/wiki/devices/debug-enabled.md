@@ -26,7 +26,7 @@ Mediatek-based models also have their own easy way to [enable USB debugging and 
 {.is-info}
 
 
-On these Devices you can run any jailbreak guide: [All Jailbreak Methods](/install-omnisd)
+On these Devices you can run any jailbreak guide: [All Jailbreak Methods](/guides/omnisd)
 
 
 ## Qualcomm-based KaiOS Devices
@@ -35,11 +35,11 @@ On Qualcomm-based KaiOS phones just dial the debug code <kbd>* # * #33284# * # *
 
 As we have already mentioned above, of these devices, only the various Nokia manufactured by HMD follow this rule. Indeed, all Qualcomm-based devices sold exclusively in the US (Alcatel OT-4044x, Alcatel A405DL, the new Alcatel 4052x and Doro 7050) or Europe (CAT B35, Doro 7060, Maxcom MK241) by default do not have debug mode, and such models will not be listed here, but in the category of the locked devices.
 
-The whole website revolves around Nokia 8110 4G so choose your test without problems. Find out more on dedicated page: [nokia-8110-4g](/devices/nokia-8110-4g)
+The whole website revolves around Nokia 8110 4G so choose your test without problems. Find out more on dedicated page: [nokia-8110-4g](/devices/nokia/nokia-argon)
 
 These two very first models of KaiOS devices sold in the United States (For example: Alcatel OT-40440 and OT-4044T) are an exception among other Qualcomm-based devices, as they were the first to be tested on the market. Any other device sold in the US would later be "locked for debugging". There are many other models in this series, of which the manufacturers have already taken steps to disable the Developer options.
 
-Find out more about Alcatel OT-4044x on the dedicated page: [Alcatel OT-4044](/devices/alcatel-4044)
+Find out more about Alcatel OT-4044x on the dedicated page: [Alcatel OT-4044](/devices/tcl/alcatel-4044)
 
 Other debug-unlocked Qualcomm phones [Qualcomm-based](/devices/qualcomm-based)
 

@@ -23,5 +23,5 @@ There are also alternative methods to choose from.
 - [ADB and WebIDE](/development/webide)
 - [gdeploy](/sideloading/gdeploy)
 - [Injecting via recovery mode](/sideloading/recovery-inject)
-- [OmniSD (deprecated)](/sideloading/omnisd)
+- [OmniSD (deprecated)](/guides/omnisd)
 {.links-list}

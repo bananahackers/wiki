@@ -15,7 +15,7 @@ wikijs:
 
 Starting with firmware version 16 for Nokia 8110 4G, offline versions of apps are available that allow you to manipulate the device using a shell from your PC.
 
-These apps can easily be installed using [WebIDE](/development/webide) or [OmniSD](/install-omnisd). Like any app for KaiOS them are written in JavaScript, HTML and CSS.
+These apps can easily be installed using [WebIDE](/development/webide) or [OmniSD](/guides/omnisd). Like any app for KaiOS them are written in JavaScript, HTML and CSS.
 
 All the applications in our resources will be listed in chronological order, starting from the least powerful (Telnetd) to the most complete (Wallace Toolbox).
 

@@ -107,5 +107,5 @@ This method (also known as "Smith method", see Youtube above) is not recommended
 In fact, for Jio Phone users it's often necessary to downgrade the firmware and voluntarily block updates, in order to have all the services that Jio notoriously does not want to guarantee to its users (extra applications, hotspot activation or SIM unlocking in favor of other operators through apps with root privileges).
 
 ## See also
- - [Custom recovery](/root/recovery-mode)
+ - [Custom recovery](/guides/boot/recovery)
  - [Backup](/backup/)

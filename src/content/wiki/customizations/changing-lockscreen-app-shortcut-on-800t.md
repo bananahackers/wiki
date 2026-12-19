@@ -19,7 +19,7 @@ wikijs:
   path: Customizations/changing-lockscreen-app-shortcut-on-800t
 ---
 
-On [Nokia 800 Tough](/devices/nokia-800-tough) while on lockscreen and when you want to enter your passcode, you can use `SoftLeft` and `SoftRight` keys to open apps without having to unlock the phone. By default you can open these two apps: Camera and Emergency Call. Note that Camera is launched in safe mode which the Camera app supports.
+On [Nokia 800 Tough](/devices/nokia/nokia-coconut) while on lockscreen and when you want to enter your passcode, you can use `SoftLeft` and `SoftRight` keys to open apps without having to unlock the phone. By default you can open these two apps: Camera and Emergency Call. Note that Camera is launched in safe mode which the Camera app supports.
 
 You can replace these two apps with the Calculator or the Settings app with trivial changes:
 

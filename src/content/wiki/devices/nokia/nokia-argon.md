@@ -52,7 +52,7 @@ The other problems which has been seen in this device are the device being hot w
 [^1]: See [1](https://groups.google.com/g/bananahackers/c/V0H_nnQ1vA0/m/h2uGTpCfBQAJ) and [2](https://groups.google.com/g/bananahackers/c/2JHZeBLsyW4/m/ZGbMjEs0BAAJ).
 
 <!-- ### Recovery mode
-Nokia 8110 has a recovery mode. Recovery menu can be accessed either with `adb reboot recovery` command or by turning the phone on keeping Up button pressed until the menu appears. It allows you to install patches from both sideload interface and SD card with the right patch, view boot and kernel logs and wipe data and cache partitions. Learn more about custom recovery: [Recovery Mode](/root/recovery-mode)
+Nokia 8110 has a recovery mode. Recovery menu can be accessed either with `adb reboot recovery` command or by turning the phone on keeping Up button pressed until the menu appears. It allows you to install patches from both sideload interface and SD card with the right patch, view boot and kernel logs and wipe data and cache partitions. Learn more about custom recovery: [Recovery Mode](/guides/boot/recovery)
 
 ### EDL MODE
 EDL mode, on the other hand, is a Qualcomm-specific "emergency download" mode that can be only entered with the "adb reboot edl" command. When you reboot into it, you'll see nothing but black screen, but it's normal. It's designed to be operable only with proprietary Qualcomm tools. To exit this mode, the easiest way is to plug the battery out of the phone and to put it back, and then turn the phone on normally. Press D-pad Up and Down simultaneously and power the phone on.
@@ -113,7 +113,7 @@ This is the Construct. It's our loading program. We can load anything we need:
 
 -   [Restore Everything](/backup/repair-everything)
 -   [Temporary Root](/root/temporary-root)
--   [Recovery Mode](/root/recovery-mode)
+-   [Recovery Mode](/guides/boot/recovery)
 
 The original Nokia 8110 in "The Matrix" Movie, 1998:  
 [Video on Youtube](https://www.youtube-nocookie.com/embed/Lweuy1X9Tcg)
@@ -135,7 +135,7 @@ However, the fundamental features that made the Nokia 8110 4G the true protagoni
 
 Since the partitions are interchangeable from one device to another, it is possible to convert the Indian variant into a global one with the official KaiStore fully functional and KaiOS updated to the latest version available. Find out how to do it by reading the dedicated guide:
 
--   [Install v17(KaiOS 2.5.1 on Indian Nokia 8110 4G)](/customizations/de-jioize-8110)
+-   Install v17(KaiOS 2.5.1 on Indian Nokia 8110 4G)
 
 The whole website revolves around the 8110 4G and then around all the other Nokia phones, which are the best KaiOS devices ... so choose your tests without any problem! To learn more, visit the dedicated pages.
 

@@ -19,7 +19,7 @@ wikijs:
 > This guide was originally published at [https://tangela.rocks](https://tangela.rocks/files/kaios/editing-the-home-carousel/)
 {.is-info}
 
-This guide assumes you have your phone [rooted](/root)  and also you have [ADB](/development/adb) access to your device. For that you should enable [Debug mode](/development/debug-mode) on your phone.
+This guide assumes you have your phone [rooted](/root)  and also you have [ADB](/development/adb-and-fastboot) access to your device. For that you should enable [Debug mode](/development/debug-mode) on your phone.
 
 ## Proceedings
 Once you're at a shell with root ADB access, you need to pull two files from the filesystem: the homescreen app package and the `webapps` list. This can be done with in this way:
@@ -67,7 +67,7 @@ Open that, and it's pretty intimidating! Use Ctrl/Cmd+F to find the following st
 
 ![A screenshot of the launcher's listing of app manifests](/launcher_manifests_listing.png)
 
-This section is where the apps are listed, and the part we need is the part between the double square brackets. (`[[` and `]]`) You can edit this manually, by editing the manifest URLs to match the ones you noted down earlier. Alternatively, I wrote a [small JavaScript page](/kaios-homescreen-generator.html) to make the edit for you.
+This section is where the apps are listed, and the part we need is the part between the double square brackets. (`[[` and `]]`) You can edit this manually, by editing the manifest URLs to match the ones you noted down earlier. Alternatively, I wrote a small JavaScript page to make the edit for you.
 
 Once this edit is made, you need to re-zip the files that make up the launcher. I used 7-Zip to add all of the base directory to a zip archive.
 
