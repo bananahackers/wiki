@@ -111,8 +111,6 @@ Although the BananaHackers team follows best practice guidelines to ensure our s
 
 We welcome your feedback to help improve the accesibility of this site. If you have experienced any difficulties while navigating BananaHackers Wiki, please reach out to us at `bananahackers(at)ducmbui(dot)com` or by posting a message in the #wiki-discussion channel on [our Discord server](https://discord.gg/rQ93zEu).
 
-For issues specifically related to the page structure or Wiki.js itself, please submit a bug report to [the Wiki.js GitHub repository](https://github.com/requarks/wiki/discussions).
-
 > Our main site, [bananahackers.net](https://bananahackers.net), mirrors some content from the Wiki and will be based on the Just the Docs Jekyll template, which aims to be compliant with the Web Content Accessibility Guidelines (WCAG) 2.2 published by the World Wide Web Consortium (W3C).
 {.is-info}
 
