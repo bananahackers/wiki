@@ -59,7 +59,7 @@ EDL mode, on the other hand, is a Qualcomm-specific "emergency download" mode th
 
 A firehose can be downloaded here: [HWID 0x000940e100420050](http://edl.bananahackers.net/loaders/0x000940e100420050.mbn)
 
-Learn More about EDL tools: [Guide](/development/edl)
+Learn More about EDL tools: [Guide](/guides/boot/edl)
 
 ### Fastboot mode
 

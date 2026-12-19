@@ -57,7 +57,7 @@ python3 edl.py -loader your-firehose-x0000b.mbn -e userdata
 python3 edl.py -loader your-firehose-x0000b.mbn -w userdata userdata.img
 ```
 
-Learn more: [EDL](/development/edl)
+Learn more: [EDL](/guides/boot/edl)
 
 ## Requirements
 
@@ -109,7 +109,7 @@ working with the right permissions... even if some updates preventing the app to
 
 ## Re-flash the data partition
 
-Our custom data partition is ready to make the app sideload. Using [EDL.PY](/development/edl) and the loader for your device (for example `your-firehose-x0000b.mbn`):
+Our custom data partition is ready to make the app sideload. Using [EDL.PY](/guides/boot/edl) and the loader for your device (for example `your-firehose-x0000b.mbn`):
 
 - To erase the partition, supply the `-e [partname]` option:
 

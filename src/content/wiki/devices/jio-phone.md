@@ -70,7 +70,7 @@ Normally, along with the downloaded files, there are some tools that you can use
 
  - For Qualcomm use this multiplatform tool:
 
-[EDL TOOLS](/development/edl)
+[EDL TOOLS](/guides/boot/edl)
 
  - For Spreadtrum use this tool(for Windows):
 

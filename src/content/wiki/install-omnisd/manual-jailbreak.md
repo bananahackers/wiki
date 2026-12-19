@@ -31,7 +31,7 @@ In this guide we need to do is to enable the "developer menu" and ADB if unautho
 
 - Your PC with [ADB](/development/adb-and-fastboot) installed and configured.
 
-- A way to get your userdata.img file from your phone (for example using [EDL.PY](/development/edl) and the correct [firehose](http://edl.bananahackers.net/) for your device).
+- A way to get your userdata.img file from your phone (for example using [EDL.PY](/guides/boot/edl) and the correct [firehose](http://edl.bananahackers.net/) for your device).
 
 - An Hex editor, like [wxHexEditor](https://www.wxhexeditor.org/), to read and manage the `usedata.img` file.
 
@@ -68,7 +68,7 @@ python3 edl.py -loader your-firehose-x0000b.mbn -e userdata
 python3 edl.py -loader your-firehose-x0000b.mbn -w userdata userdata.img
 ```
 
-Related: [EDL](/development/edl)
+Related: [EDL](/guides/boot/edl)
 
 ### Enable the developer menu
 
@@ -125,7 +125,7 @@ Now your custom `userdata.img` file is ready to be flashed. This method is the s
 
 ### Re-flash the data partition
 
-Our custom data partition is ready to make the app sideload. Using [EDL.PY](/development/edl)  and the loader for your device (for example your-firehose-x0000b.mbn):
+Our custom data partition is ready to make the app sideload. Using [EDL.PY](/guides/boot/edl)  and the loader for your device (for example your-firehose-x0000b.mbn):
 
 - To erase the partition, supply the -e [partname] option:
 

@@ -61,7 +61,7 @@ Other debug-enabled qualcomm phones [Debug-Enabled](/devices/debug-enabled)
 ## Jailbreak and root on debug-locked phones
 
 
-1. Learn more about the EDL tool and commands to the dump of the userdata partition, the following guide has been written taking CAT B35 as an example: [EDL tool](/development/edl)
+1. Learn more about the EDL tool and commands to the dump of the userdata partition, the following guide has been written taking CAT B35 as an example: [EDL tool](/guides/boot/edl)
  
 2. ADB and Dev Tools using this guide: [Enable ADB & DevTools](https://sites.google.com/view/bananahackers/install-omnisd/enable-adb-devtools)
 

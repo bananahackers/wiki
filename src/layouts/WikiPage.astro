@@ -5,8 +5,10 @@ interface Props {
   description?: string;
   authors?: string[];
   date?: Date;
+  /** For the 404 page: no canonical URL, not indexed. */
+  noindex?: boolean;
 }
-const { title, description, authors = [], date } = Astro.props;
+const { title, description, authors = [], date, noindex = false } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -15,7 +17,7 @@ const { title, description, authors = [], date } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} | BananaHackers Wiki</title>
     {description && <meta name="description" content={description} />}
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
   </head>
   <body>
     <main>

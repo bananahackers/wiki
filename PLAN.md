@@ -80,21 +80,32 @@ after the page-diff check passes.
 1. **Redirects without server rules.** The site is hosted on GitHub Pages, or `dist/`
    is uploaded to a plain SSH host. GitHub Pages has no redirect rules and matches
    paths case-sensitively, so everything is done statically:
-   - Astro's `redirects` config, built inline in `astro.config.mjs`, emits
-     meta-refresh stubs with `rel=canonical` for:
-     - `/en/[...slug]` → `/[...slug]` (one dynamic entry; verify this on the pinned
-       Astro version)
-     - each original mixed-case `wikijs.path`
-     - the legacy device map, re-targeted by hand: old slugs →
-       `/devices/nokia/nokia-<name>`, and `nokia-2760-flip` → `nokia-weeknd`.
-       Decide what `sparkler` points to while its page is unpublished.
-     - the moved-page stubs
-   - Mixed-case stubs collide with the lowercase pages on case-insensitive
-     filesystems (macOS, Windows). They are only emitted in CI on Linux, and
-     CONTRIBUTING.md says so.
-   - `404.html` runs a tiny ES5 script as a fallback. It lowercases the path, strips
-     any 2-letter locale prefix and trailing slash, looks the result up in a
-     generated path list and redirects; otherwise it shows the 404 page.
+   - `src/lib/redirects.mjs` builds Astro's `redirects` config. Astro emits a
+     meta-refresh stub with `rel=canonical` for each of these:
+     - `/en/<page>` → `/<page>/`, one explicit entry per page. A dynamic
+       `/en/[...slug]` would drop the trailing slash and cost an extra hop.
+     - each original mixed-case `wikijs.path`, e.g. `/Customizations/...`
+     - the legacy device map from `redirect-legacy-page.js`, re-targeted to
+       `/devices/nokia/nokia-<name>`. Its old wrong targets (`/devices/nokia/argon`
+       etc.) are sources too, and `nokia-2760-flip` goes to `nokia-weeknd`.
+     - moved, renamed and deleted pages, plus old slugs that Wiki.js index pages and
+       other sites linked to (`MOVED` in redirects.mjs), e.g. `/development/edl` (stub
+       page deleted), `/install-omnisd`, `/root/recovery-mode`, `/development/adb`,
+       `/guides/new-page` and `/home`
+   - Stubs are rendered by `src/pages/3xx.astro` (Astro `experimental.redirectPage`).
+     An inline ES5 `location.replace` keeps `?query` and `#anchor`, and the meta
+     refresh is the no-JS fallback. Astro also emits a stray `/3xx.html`, which sends
+     visitors home.
+   - The build fails if a redirect would shadow a page or point at a missing one.
+   - Mixed-case stubs would overwrite the lowercase pages on case-insensitive disks
+     (macOS, Windows), so they are only emitted when the disk is case-sensitive.
+     CONTRIBUTING.md should mention this. The deploy target must be case-sensitive too:
+     GitHub Pages is, but check the SSH host.
+   - `404.html` runs a tiny ES5 script (`fallbackScript`) as a fallback. It
+     lowercases the path, strips `/index.html`, the trailing slash, the Wiki.js `/e/`,
+     `/h/` and `/s/` prefixes and a 2-letter locale prefix (only when a path follows), looks the result up in a generated table and
+     redirects; otherwise it shows the 404 page. Tested in
+     `src/lib/redirects.test.mjs`.
    - The SSH host needs `error_page 404 /404.html` (nginx) or `ErrorDocument`
      (Apache). Otherwise the same `dist/` works on both hosts.
 2. **Scaffold.**

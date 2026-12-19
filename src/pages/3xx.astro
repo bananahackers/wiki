@@ -1,0 +1,29 @@
+---
+// Rendered by Astro for every redirect in a static build (experimental.redirectPage).
+// The script keeps ?query and #anchor of old links (the meta refresh would drop them);
+// the meta refresh is the no-JS fallback. Plain ES5 for KaiOS 2.5 (Gecko 48).
+import { redirectScript } from '../lib/redirects.mjs';
+
+interface Props {
+  from: string;
+  to: string;
+  delay: number;
+}
+// Astro also builds this file once as a plain /3xx page without props; send that one home.
+const { to = '/', delay = 0 } = Astro.props;
+const canonical = new URL(to, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting to {to}</title>
+    <script is:inline set:html={redirectScript(to)} />
+    <meta http-equiv="refresh" content={`${delay};url=${to}`} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={canonical} />
+  </head>
+  <body>
+    <p>This page has moved: <a href={to}>{to}</a></p>
+  </body>
+</html>

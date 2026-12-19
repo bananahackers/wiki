@@ -94,7 +94,7 @@ KaiOS 1: Gecko 36, KaiOS 2.5: Gecko 48.0a1, KaiOS 3: Gecko 84, KaiOS 4: Gecko 12
 ## Other useful tools
 
  - [Screen mirroring](screen-mirroring): Scripts to take screenshot and mirror the screen of your KaiOS(or FFOS) device.
- - [EDL tools](edl): Firehose/Sahara client fork for MSM890x development.
+ - [EDL tools](/guides/boot/edl): Firehose/Sahara client fork for MSM890x development.
  - [SP Flash Tool](https://www.evagabond.me/2018/01/install-use-sp-flash-tool-linux-ubuntu.html): Use SP Flash Tool in Linux/Ubuntu systems.
 
 ### Other development tools
