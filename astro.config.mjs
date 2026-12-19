@@ -28,6 +28,8 @@ export default defineConfig({
     build: { cssTarget: 'firefox48' },
   },
   markdown: {
+    // Light by default; html.dark switches to the dark colours via CSS variables (src/styles/wiki.css).
+    shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' } },
     // Sätteri (Astro's default) has no remark plugins; the Wiki.js quirks need remark.
     processor: unified({
       gfm: true,

@@ -95,3 +95,11 @@ test('long whitespace runs do not blow up', () => {
   render(`text {${' '.repeat(50000)}x`);
   assert.ok(performance.now() - start < 500);
 });
+
+test('pages with # sections get their headings shifted below the layout h1', () => {
+  const out = render('# Specs\n## Detail\n###### Deep');
+  assert.match(out, /<h2 id="specs">Specs<\/h2>/);
+  assert.match(out, /<h3 id="detail">Detail<\/h3>/);
+  assert.match(out, /<h6 id="deep">Deep<\/h6>/);
+  assert.match(render('## Only h2'), /<h2 id="only-h2">/); // unchanged without an h1
+});

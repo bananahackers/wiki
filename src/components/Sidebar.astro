@@ -1,0 +1,34 @@
+---
+// Site navigation. Always visible on wide screens; on small screens it is hidden until the
+// "Menu" link targets it (#site-nav, CSS :target), so it works without JS and with the D-pad.
+import { nav } from '../data/nav.mjs';
+
+interface Props {
+  current: string; // canonical URL of the current page
+}
+const { current } = Astro.props;
+---
+<nav id="site-nav" class="site-nav" aria-label="Wiki navigation">
+  <ul class="nav-list">
+    {nav.map((item) =>
+      item.kind === 'header' ? (
+        <li class="nav-header">{item.label}</li>
+      ) : item.kind === 'divider' ? (
+        <li class="nav-divider" role="separator"></li>
+      ) : (
+        <li>
+          <a
+            class:list={['nav-link', { current: item.href === current, external: item.newTab }]}
+            href={item.href}
+            aria-current={item.href === current ? 'page' : undefined}
+            target={item.newTab ? '_blank' : undefined}
+            rel={item.external ? 'noopener' : undefined}
+            lang={item.lang}
+          >{item.label}</a>
+        </li>
+      ),
+    )}
+  </ul>
+  {/* Opening and closing the menu add history entries (Back reopens it once); accepted for no-JS. */}
+  <a class="nav-close" href="#top">Close menu</a>
+</nav>

@@ -155,6 +155,19 @@ export default function remarkWikijs() {
     visit(tree, 'code', (node) => {
       if (node.lang) node.lang = node.lang.toLowerCase();
     });
+
+    // 5. The layout renders the page title as the only <h1>. Many Wiki.js pages use `#` for their
+    //    sections, so if a page has any h1, shift all its headings down one level (max h6).
+    //    Ids were assigned above and do not change.
+    let hasH1 = false;
+    visit(tree, 'heading', (node) => {
+      if (node.depth === 1) hasH1 = true;
+    });
+    if (hasH1) {
+      visit(tree, 'heading', (node) => {
+        node.depth = Math.min(node.depth + 1, 6);
+      });
+    }
   };
 }
 

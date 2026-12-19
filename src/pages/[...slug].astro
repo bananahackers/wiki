@@ -1,16 +1,32 @@
 ---
 import { getCollection, render } from 'astro:content';
 import WikiPage from '../layouts/WikiPage.astro';
+import { nav } from '../data/nav.mjs';
 
 export async function getStaticPaths() {
   const pages = await getCollection('wiki', ({ data }) => data.published);
+  const titles = new Map(pages.map((p) => [p.id, p.data.title]));
+  // Every internal sidebar link must be a published page.
+  for (const item of nav) {
+    if (item.kind !== 'link' || item.external) continue;
+    const id = item.href.replace(/#.*$/, '').replace(/^\/|\/$/g, '') || 'home';
+    if (!titles.has(id)) throw new Error(`[nav] "${item.label}" links to ${item.href}, which is not a published page`);
+  }
   // The Wiki.js home page is served at the site root.
-  return pages.map((page) => ({ params: { slug: page.id === 'home' ? undefined : page.id }, props: { page } }));
+  return pages.map((page) => ({ params: { slug: page.id === 'home' ? undefined : page.id }, props: { page, titles } }));
 }
 
-const { page } = Astro.props;
-const { Content } = await render(page);
+const { page, titles } = Astro.props;
+const { Content, headings } = await render(page);
 ---
-<WikiPage title={page.data.title} description={page.data.description} authors={page.data.authors} date={page.data.date}>
+<WikiPage
+  title={page.data.title}
+  description={page.data.description}
+  authors={page.data.authors}
+  date={page.data.date}
+  id={page.id}
+  titles={titles}
+  headings={headings}
+>
   <Content />
 </WikiPage>

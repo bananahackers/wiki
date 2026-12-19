@@ -156,10 +156,14 @@ after the page-diff check passes.
        id, class and target; anything else, e.g. `onerror` or `style`, is dropped with
        a build warning.
      - Unit tests: `pnpm test` (src/plugins/remark-wikijs.test.mjs).
+   - Astro caches rendered Markdown and does not notice plugin changes. After editing a
+     remark plugin, build with `pnpm build --force` (CI always builds fresh).
      - Pass unknown classes through as plain classes.
      - Support ids, multiple classes and key=value attrs: `{#id}`,
        `{.text-center .mt-0}`, `{.align-center width="33.4%"}`, `{.object-cover
        width="100%" height="200"}`. All of these are used by the converted pages.
+   - Pages that use `#` for sections get all headings shifted one level down, so the
+     layout title stays the only `<h1>` (ids are unchanged).
    - Heading ids reproduce the Wiki.js algorithm (uslug, `h-` for a leading digit,
      numbered duplicates), and an explicit `{#id}` wins. 586 of 587 ids in the export
      match; the one miss is the duplicate title removed from guides/test.
@@ -179,16 +183,23 @@ after the page-diff check passes.
      legacy device slugs were rewritten. Links to pages that never existed became
      plain text. The macOS and Sparkler pages were published, and the two
      migration pages were deleted. Heading anchors (`#x`) are not checked yet.
-8. **Layout and style.**
-   - Port the `fix4wiki` look: sidebar, breadcrumbs, header, TOC.
-   - Port `bh-wiki.css` and `color-override.css`.
-   - Light and dark themes. Use a body class toggled by an inline ES5 script and
-     stored in `localStorage`, light by default. There is no `prefers-color-scheme`
-     on Gecko 48.
-   - Flexbox only: no grid and no flex `gap`.
-   - Single column at 240 px, with the nav reachable without JS and by D-pad.
-   - No webfonts; drop the 1.5 MB twemoji font.
-   - Plain `<kbd>` styled with CSS.
+8. **Layout and style.** Done: `src/layouts/WikiPage.astro`, `src/components/`
+   (Sidebar, Breadcrumbs, Toc), `src/styles/wiki.css` and `src/data/nav.mjs`, which
+   replaces navigation.json.
+   - It follows the live wiki (`bh-wiki.css`): a top bar, a fixed 256 px nav column from
+     940 px up, a title + description header and WARNING/CAUTION labels on callouts.
+     Below 940 px it uses the `fix4wiki` look: a header with a Menu link and a
+     collapsible nav.
+   - The menu opens via CSS `:target` (`#site-nav`), with no JS, and works with the
+     D-pad. Below 480 px it is a single column with only the logo in the header.
+   - Light and dark themes: an `html.dark` class set by inline ES5 scripts and stored in
+     `localStorage`, light by default. Shiki uses dual themes (`github-light`/
+     `github-dark`) switched by CSS variables.
+   - Flexbox only, system fonts (no webfonts, twemoji dropped), plain `<kbd>`. A 64 px
+     logo copy (`public/logo-64.png`) replaces the 352 KB original in the header.
+   - Each page footer has its authors, last edit date and an "Edit this page on
+     GitHub" link.
+   - Still to do:
    - YouTube becomes a thumbnail linking to the video.
    - `<details>` stays as it is; it is always open on Gecko 48.
    - w2d's script moves into one `is:inline` script on that page.
@@ -199,9 +210,11 @@ after the page-diff check passes.
    - Do a one-off resize and recompress of images over 300 KB.
    - Relink the two webide images to the existing files.
    - `pnpm check:links --unused` lists files that no page references; delete those.
-10. **CI guard.** Grep `dist/` for Gecko 48 breakers: `:where(`, `:is(`,
-    `:focus-visible`, `type="module"`, `display:grid`, `gap:`,
-    `prefers-color-scheme`, `inset:`, `aspect-ratio`, `clamp(`.
+10. **CI guard.** `pnpm check:compat` (scripts/check-compat.mjs) scans `dist/` CSS and
+    inline scripts for Gecko 48 breakers: `:where(`, `:is(`, `:has(`, `:focus-visible`,
+    grid, flex `gap`, `prefers-color-scheme`, `inset`, `aspect-ratio`,
+    `clamp/min/max()`, nesting, `@layer`, container queries, `type="module"`, and
+    non-ES5 inline JS.
 11. **Contributing.** The repo lives at https://github.com/bananahackers/wiki/.
     - Replace the restricted "Contributing to the Wiki" nav section with a public one:
       - "How to contribute", a page converted from the Wiki.js editing guides

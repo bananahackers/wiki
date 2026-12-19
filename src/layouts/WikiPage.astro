@@ -1,33 +1,72 @@
 ---
-// Minimal page shell. The fix4wiki look (sidebar, breadcrumbs, header, TOC) is ported in a later step.
+// Page shell, modelled on the live wiki: top bar with logo and menu, left navigation column on
+// wide screens, breadcrumbs, title + description header, table of contents.
+// Works without JS (KaiOS 2.5 / Gecko 48): the menu opens via :target; the only scripts are
+// tiny inline ES5 snippets for the light/dark theme switch (the button only exists with JS).
+import '../styles/wiki.css';
+import Sidebar from '../components/Sidebar.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Toc from '../components/Toc.astro';
+import { tocItems } from '../lib/toc.mjs';
+
 interface Props {
   title: string;
   description?: string;
   authors?: string[];
   date?: Date;
+  /** page id (content path); enables breadcrumbs and the GitHub edit link */
+  id?: string;
+  titles?: Map<string, string>;
+  headings?: { depth: number; slug: string; text: string }[];
   /** For the 404 page: no canonical URL, not indexed. */
   noindex?: boolean;
 }
-const { title, description, authors = [], date, noindex = false } = Astro.props;
+const { title, description, authors = [], date, id, titles = new Map(), headings = [], noindex = false } = Astro.props;
+const current = Astro.url.pathname;
+const editUrl = id && `https://github.com/bananahackers/wiki/edit/main/src/content/wiki/${id}.md`;
+const hasToc = tocItems(headings).length > 0;
+// Applied before first paint so dark mode does not flash; ES5, and survives disabled storage.
+const themeInit = `try{if(localStorage.getItem('theme')==='dark')document.documentElement.className+=' dark'}catch(e){}`;
+// Inserted by script so there is no dead control without JS.
+const themeButton = `(function(){var h=document.documentElement,b=document.createElement('button');b.type='button';b.className='site-button theme-button';b.appendChild(document.createTextNode('Theme'));b.title='Switch light/dark theme';function s(){b.setAttribute('aria-pressed',h.className.indexOf('dark')<0?'false':'true')}s();b.onclick=function(){var d=h.className.indexOf('dark')<0;h.className=d?(h.className+' dark'):h.className.replace(/\\s*dark/g,'');s();try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}};document.getElementById('site-header').appendChild(b)})();`;
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} | BananaHackers Wiki</title>
+    <title>{id === 'home' ? 'BananaHackers Wiki' : `${title} | BananaHackers Wiki`}</title>
     {description && <meta name="description" content={description} />}
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={new URL(current, Astro.site)} />}
+    <link rel="icon" href="/logo-64.png" />
+    <script is:inline set:html={themeInit} />
   </head>
-  <body>
-    <main>
-      <h1>{title}</h1>
-      {description && <p class="description">{description}</p>}
-      <slot />
-      <footer>
-        {authors.length > 0 && <p>Authors: {authors.join(', ')}</p>}
-        {date && <p>Last edited: <time datetime={date.toISOString()}>{date.toISOString().slice(0, 10)}</time></p>}
-      </footer>
-    </main>
+  <body id="top">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header id="site-header" class="site-header">
+      <a class="site-title" href="/" aria-label="BananaHackers Wiki home"><img src="/logo-64.png" alt="" width="32" height="32" /><span>BananaHackers Wiki</span></a>
+      <a class="site-button menu-button" href="#site-nav">Menu</a>
+      <script is:inline set:html={themeButton} />
+    </header>
+    <div class="site-body">
+      <Sidebar current={current} />
+      <main id="content" class="content">
+        {id && <Breadcrumbs id={id} titles={titles} />}
+        <header class="page-header">
+          <h1>{title}</h1>
+          {description && <p class="description">{description}</p>}
+          {hasToc && <p class="toc-jump"><a href="#toc">Contents</a></p>}
+        </header>
+        <Toc headings={headings} />
+        <div class="page-body">
+          <slot />
+        </div>
+        <footer class="page-footer">
+          {authors.length > 0 && <p>Authors: {authors.join(', ')}</p>}
+          {date && <p>Last edited: <time datetime={date.toISOString()}>{date.toISOString().slice(0, 10)}</time></p>}
+          {editUrl && <p><a href={editUrl}>Edit this page on GitHub</a></p>}
+        </footer>
+      </main>
+    </div>
   </body>
 </html>
