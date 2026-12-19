@@ -26,8 +26,7 @@ These are just a few variations of the same phone. Alcatel Cingular Flip 2 (OT-4
 
 A video uploaded on the BananaHackers YouTube channel: ["Best KaiOS phone in the USA for developers: Alcatel 4044x/A405DL/4052x, Doro 7050... or none?"](https://www.youtube.com/watch?v=SJv7DJ7kq84)
 
-<!-- iframes are disabled -->
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/SJv7DJ7kq84" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+[![Video on YouTube: Best KaiOS phone in the USA for developers: Alcatel 4044x/A405DL/4052x, Doro 7050... or none?](/videos/SJv7DJ7kq84.jpg){width="480" height="360"}](https://www.youtube.com/watch?v=SJv7DJ7kq84)
 
 ## EDL Mode
 Being Qualcomm-based KaiOS devices, to access EDL mode:

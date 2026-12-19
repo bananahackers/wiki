@@ -58,9 +58,15 @@ On devices with dedicated volume buttons, you can quickly toggle on/off this fea
 
 <button onclick="maxWidth">Set maxWidth</button>
 
-<pre class="is-script" style="display:none;">
+<script>
+// Runs on this page only. It was a hidden <pre class="is-script"> that the Wiki.js theme eval-ed
+// on /w2d. Keep it ES5 (KaiOS 2.5).
 document.getElementById("wadb").onclick = function wadb() {
 	var masterExt = navigator.engmodeExtension || navigator.jrdExtension || navigator.kaiosExtension;
+	if (!masterExt) {
+		window.alert("Please open the page from the device itself!");
+		return;
+	}
 	var propSet = {
 		"service.adb.tcp.port": 5555,
 		"ctl.stop": "adbd",
@@ -72,11 +78,12 @@ document.getElementById("wadb").onclick = function wadb() {
 	window.alert("ADB port has been set to 5555.");
 };
 
+// Only the buttons on this page open a Settings menu (their id is the section name).
 document.addEventListener(
 	"click",
-	(e) => {
+	function (e) {
 		var id = e.target.id;
-		if (id && id !== "wadb") openMenu(id);
+		if (e.target.tagName === "BUTTON" && id && id !== "wadb") openMenu(id);
 	},
 	true
 );
@@ -92,7 +99,7 @@ function openMenu(t) {
 		});
 		act.onerror = function (e) {
 			console.error(act, e);
-			window.alert("Error:", JSON.stringify(act), e);
+			window.alert("Error: " + ((act.error && act.error.name) || e));
 		};
 	} else if (window.WebActivity) {
 		var act = new WebActivity("configure", {
@@ -107,4 +114,4 @@ function openMenu(t) {
 		window.alert("Please open the page from the device itself!");
 	}
 }
-</pre>
+</script>

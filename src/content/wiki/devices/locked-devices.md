@@ -80,7 +80,7 @@ Now you can start a thorough search to find all possible information, such as se
 
 - The `grep` command is used to search for terms and combinations of symbols (which can be replaced with numbers and letters):
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/lNwKGCBRy-A" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+[![Video on YouTube: FIND SECRET CODES in KaiOS: Tested on Nokia 8110, Doro 7060 (devices) & Jio F50Y (ROM) \[SUBTITLES\]](/videos/lNwKGCBRy-A.jpg){width="480" height="360"}](https://www.youtube.com/watch?v=lNwKGCBRy-A)
 
 1. Now that you've downloaded the "webapps" folder, extract all the application.zip files contained in the sub-folders:
 

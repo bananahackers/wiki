@@ -116,7 +116,7 @@ Forked from the original ROM of a Nokia 8110 4G, firmware 17.00.17.01, it's fast
 
 
 "Nokia Stock OS" on Lyf JioPhone F220B by [Tech with Kaios](https://www.youtube.com/c/TechwithKaiosAS)
-<iframe width="560" height="315" src="https://www.youtube.com/embed/_fYC-09Z2eI" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+[![Video on YouTube: Nokia Kaios 2.5.1 Custom Rom On Jio Phone || Installion Video](/videos/_fYC-09Z2eI.jpg){width="480" height="360"}](https://www.youtube.com/watch?v=_fYC-09Z2eI)
 
 
 ## Custom ROMs for Spreadtrum

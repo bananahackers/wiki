@@ -93,6 +93,11 @@ iframe { max-width: 100%; border: 0; }
 /* ---------- Shiki (dual themes: light by default, dark via html.dark) ---------- */
 .astro-code { background-color: var(--bg-soft) !important; }
 html.dark .astro-code, html.dark .astro-code span { color: var(--shiki-dark) !important; }
+/* github-light/-dark comments (#6A737D) are below 4.5:1 on our code background; lift them. */
+.astro-code span[style*="color:#6A737D"] { color: #57606a !important; }
+html.dark .astro-code span[style*="--shiki-dark:#6A737D"] { color: #9da5ae !important; }
+/* YouTube embeds were replaced by thumbnail links (no third-party iframes, light on KaiOS). */
+a[href^="https://www.youtube.com/watch"] > img { display: block; border: 1px solid var(--border); border-radius: 4px; }
 
 /* ---------- skip link ---------- */
 .skip-link { position: absolute; left: -9999px; top: 0; z-index: 10; padding: .5em 1em; background: var(--bg); }

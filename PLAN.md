@@ -199,10 +199,12 @@ after the page-diff check passes.
      logo copy (`public/logo-64.png`) replaces the 352 KB original in the header.
    - Each page footer has its authors, last edit date and an "Edit this page on
      GitHub" link.
-   - Still to do:
-   - YouTube becomes a thumbnail linking to the video.
-   - `<details>` stays as it is; it is always open on Gecko 48.
-   - w2d's script moves into one `is:inline` script on that page.
+   - The 5 YouTube iframes are thumbnail links (`public/videos/<id>.jpg`, title as alt
+     text). No third-party iframes are left.
+   - `<details>` is always open on Gecko 48 (styled as a block).
+   - The w2d page: its hidden `<pre class="is-script">` is a real ES5 `<script>`, and
+     its click handler only reacts to buttons (it used to fire on any element with an id).
+   - Code comments get more contrast in both themes.
 9. **Assets.**
    - Copy them to `public/` at the root (done in step 7). The old site JS/CSS moved to
      `wiki-export/site-assets/` as design reference.
