@@ -46,7 +46,9 @@ Here are some links to help you get started, or you can use the navigation sideb
 
 Due to the team’s extremely limited operation, we cannot document all KaiOS devices, especially with many of KaiOS 3 devices which are only available to purchase network-locked in the United States. **We need your help!** If you have any insights or experience on a KaiOS device, or simply want to correct a typo because we’re not English natives, we encourage you to help shape the future of the Wiki.
 
-To contribute to the Wiki, [create an account](https://github.com/bananahackers/wiki/), then send us a message with your display name on the Wiki and whether you log in from Discord, GitHub, GitHub or locally to `bananahackers(at)ducmbui(dot)com` or in the #wiki-discussion channel of [r/KaiOS Discord server](https://discord.gg/rQ93zEu). A Wiki maintainer will verify and grant you the Contributor role.
+The Wiki lives on [GitHub](https://github.com/bananahackers/wiki/). To contribute, click **Edit this page on GitHub** at the bottom of any page; all you need is a free GitHub account. Your change becomes a pull request that a Wiki maintainer reviews before it goes live. You can also [open an issue](https://github.com/bananahackers/wiki/issues) to report a mistake or suggest a page. See [how to contribute](https://github.com/bananahackers/wiki/blob/main/CONTRIBUTING.md) for the page format and tips.
+
+Questions? Write to `bananahackers(at)ducmbui(dot)com` or ask in the #wiki-discussion channel of the [r/KaiOS Discord server](https://discord.gg/rQ93zEu).
 
 We might even choose to feature your page on the main bananahackers.net site!
 
@@ -107,36 +109,22 @@ If you’re okay with this, please send an email to `bananahackers(at)ducmbui(do
 
 ## Accessibility {#_accessibility}
 
-Although the BananaHackers team follows best practice guidelines to ensure our sites are accessible to the widest possible audience, we acknowledge that issues may arise, whether due to limitations inherent to Wiki.js — the engine powering this site — or because user-generated content may not always fully comply with accessibility standards.
+Although the BananaHackers team follows best practice guidelines to ensure our sites are accessible to the widest possible audience, we acknowledge that issues may arise, for example because user-generated content may not always fully comply with accessibility standards. The Wiki is a plain static website that works without JavaScript, including on KaiOS phones.
 
-We welcome your feedback to help improve the accesibility of this site. If you have experienced any difficulties while navigating BananaHackers Wiki, please reach out to us at `bananahackers(at)ducmbui(dot)com` or by posting a message in the #wiki-discussion channel on [our Discord server](https://discord.gg/rQ93zEu).
+We welcome your feedback to help improve the accesibility of this site. If you have experienced any difficulties while navigating BananaHackers Wiki, please reach out to us at `bananahackers(at)ducmbui(dot)com`, by posting a message in the #wiki-discussion channel on [our Discord server](https://discord.gg/rQ93zEu), or by [opening an issue on GitHub](https://github.com/bananahackers/wiki/issues).
 
 > Our main site, [bananahackers.net](https://bananahackers.net), mirrors some content from the Wiki and will be based on the Just the Docs Jekyll template, which aims to be compliant with the Web Content Accessibility Guidelines (WCAG) 2.2 published by the World Wide Web Consortium (W3C).
 {.is-info}
 
 ## Privacy {#_privacy}
 
-We use Wiki.js’ built-in analytics tools to collect aggregated visitor data, helping us track the number of visits to each page. If you choose to log in, we may also store the following information to operate the site:
+The Wiki is a static website: it has no user accounts, no analytics and no cookies.
 
-- your account credentials:
-  - an OAuth2 token if you log in via Discord, GitHub, or GitLab; or
-  - your email address and hashed password if you log in using local authentication
+- **Hosting:** the pages are served by [GitHub Pages](https://pages.github.com/). Like any web server, GitHub processes your IP address and the details of each request in order to deliver the pages; see the [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+- **Your browser:** the only thing the site stores is your choice of light or dark theme, kept in your browser's local storage. It never leaves your device.
+- **Other sites:** the Wiki loads no external fonts, scripts or embedded videos; video thumbnails are served by the Wiki itself. Some pages show images hosted elsewhere (for example on postimg.cc, GitHub, Google or Discord), which your browser loads from those sites. Following a video or any other external link takes you to that site, which has its own privacy policy.
+- **Contributions:** editing happens on GitHub. Your GitHub username and your changes become part of the public history of the Wiki's repository, under [GitHub's terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service).
 
-- your basic user information, if you choose to complete your profile:
-  - display name, location, job title;
-  - preferred time zone, date format and site theme
+JavaScript is optional: every page can be read without it; only a few tools, such as the buttons on the W2D page, need it.
 
-- your activity on the site, including but not limited to:
-  - account creation, last profile update, and last login times;
-  - your contributions, along with page creation and modification history;
-  - any files you upload through the built-in editor
-
-We currently do not use collected data for any purposes other than operating the site, and we do not share collected data with any third parties unless you explicitly consent to it, or disclosure is required by law and/or our service providers (Uberspace and Wiki.js).
-
-Additionally, Wiki.js may place cookies in your browser to store information *(not that type of cookie, though we’d love to)*. You can disable this through your browser settings if you wish, however, doing so may prevent you from using all features of the website.
-
-We use Font Awesome and Google Fonts to render fonts and symbols on the website.
-
-JavaScript is required for most features of the website to function properly.
-
-If you wish to permanently remove an uploaded file or to delete an account, please get in touch at `bananahackers(at)ducmbui(dot)com` or by sending a message in the #wiki-discussion channel on [the Discord server](https://discord.gg/rQ93zEu). BananaHackers Wiki administrators will honour your request as promptly as we can.
+If you want something you contributed removed from the Wiki, please get in touch at `bananahackers(at)ducmbui(dot)com` or by sending a message in the #wiki-discussion channel on [the Discord server](https://discord.gg/rQ93zEu). BananaHackers Wiki administrators will honour your request as promptly as we can. Note that it may remain in the public history of the repository on GitHub.

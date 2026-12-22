@@ -216,16 +216,21 @@ after the page-diff check passes.
     grid, flex `gap`, `prefers-color-scheme`, `inset`, `aspect-ratio`,
     `clamp/min/max()`, nesting, `@layer`, container queries, `type="module"`, and
     non-ES5 inline JS.
-11. **Contributing.** The repo lives at https://github.com/bananahackers/wiki/.
-    - Replace the restricted "Contributing to the Wiki" nav section with a public one:
-      - "How to contribute", a page converted from the Wiki.js editing guides
-        (templates, `wiki-ideas`) that explains editing via GitHub PRs
-      - "Source on GitHub"
-    - Add `CONTRIBUTING.md` with the page frontmatter, callout/class syntax and
-      local preview steps.
-    - Each page gets an "Edit this page on GitHub" link
-      (`https://github.com/bananahackers/wiki/edit/main/src/content/wiki/<path>.md`),
-      and its author list comes from frontmatter.
+11. **Contributing.** Done. The repo lives at https://github.com/bananahackers/wiki/.
+    - `CONTRIBUTING.md`: editing via the GitHub web editor (fork + PR), where files live,
+      frontmatter, callout and attribute syntax, links and images, the porting rule for
+      `MISSING-PAGES.md`, local commands, and the KaiOS constraints.
+    - The nav has a public "Contributing to the Wiki" section (How to contribute → home
+      section, Source on GitHub). There is no separate wiki page: the old guides for
+      editors were only callout templates and an idea list.
+    - Home: the Contributing, Accessibility and Privacy sections are rewritten for the
+      static GitHub-hosted site (no accounts, analytics or cookies; theme in localStorage).
+      The maintainers have to confirm the privacy text, especially the hosting provider
+      (and name the SSH host too if the rsync mirror is used). The Donate section still says
+      donations "cover the server costs"; check that once the old host is retired.
+    - The repo https://github.com/bananahackers/wiki/ must be public with Issues enabled
+      before cutover; until then the edit, source and issue links 404.
+    - Every page has an "Edit this page on GitHub" link (step 8).
 12. **Deploy.** A GitHub Actions workflow builds the site on every push to `main`.
     - It deploys to GitHub Pages (custom domain via `CNAME`).
     - Optionally, the same job `rsync`s `dist/` to the SSH host using a deploy key
