@@ -205,13 +205,12 @@ after the page-diff check passes.
    - The w2d page: its hidden `<pre class="is-script">` is a real ES5 `<script>`, and
      its click handler only reacts to buttons (it used to fire on any element with an id).
    - Code comments get more contrast in both themes.
-9. **Assets.**
-   - Copy them to `public/` at the root (done in step 7). The old site JS/CSS moved to
-     `wiki-export/site-assets/` as design reference.
-   - Convert the referenced `.webp` to `.jpg`.
-   - Do a one-off resize and recompress of images over 300 KB.
-   - Relink the two webide images to the existing files.
-   - `pnpm check:links --unused` lists files that no page references; delete those.
+9. **Assets.** Done: the maintainer decided to keep every file, including the 66 (21.7 MB)
+   that no page links to, since some belong to pages still to be ported (see
+   `pnpm check:links --unused`). Only lossless optimisation was applied to the 16 images over
+   300 KB: jpegtran (progressive, no metadata; none had GPS or an orientation flag) and
+   oxipng. Pixels are identical and the total went from 23.0 to 17.9 MB. The only `.webp` is
+   no longer referenced. The broken `/images/webide_*` links were fixed in step 7.
 10. **CI guard.** `pnpm check:compat` (scripts/check-compat.mjs) scans `dist/` CSS and
     inline scripts for Gecko 48 breakers: `:where(`, `:is(`, `:has(`, `:focus-visible`,
     grid, flex `gap`, `prefers-color-scheme`, `inset`, `aspect-ratio`,
