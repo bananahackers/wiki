@@ -1,12 +1,11 @@
 ---
-// Community links (formerly at the top of the home page). Icons: Font Awesome Free 6.7.2,
+// Community links (formerly at the top of the home page; Reddit dropped, r/KaiOS is closed). Icons: Font Awesome Free 6.7.2,
 // CC BY 4.0 (https://fontawesome.com/license/free); their attribution comment stays in the SVGs.
 // Inline SVG: no icon font or extra request, and Gecko 48 renders it.
 // variant "header": icons only (label as tooltip/aria-label); "nav": icon and label, for the menu.
 import store from '../icons/store.svg?raw';
 import google from '../icons/google.svg?raw';
 import discord from '../icons/discord.svg?raw';
-import reddit from '../icons/reddit-alien.svg?raw';
 
 interface Props {
   variant: 'header' | 'nav';
@@ -17,7 +16,6 @@ const links = [
   { label: 'BananaHackers Store', href: 'https://store.bananahackers.net', svg: icon(store) },
   { label: 'Google Forums', href: 'https://groups.google.com/g/bananahackers/', svg: icon(google) },
   { label: 'Discord', href: 'https://discord.gg/rQ93zEu', svg: icon(discord) },
-  { label: 'Reddit', href: 'https://www.reddit.com/r/KaiOS', svg: icon(reddit) },
 ];
 ---
 {variant === 'header' ? (
