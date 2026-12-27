@@ -5,6 +5,7 @@ import remarkBreaks from 'remark-breaks';
 import remarkWikijs from './src/plugins/remark-wikijs.mjs';
 import remarkLinks from './src/plugins/remark-links.mjs';
 import { buildRedirects } from './src/lib/redirects.mjs';
+import { THEMES, codeClasses } from './src/lib/code-highlight.mjs';
 import { fileURLToPath } from 'node:url';
 
 const contentDir = fileURLToPath(new URL('./src/content/wiki', import.meta.url));
@@ -35,8 +36,9 @@ export default defineConfig({
     build: { cssTarget: 'firefox48' },
   },
   markdown: {
-    // Light by default; html.dark switches to the dark colours via CSS variables (src/styles/wiki.css).
-    shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' } },
+    // Token colours as short classes (src/lib/code-highlight.mjs, src/styles/code-colors.css):
+    // light by default, html.dark switches to the dark theme.
+    shikiConfig: { themes: THEMES, transformers: [codeClasses] },
     // Sätteri (Astro's default) has no remark plugins; the Wiki.js quirks need remark.
     processor: unified({
       gfm: true,
