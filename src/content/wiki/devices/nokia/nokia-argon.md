@@ -7,6 +7,8 @@ authors:
   - Farooq Karimi Zadeh
   - "Bùi Minh Đức"
 tags:
+  - edl
+  - partition
   - qualcomm
   - nokia
   - nokia-8110

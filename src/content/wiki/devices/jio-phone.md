@@ -8,6 +8,8 @@ authors:
   - cyan2048
 tags:
   - jailbreak
+  - edl
+  - partition
   - jio
 locale: en
 wikijs:

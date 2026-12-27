@@ -6,7 +6,9 @@ dateCreated: "2020-10-30T06:23:56.108Z"
 authors:
   - Farooq Karimi Zadeh
 tags:
+  - jailbreak
   - edl
+  - partition
   - qualcomm
 locale: en
 wikijs:

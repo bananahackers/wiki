@@ -7,7 +7,7 @@ authors:
   - Farooq Karimi Zadeh
 tags:
   - jailbreak
-  - mediatek
+  - partition
 locale: en
 wikijs:
   id: 40

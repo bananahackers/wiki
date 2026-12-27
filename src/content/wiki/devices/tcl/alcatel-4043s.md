@@ -8,6 +8,7 @@ authors:
   - BMO
   - "Bùi Minh Đức"
 tags:
+  - partition
   - qualcomm
   - tcl
 locale: en

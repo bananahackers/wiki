@@ -7,6 +7,8 @@ authors:
   - Farooq Karimi Zadeh
   - louis.villedieu
 tags:
+  - jailbreak
+  - partition
   - spreadtrum
 locale: en
 wikijs:

@@ -154,6 +154,12 @@ export function fallbackScript({ redirects, pages, base = '/' }) {
   var noLocale = bare.replace(/^\\/[a-z]{2}(?=\\/.)/, '');
   if (noLocale !== bare) candidates.push(noLocale);
   if (bare === '/en') candidates.push('');
+  // /Tags/Nokia -> /tags/nokia/; a tag that doesn't exist (e.g. an old Wiki.js one) -> /tags/
+  if (/^\\/tags(\\/|$)/.test(path)) {
+    var tag = prefix + path + '/';
+    location.replace((tag !== location.pathname ? tag : prefix + '/tags/') + location.search + location.hash);
+    return;
+  }
   if (/^\\/t(\\/|$)/.test(noLocale)) { location.replace(prefix + '/tags/' + location.search + location.hash); return; }
   for (var i = 0; i < candidates.length; i++) {
     var hit = table[candidates[i]];

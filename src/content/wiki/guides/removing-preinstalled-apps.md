@@ -8,6 +8,8 @@ authors:
   - "Bùi Minh Đức"
 tags:
   - needs-root
+  - nokia
+  - nokia-2720
 locale: en
 wikijs:
   id: 28

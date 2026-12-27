@@ -6,6 +6,7 @@ dateCreated: "2025-10-11T09:36:50.393Z"
 authors:
   - "Bùi Minh Đức"
 tags:
+  - partition
   - mediatek
 locale: en
 wikijs:
