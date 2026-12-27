@@ -282,12 +282,36 @@ after the page-diff check passes.
   - Build `/tags/` and `/tags/[tag]/`.
   - Normalise tags (lowercase, merge duplicates).
   - Most pages have no tags yet, so a tagging pass is part of this.
-- **Search.**
-  - At build time, write a JSON index of title, headings, tags, description and a
-    short excerpt. Target well under 100 KB.
-  - Query it with MiniSearch (fuzzy and prefix), built with `target: firefox48`.
-  - Load it lazily on first focus.
-  - Pagefind is ruled out: it needs WebAssembly, which arrived in Firefox 52.
+- **Search.** Done, full text (maintainer's choice). The phone only looks terms up, and the
+  browser code (`src/lib/search-core.mjs`, `search-ui.js`) is hand-written ASCII ES5, one
+  closure, checked by acorn in `pnpm check:compat` and `pnpm test`.
+  - **Index:** the build writes an inverted index, `/search-index.json`
+    (`src/lib/search-index.mjs`, `search-pages.ts`): 137 non-empty pages, about 6,000
+    terms, 257 KB raw or 79 KB gzipped.
+    - Weights: title 12, headings and tags 5, description 3, body 1 per occurrence (capped
+      at 4).
+    - Raw HTML keeps its text; scripts, styles and comments don't.
+    - Section labels are the nearest ancestor page's title. `REDIRECT:` descriptions are
+      not used as snippets.
+  - **Matching:**
+    - Filler words (to, how, the, …) are dropped when the query has other words.
+    - A word matches exactly, as a prefix from 3 characters or, from 5 letters and without
+      digits, with one typo or swapped pair of letters. "6310" never matches "6300".
+    - Pages with all words come first. If none has them all, pages with the most words are
+      shown with a notice, which covers natural-language and non-English queries.
+  - **Excerpts:** `/search-text.json` (page text by section, about 460 KB raw or 154 KB
+    gzipped) loads in parallel. For the first 15 results it shows the section with the most
+    query words: its heading, a ~160-character excerpt around the match, and a link to the
+    heading's anchor. Anchors come from the rendered heading ids; all of them were checked
+    against the built pages. Until the file arrives, or when only a heading matched, the page
+    snippet is shown.
+  - **Highlighting:** matched words, including prefix and typo matches, get `<mark>`.
+  - **UI:** a `/search/` page that searches as you type and keeps the query in `#q=`, which
+    is never sent to the server (`?q=` links still work). There's also a header box, or a
+    Search link below 480 px. Both are inserted by script, so without JS there is no search,
+    as the maintainer decided. `/search.js` is about 14 KB (5 KB gzipped).
+  - **Not MiniSearch:** it uses `\p{…}` regexes, `flatMap` and `Object.fromEntries`, which
+    Gecko 48 can't run. Pagefind needs WebAssembly (Firefox 52).
 - **Authors.**
   - Build `/authors/[slug]/`.
   - Add an alias map for name variants (e.g. `Cyan` / `cyan2048`).

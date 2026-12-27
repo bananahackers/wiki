@@ -121,7 +121,7 @@ We welcome your feedback to help improve the accesibility of this site. If you h
 The Wiki is a static website: it has no user accounts, no analytics and no cookies.
 
 - **Hosting:** the pages are served by [GitHub Pages](https://pages.github.com/). Like any web server, GitHub processes your IP address and the details of each request in order to deliver the pages; see the [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
-- **Your browser:** the only thing the site stores is your choice of light or dark theme, kept in your browser's local storage. It never leaves your device.
+- **Your browser:** the only thing the site stores is your choice of light or dark theme, kept in your browser's local storage. It never leaves your device. Search also runs entirely in your browser: it downloads the search data (two files from the Wiki), and what you type stays on your device.
 - **Other sites:** the Wiki loads no external fonts, scripts or embedded videos; video thumbnails are served by the Wiki itself. Some pages show images hosted elsewhere (for example on postimg.cc, GitHub, Google or Discord), which your browser loads from those sites. Following a video or any other external link takes you to that site, which has its own privacy policy.
 - **Contributions:** editing happens on GitHub. Your GitHub username and your changes become part of the public history of the Wiki's repository, under [GitHub's terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service).
 

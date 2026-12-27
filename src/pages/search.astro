@@ -1,0 +1,21 @@
+---
+// Search page. Everything happens in the browser (no server): /search.js loads /search-index.json
+// on first use. Without JavaScript there is no search; the header doesn't even show the box then.
+// The query is kept in #q=..., so it never reaches the server.
+import WikiPage from '../layouts/WikiPage.astro';
+import { withBase } from '../lib/url.mjs';
+
+const base = import.meta.env.BASE_URL;
+---
+<WikiPage title="Search" noindex>
+  <div id="search" class="search" data-index={withBase(base, '/search-index.json')} data-text={withBase(base, '/search-text.json')}>
+    <form action={withBase(base, '/search/')} method="get" role="search">
+      <input type="search" name="q" aria-label="Search the wiki" placeholder="Search the wiki" autocomplete="off" />
+      <button type="submit">Search</button>
+    </form>
+    <noscript><p>Search needs JavaScript. You can browse the wiki with the navigation instead.</p></noscript>
+    <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
+    <ol id="search-results" class="search-results"></ol>
+  </div>
+  <script is:inline src={withBase(base, '/search.js')}></script>
+</WikiPage>

@@ -3,6 +3,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parse } from 'acorn';
 
 const dist = fileURLToPath(new URL('../dist', import.meta.url));
 const walk = (d) => readdirSync(d).flatMap((n) => (statSync(join(d, n)).isDirectory() ? walk(join(d, n)) : [join(d, n)]));
@@ -32,13 +33,16 @@ const CSS = [
   [/overflow-wrap:\s*anywhere/, 'overflow-wrap: anywhere (Firefox 65)'],
   [/@supports\s+selector/, '@supports selector() (Firefox 69)'],
 ];
-const JS = [
-  [/=>/, 'arrow functions (keep inline scripts ES5)'],
-  [/\b(let|const|class)\s/, 'let/const/class in inline scripts (keep ES5)'],
-  [/`/, 'template literals in inline scripts (keep ES5)'],
-  [/\?\.|\?\?/, 'optional chaining / nullish coalescing (Firefox 74/72)'],
-  [/\basync\b|\bawait\b/, 'async/await (Firefox 52)'],
-];
+// Scripts are parsed as ES5: anything newer (let/const, arrows, template literals, classes,
+// modules, optional chaining, async...) fails the parse. Built-ins are not checked.
+const checkJs = (file, code, where) => {
+  try {
+    parse(code, { ecmaVersion: 5, sourceType: 'script' });
+  } catch (e) {
+    const at = e.pos ?? 0;
+    problems.push(`${relative(dist, file)}: not ES5 in ${where} (${e.message}): \u2026${code.slice(Math.max(0, at - 30), at + 30).replace(/\s+/g, ' ')}\u2026`);
+  }
+};
 
 const problems = [];
 const check = (file, text, rules, where) => {
@@ -60,13 +64,15 @@ for (const f of walk(dist)) {
     for (const [, css] of html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)) check(f, css, CSS, '<style>');
     // style="…" and on*="…" attributes (page content can contain raw HTML)
     for (const [, , css] of html.matchAll(/\sstyle=(["'])(.*?)\1/gi)) check(f, `{${css}}`, CSS, 'style attribute');
-    for (const [, , js] of html.matchAll(/\son[a-z]+=(["'])(.*?)\1/gi)) check(f, js.replace(/&quot;|&#39;/g, '"'), JS, 'event handler attribute');
+    for (const [, , js] of html.matchAll(/\son[a-z]+=(["'])(.*?)\1/gi)) checkJs(f, js.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&'), 'event handler attribute');
     for (const [, js] of html.matchAll(/<script(?![^>]*type=["']?application\/(?:ld\+)?json)[^>]*>([\s\S]*?)<\/script>/gi)) {
       // strip string/JSON literals so data cannot trigger false positives
-      check(f, js.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, '""'), JS, 'inline script');
+      checkJs(f, js, 'inline script');
     }
   } else if (f.endsWith('.js')) {
-    problems.push(`${relative(dist, f)}: external JS bundle; check it targets Gecko 48`);
+    // Hand-written ES5 scripts (e.g. /search.js): parsed like inline scripts.
+    files++;
+    checkJs(f, readFileSync(f, 'utf8'), 'script file');
   }
 }
 const unique = [...new Set(problems)];
