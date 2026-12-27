@@ -7,10 +7,7 @@ authors:
   - John-David Deubl
   - cyan2048
 tags:
-  - development
-  - manifest
-  - manifest.webapp
-  - code-snippet
+  - snippet
 locale: en
 wikijs:
   id: 94

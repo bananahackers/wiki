@@ -5,7 +5,9 @@ date: "2024-11-09T03:48:17.558Z"
 dateCreated: "2024-07-23T07:06:24.820Z"
 authors:
   - "Bùi Minh Đức"
-tags: []
+tags:
+  - qualcomm
+  - kaios-3
 locale: en
 wikijs:
   id: 140

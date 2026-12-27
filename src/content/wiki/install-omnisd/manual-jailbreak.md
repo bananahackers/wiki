@@ -6,7 +6,10 @@ date: "2023-12-06T19:35:44.102Z"
 dateCreated: "2020-11-06T19:16:40.205Z"
 authors:
   - Farooq Karimi Zadeh
-tags: []
+tags:
+  - jailbreak
+  - edl
+  - partition
 locale: en
 wikijs:
   id: 59

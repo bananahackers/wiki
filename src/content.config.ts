@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { tagNames } from './data/tags.mjs';
 
 const wiki = defineCollection({
   loader: glob({
@@ -17,7 +18,10 @@ const wiki = defineCollection({
     date: z.coerce.date().optional(),
     dateCreated: z.coerce.date().optional(),
     authors: z.array(z.coerce.string()).default([]),
-    tags: z.array(z.coerce.string()).default([]),
+    // Only the tags listed in src/data/tags.mjs.
+    tags: z
+      .array(z.enum(tagNames as [string, ...string[]], { message: 'unknown tag: use one from src/data/tags.mjs (or add it there)' }))
+      .default([]),
     locale: z.string().default('en'),
     // Original Wiki.js path (mixed case) and id, kept for redirects. Absent on new pages.
     wikijs: z.object({ id: z.number(), path: z.string() }).optional(),

@@ -7,10 +7,6 @@ dateCreated: "2020-11-07T00:08:04.763Z"
 authors:
   - jm
   - Farooq Karimi Zadeh
-tags:
-  - development
-  - manifest
-  - manifest.webapp
 locale: en
 wikijs:
   id: 64

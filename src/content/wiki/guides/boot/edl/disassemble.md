@@ -6,7 +6,9 @@ date: "2024-11-06T07:47:26.180Z"
 dateCreated: "2021-02-10T00:21:39.784Z"
 authors:
   - cyan2048
-tags: []
+tags:
+  - edl
+  - qualcomm
 locale: en
 wikijs:
   id: 81

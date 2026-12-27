@@ -5,7 +5,8 @@ date: "2021-09-21T14:09:30.463Z"
 dateCreated: "2020-11-10T13:42:44.213Z"
 authors:
   - Zagreous
-tags: []
+tags:
+  - spreadtrum
 locale: en
 wikijs:
   id: 67

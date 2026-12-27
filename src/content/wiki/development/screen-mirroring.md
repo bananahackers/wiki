@@ -5,15 +5,6 @@ date: "2024-06-08T16:12:15.256Z"
 dateCreated: "2020-10-29T22:48:06.227Z"
 authors:
   - Farooq Karimi Zadeh
-tags:
-  - screen
-  - screen-mirroring
-  - mirroring
-  - kaios-screen-mirroring
-  - kaios-record-screen
-  - screen-record
-  - python-scripts
-  - python
 locale: en
 wikijs:
   id: 9

@@ -5,7 +5,9 @@ date: "2024-12-30T15:39:58.500Z"
 dateCreated: "2020-10-30T06:37:45.644Z"
 authors:
   - Farooq Karimi Zadeh
-tags: []
+tags:
+  - modifies-system
+  - jailbreak
 locale: en
 wikijs:
   id: 30

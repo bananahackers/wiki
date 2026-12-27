@@ -7,6 +7,8 @@ authors:
   - "Bùi Minh Đức"
 tags:
   - qualcomm
+  - nokia
+  - nokia-6300
 locale: en
 wikijs:
   id: 153

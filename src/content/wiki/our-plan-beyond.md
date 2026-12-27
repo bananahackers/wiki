@@ -6,9 +6,6 @@ date: "2026-09-29T09:15:26.095Z"
 dateCreated: "2026-09-29T09:15:02.192Z"
 authors:
   - "Bùi Minh Đức"
-tags:
-  - bananaphone
-  - bananahackers
 locale: en
 wikijs:
   id: 179

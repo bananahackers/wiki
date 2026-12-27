@@ -1,0 +1,31 @@
+---
+// The pages with one tag.
+import WikiPage from '../../layouts/WikiPage.astro';
+import { tags } from '../../data/tags.mjs';
+import { pagesByTag } from '../../lib/tag-pages';
+import { withBase } from '../../lib/url.mjs';
+
+export async function getStaticPaths() {
+  const byTag = await pagesByTag();
+  return tags
+    .filter((t) => byTag.get(t.tag)!.length > 0)
+    .map((t) => ({ params: { tag: t.tag }, props: { about: t.about, pages: byTag.get(t.tag)! } }));
+}
+
+const { tag } = Astro.params;
+const { about, pages } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<WikiPage title={`Tag: ${tag}`} description={about}>
+  <p>{pages.length} {pages.length === 1 ? 'page' : 'pages'}. <a href={withBase(base, '/tags/')}>All tags</a></p>
+  <ul class="tagged-pages">
+    {pages.map((p) => (
+      <li>
+        <a href={p.url}>{p.title}</a>
+        {p.section && <span class="tagged-section"> ({p.section})</span>}
+        {p.description && <br />}
+        {p.description && <span class="tagged-description">{p.description}</span>}
+      </li>
+    ))}
+  </ul>
+</WikiPage>

@@ -10,7 +10,7 @@ authors:
 tags:
   - edl
   - partition
-  - bootloader
+  - qualcomm
 locale: en
 wikijs:
   id: 74

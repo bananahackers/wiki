@@ -6,7 +6,8 @@ dateCreated: "2021-12-17T17:15:50.281Z"
 authors:
   - Cyan
   - cyan2048
-tags: []
+tags:
+  - snippet
 locale: en
 wikijs:
   id: 102

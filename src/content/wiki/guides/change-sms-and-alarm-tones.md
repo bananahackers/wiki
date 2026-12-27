@@ -7,12 +7,7 @@ authors:
   - dconrad
   - "Bùi Minh Đức"
 tags:
-  - customization
-  - sms
-  - message
-  - alarm
-  - ringtune
-  - tone
+  - needs-root
 locale: en
 wikijs:
   id: 103

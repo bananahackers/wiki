@@ -7,7 +7,12 @@ authors:
   - Farooq Karimi Zadeh
   - "Bùi Minh Đức"
 tags:
+  - jailbreak
+  - partition
   - qualcomm
+  - nokia
+  - nokia-2780
+  - kaios-3
 locale: en
 wikijs:
   id: 118

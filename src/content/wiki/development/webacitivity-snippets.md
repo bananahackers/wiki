@@ -6,7 +6,8 @@ dateCreated: "2023-01-18T15:03:56.526Z"
 authors:
   - John-David Deubl
 tags:
-  - kaios-3.x
+  - snippet
+  - kaios-3
 locale: en
 wikijs:
   id: 119

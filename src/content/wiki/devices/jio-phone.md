@@ -6,7 +6,9 @@ dateCreated: "2020-10-30T06:21:44.178Z"
 authors:
   - Farooq Karimi Zadeh
   - cyan2048
-tags: []
+tags:
+  - jailbreak
+  - jio
 locale: en
 wikijs:
   id: 16

@@ -5,7 +5,9 @@ date: "2024-06-09T18:36:29.659Z"
 dateCreated: "2020-10-31T19:34:00.341Z"
 authors:
   - Farooq Karimi Zadeh
-tags: []
+tags:
+  - jailbreak
+  - mediatek
 locale: en
 wikijs:
   id: 40

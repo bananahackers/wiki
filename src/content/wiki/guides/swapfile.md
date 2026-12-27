@@ -7,7 +7,9 @@ dateCreated: "2020-10-30T06:34:55.369Z"
 authors:
   - Farooq Karimi Zadeh
   - "Bùi Minh Đức"
-tags: []
+tags:
+  - needs-root
+  - modifies-system
 locale: en
 wikijs:
   id: 26

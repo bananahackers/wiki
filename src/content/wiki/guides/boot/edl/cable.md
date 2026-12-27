@@ -6,7 +6,9 @@ date: "2024-11-06T07:48:11.023Z"
 dateCreated: "2021-01-23T19:40:36.700Z"
 authors:
   - Farooq Karimi Zadeh
-tags: []
+tags:
+  - edl
+  - qualcomm
 locale: en
 wikijs:
   id: 77

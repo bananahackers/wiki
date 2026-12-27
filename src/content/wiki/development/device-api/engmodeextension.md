@@ -6,14 +6,6 @@ date: "2024-06-07T20:39:38.827Z"
 dateCreated: "2024-06-07T20:04:59.775Z"
 authors:
   - cyan2048
-tags:
-  - api
-  - engmodeextension
-  - navigator.engmodeextension
-  - navigator.jrdextension
-  - jrdextension
-  - kaiosextension
-  - navigator.kaiosextension
 locale: en
 wikijs:
   id: 136

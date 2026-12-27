@@ -6,7 +6,8 @@ date: "2022-09-05T15:56:06.493Z"
 dateCreated: "2022-08-19T17:31:22.416Z"
 authors:
   - Affe Null
-tags: []
+tags:
+  - qualcomm
 locale: en
 wikijs:
   id: 113

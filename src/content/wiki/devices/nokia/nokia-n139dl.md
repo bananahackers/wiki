@@ -5,7 +5,10 @@ date: "2025-10-10T13:42:40.183Z"
 dateCreated: "2025-10-10T13:42:36.025Z"
 authors:
   - "Bùi Minh Đức"
-tags: []
+tags:
+  - qualcomm
+  - nokia
+  - kaios-3
 locale: en
 wikijs:
   id: 171

@@ -6,11 +6,6 @@ date: "2022-05-08T15:13:53.821Z"
 dateCreated: "2022-05-08T14:48:20.554Z"
 authors:
   - Farooq Karimi Zadeh
-tags:
-  - app-development
-  - development
-  - guide
-  - minifying
 locale: en
 wikijs:
   id: 110

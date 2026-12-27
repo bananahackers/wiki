@@ -6,12 +6,6 @@ date: "2023-10-12T13:10:38.320Z"
 dateCreated: "2023-10-09T18:24:49.531Z"
 authors:
   - lollo5123
-tags:
-  - "800t-customization"
-  - app-dev
-  - app-development
-  - customization
-  - nokia-customization
 locale: en
 wikijs:
   id: 126

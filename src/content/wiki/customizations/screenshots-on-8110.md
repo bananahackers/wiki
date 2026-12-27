@@ -6,13 +6,9 @@ dateCreated: "2020-11-07T12:16:08.643Z"
 authors:
   - Farooq Karimi Zadeh
 tags:
-  - customization
-  - screenshot
-  - "8110-mod"
-  - "8110"
-  - "8110-customization"
-  - task-manager
-  - mod
+  - needs-root
+  - nokia
+  - nokia-8110
 locale: en
 wikijs:
   id: 66

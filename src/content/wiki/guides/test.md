@@ -8,7 +8,7 @@ authors:
   - crazedup
   - "Bùi Minh Đức"
 tags:
-  - guide
+  - kaios-3
 locale: en
 wikijs:
   id: 180

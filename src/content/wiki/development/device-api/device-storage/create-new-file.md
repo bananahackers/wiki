@@ -8,9 +8,7 @@ authors:
   - Farooq Karimi Zadeh
   - cyan2048
 tags:
-  - development
   - snippet
-  - storage
 locale: en
 wikijs:
   id: 89

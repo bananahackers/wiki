@@ -6,7 +6,11 @@ date: "2026-05-09T03:48:48.699Z"
 dateCreated: "2026-04-22T22:44:17.398Z"
 authors:
   - Shoob
-tags: []
+tags:
+  - needs-root
+  - nokia
+  - nokia-2780
+  - kaios-3
 locale: en
 wikijs:
   id: 175

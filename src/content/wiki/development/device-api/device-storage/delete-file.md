@@ -8,11 +8,7 @@ authors:
   - Farooq Karimi Zadeh
   - John-David Deubl
 tags:
-  - storage
-  - delete
   - snippet
-  - development
-  - javascript
 locale: en
 wikijs:
   id: 88

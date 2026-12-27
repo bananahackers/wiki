@@ -6,7 +6,9 @@ dateCreated: "2021-01-03T18:28:45.705Z"
 authors:
   - Zagreous
   - Cyan
-tags: []
+tags:
+  - edl
+  - qualcomm
 locale: en
 wikijs:
   id: 73

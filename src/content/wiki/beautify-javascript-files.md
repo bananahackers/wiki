@@ -5,10 +5,6 @@ date: "2022-05-08T15:15:26.389Z"
 dateCreated: "2022-05-08T15:09:09.697Z"
 authors:
   - Farooq Karimi Zadeh
-tags:
-  - customization
-  - guide
-  - hack
 locale: en
 wikijs:
   id: 111

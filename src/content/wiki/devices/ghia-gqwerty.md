@@ -7,7 +7,6 @@ dateCreated: "2025-09-04T16:54:02.162Z"
 authors:
   - "Bùi Minh Đức"
 tags:
-  - qwerty
   - mediatek
 locale: en
 wikijs:

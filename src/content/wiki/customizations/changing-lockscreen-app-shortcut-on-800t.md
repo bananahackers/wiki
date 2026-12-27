@@ -6,13 +6,9 @@ dateCreated: "2022-12-27T18:41:50.180Z"
 authors:
   - Farooq Karimi Zadeh
 tags:
-  - "800t"
-  - "800t-customization"
-  - customization
-  - nokia-customization
-  - lockscreen
-  - lockscreen-customization
-  - tweak
+  - needs-root
+  - nokia
+  - nokia-800-tough
 locale: en
 wikijs:
   id: 116

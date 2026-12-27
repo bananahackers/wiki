@@ -35,6 +35,7 @@ const { Content, headings } = await render(page);
   id={page.id}
   titles={titles}
   headings={headings}
+  tags={page.data.tags}
 >
   <Content />
 </WikiPage>

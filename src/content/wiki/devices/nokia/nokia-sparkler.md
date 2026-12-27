@@ -6,8 +6,8 @@ dateCreated: "2025-08-30T12:48:14.739Z"
 authors:
   - "Bùi Minh Đức"
 tags:
-  - nokia
   - qualcomm
+  - nokia
 locale: en
 wikijs:
   id: 169

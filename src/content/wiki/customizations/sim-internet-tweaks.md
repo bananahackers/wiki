@@ -5,7 +5,9 @@ date: "2020-11-02T21:23:25.072Z"
 dateCreated: "2020-11-01T13:18:01.240Z"
 authors:
   - Farooq Karimi Zadeh
-tags: []
+tags:
+  - nokia
+  - nokia-8110
 locale: en
 wikijs:
   id: 45

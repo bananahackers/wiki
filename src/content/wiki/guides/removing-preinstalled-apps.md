@@ -7,10 +7,7 @@ authors:
   - Farooq Karimi Zadeh
   - "Bùi Minh Đức"
 tags:
-  - debloat
-  - bloatware
-  - remove
-  - app
+  - needs-root
 locale: en
 wikijs:
   id: 28

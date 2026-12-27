@@ -157,6 +157,9 @@ a[href^="https://www.youtube.com/watch"] > img { display: block; border: 1px sol
 .page-header { margin-bottom: 1.5em; }
 .page-header h1 { margin: 0; }
 .page-header .description { margin: .25em 0 0; font-size: 1.25em; color: var(--muted); }
+.page-tags { margin: .5em 0 0; font-size: .875em; color: var(--muted); }
+.tag-list li, .tagged-pages li { margin: 0 0 .5em; }
+.tagged-section, .tagged-description { color: var(--muted); font-size: .9em; }
 .author-list li, .author-pages li { margin: 0 0 .5em; }
 .author-section { color: var(--muted); font-size: .9em; }
 .page-body > :first-child { margin-top: 0; }

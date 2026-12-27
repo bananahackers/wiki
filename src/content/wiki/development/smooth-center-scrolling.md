@@ -8,9 +8,6 @@ authors:
   - Farooq Karimi Zadeh
 tags:
   - snippet
-  - javascript
-  - scrolling
-  - js
 locale: en
 wikijs:
   id: 98

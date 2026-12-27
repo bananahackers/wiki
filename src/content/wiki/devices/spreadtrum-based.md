@@ -6,7 +6,8 @@ dateCreated: "2020-10-30T06:26:53.675Z"
 authors:
   - Farooq Karimi Zadeh
   - louis.villedieu
-tags: []
+tags:
+  - spreadtrum
 locale: en
 wikijs:
   id: 20

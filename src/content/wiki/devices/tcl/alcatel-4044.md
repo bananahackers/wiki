@@ -6,7 +6,10 @@ dateCreated: "2020-10-30T06:28:22.979Z"
 authors:
   - Farooq Karimi Zadeh
   - cyan2048
-tags: []
+tags:
+  - edl
+  - qualcomm
+  - tcl
 locale: en
 wikijs:
   id: 21

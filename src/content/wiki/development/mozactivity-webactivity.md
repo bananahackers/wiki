@@ -9,8 +9,6 @@ authors:
   - "Bùi Minh Đức"
 tags:
   - snippet
-  - mozactivity
-  - webactivity
 locale: en
 wikijs:
   id: 96

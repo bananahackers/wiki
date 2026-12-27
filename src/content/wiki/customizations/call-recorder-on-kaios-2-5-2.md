@@ -5,7 +5,10 @@ date: "2024-06-09T18:36:29.659Z"
 dateCreated: "2020-11-18T22:12:08.798Z"
 authors:
   - Anthrox
-tags: []
+tags:
+  - nokia
+  - nokia-800-tough
+  - nokia-2720
 locale: en
 wikijs:
   id: 71

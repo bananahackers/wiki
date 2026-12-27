@@ -69,6 +69,12 @@ tags:
 ---
 ```
 
+Tags are optional and must come from the list in `src/data/tags.mjs`, where each tag says when
+it applies. Otherwise the build fails. They describe what the page needs or changes
+(`needs-root`, `modifies-system`) and which chipset, brand, phone or KaiOS version it is for.
+The folder already gives the topic. To propose a new tag, add it to that list in your pull
+request.
+
 Pages imported from Wiki.js also have a `wikijs:` block (old id and path). Leave it as it is,
 because the redirects depend on it. New pages don't need it.
 
