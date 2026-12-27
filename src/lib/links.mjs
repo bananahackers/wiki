@@ -9,6 +9,7 @@
 // - paths are lowercased (pages were moved to lowercase paths); pages get a trailing slash
 // - assets are matched case-insensitively against public/ and rewritten to the real file name
 // - drafts (published: false) are valid targets only from other drafts
+// - with a `base` (site served under a path, e.g. /wiki/), returned URLs get that prefix
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
@@ -49,7 +50,8 @@ const walk = (dir) =>
 const toPosix = (p) => p.split(sep).join('/');
 
 /** Scan the content and public dirs; returns a resolver. Call `rescan()` to pick up new files. */
-export function createLinkResolver({ contentDir, publicDir }) {
+export function createLinkResolver({ contentDir, publicDir, base = '/' }) {
+  const prefix = base.replace(/\/+$/, ''); // '' or '/wiki'
   const pages = new Set(); // published page ids ('' = home)
   const drafts = new Set();
   const assets = new Map(); // lowercased path -> real path
@@ -110,11 +112,11 @@ export function createLinkResolver({ contentDir, publicDir }) {
     path = path.replace(/^\/e\/en(?=\/|$)/i, '').replace(/^\/en(?=\/|$)/i, '') || '/';
 
     const asset = assets.get(path.toLowerCase());
-    if (asset) return { url: encodeURI(asset) + suffix };
+    if (asset) return { url: prefix + encodeURI(asset) + suffix };
 
     let id = path.toLowerCase().replace(/^\/+|\/+$/g, '').replace(/\/index$/, '');
     if (id === 'home') id = '';
-    const url = (id ? `/${id}/` : '/') + suffix;
+    const url = prefix + (id ? `/${id}/` : '/') + suffix;
     if (pages.has(id)) return { url };
     const fromDraft = drafts.has(pageId === 'home' ? '' : pageId);
     if (drafts.has(id)) return fromDraft ? { url } : { error: `${href} -> ${path} (unpublished page)` };

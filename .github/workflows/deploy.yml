@@ -39,6 +39,11 @@ jobs:
         run: pnpm check:links
       - name: Build
         run: pnpm build
+        env:
+          # Where the site is served. Repository variable; while testing on GitHub Pages without
+          # the custom domain set it to https://bananahackers.github.io/wiki/ (all links then get
+          # the /wiki prefix). Unset = https://wiki.bananahackers.net/.
+          SITE_URL: ${{ vars.SITE_URL }}
       - name: KaiOS 2.5 (Gecko 48) compatibility
         run: pnpm check:compat
       - name: Upload site for GitHub Pages

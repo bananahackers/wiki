@@ -75,3 +75,12 @@ test('rewriteHtmlUrls only touches href/src/srcset attributes of tags', () => {
   assert.equal(rewriteHtmlUrls('<img srcset="/a 1x, /b 2x">', fix), '<img srcset="/A 1x, /B 2x">');
   assert.equal(rewriteHtmlUrls('&lt;a href="/a"&gt;', fix), '&lt;a href="/a"&gt;');
 });
+
+test('with a base path, every internal URL gets the prefix', () => {
+  const r = createLinkResolver({ contentDir, publicDir, base: '/wiki/' });
+  assert.equal(r.resolve('/root', 'home').url, '/wiki/root/');
+  assert.equal(r.resolve('/', 'root').url, '/wiki/');
+  assert.equal(r.resolve('/#top', 'root').url, '/wiki/#top');
+  assert.equal(r.resolve('1_o.png', 'home', { kind: 'image' }).url, '/wiki/1_o.png');
+  assert.equal(r.resolve('https://example.com/', 'home'), null);
+});

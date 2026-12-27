@@ -10,7 +10,7 @@ interface Props {
   delay: number;
 }
 // Astro also builds this file once as a plain /3xx page without props; send that one home.
-const { to = '/', delay = 0 } = Astro.props;
+const { to = import.meta.env.BASE_URL, delay = 0 } = Astro.props;
 const canonical = new URL(to, Astro.site);
 ---
 <!doctype html>

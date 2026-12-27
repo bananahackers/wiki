@@ -80,7 +80,8 @@ const withSlash = (p) => (p === '/' ? p : `${p.replace(/\/+$/, '')}/`);
  *   redirects: source path -> destination URL (Astro config format)
  *   pages: canonical URLs of all published pages (for the 404 lookup)
  */
-export function buildRedirects({ contentDir, publicDir }) {
+export function buildRedirects({ contentDir, publicDir, base = '/' }) {
+  const prefix = base.replace(/\/+$/, ''); // destinations need it; Astro prefixes the sources
   const pages = new Set();
   const mixedCase = {};
   for (const f of walk(contentDir).filter((f) => f.endsWith('.md'))) {
@@ -100,7 +101,7 @@ export function buildRedirects({ contentDir, publicDir }) {
     if (pages.has(withSlash(from))) throw new Error(`[redirects] ${from} would shadow an existing page`);
     if (publicDir && existsSync(join(publicDir, from))) throw new Error(`[redirects] ${from} clashes with public${from}`);
     if (!pages.has(withSlash(to))) throw new Error(`[redirects] ${from} -> ${to}: target is not a published page`);
-    redirects[from] = withSlash(to);
+    redirects[from] = prefix + withSlash(to);
   };
   // /en/<page> -> /<page>/ (Wiki.js locale prefix). Explicit entries keep the trailing slash,
   // which a dynamic '/en/[...slug]' redirect would drop (costing an extra hop on GitHub Pages).
@@ -129,7 +130,8 @@ const inlineJson = (value) =>
  * no static redirect covers: other casing, a 2-letter locale prefix, the Wiki.js /e/ (editor),
  * /h/ (history) and /s/ (source) prefixes, trailing slashes and /index.html.
  */
-export function fallbackScript({ redirects, pages }) {
+export function fallbackScript({ redirects, pages, base = '/' }) {
+  const prefix = base.replace(/\/+$/, '');
   // key: lowercased path without trailing slash -> canonical URL. Pages are stored as 1 ('' = home)
   // and get their slash back at lookup; /en/* redirects are left out (the prefix rule covers them).
   const table = {};
@@ -139,8 +141,11 @@ export function fallbackScript({ redirects, pages }) {
   }
   return `(function () {
   var table = ${inlineJson(table)};
+  var prefix = ${inlineJson(prefix)};
   var path = location.pathname;
   try { path = decodeURIComponent(path); } catch (e) {}
+  var head = path.slice(0, prefix.length + 1).toLowerCase();
+  if (prefix && (head === prefix.toLowerCase() + '/' || head === prefix.toLowerCase())) path = path.slice(prefix.length);
   path = path.toLowerCase().replace(/\\/index\\.html?$/, '').replace(/\\/+$/, '');
   var bare = path.replace(/^\\/[ehs](?=\\/)/, '');
   var candidates = [path, bare];
@@ -150,7 +155,7 @@ export function fallbackScript({ redirects, pages }) {
   if (bare === '/en') candidates.push('');
   for (var i = 0; i < candidates.length; i++) {
     var hit = table[candidates[i]];
-    var target = hit === 1 ? (candidates[i] || '') + '/' : hit;
+    var target = hit === 1 ? prefix + (candidates[i] || '') + '/' : hit;
     if (target && target !== location.pathname) {
       location.replace(target + location.search + location.hash);
       return;

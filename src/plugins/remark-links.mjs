@@ -4,10 +4,10 @@
 import { visit } from 'unist-util-visit';
 import { createLinkResolver, rewriteHtmlUrls } from '../lib/links.mjs';
 
-export default function remarkLinks({ contentDir, publicDir }) {
+export default function remarkLinks({ contentDir, publicDir, base = '/' }) {
   let resolver;
   return (tree, file) => {
-    resolver ??= createLinkResolver({ contentDir, publicDir });
+    resolver ??= createLinkResolver({ contentDir, publicDir, base });
     if (!resolver.isContentFile(file.path)) return;
     const pageId = resolver.pageIdOf(file.path);
     const broken = [];

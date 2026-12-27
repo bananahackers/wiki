@@ -8,6 +8,7 @@ import Sidebar from '../components/Sidebar.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Toc from '../components/Toc.astro';
 import { tocItems } from '../lib/toc.mjs';
+import { withBase } from '../lib/url.mjs';
 
 interface Props {
   title: string;
@@ -22,7 +23,11 @@ interface Props {
   noindex?: boolean;
 }
 const { title, description, authors = [], date, id, titles = new Map(), headings = [], noindex = false } = Astro.props;
+const base = import.meta.env.BASE_URL;
+// Test deployments (e.g. bananahackers.github.io/wiki/) must not be indexed as a copy of the wiki.
+const testDeploy = Astro.site?.host !== 'wiki.bananahackers.net';
 const current = Astro.url.pathname;
+const logo = withBase(base, '/logo-64.png');
 const editUrl = id && `https://github.com/bananahackers/wiki/edit/main/src/content/wiki/${id}.md`;
 const hasToc = tocItems(headings).length > 0;
 // Applied before first paint so dark mode does not flash; ES5, and survives disabled storage.
@@ -37,14 +42,14 @@ const themeButton = `(function(){var h=document.documentElement,b=document.creat
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{id === 'home' ? 'BananaHackers Wiki' : `${title} | BananaHackers Wiki`}</title>
     {description && <meta name="description" content={description} />}
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={new URL(current, Astro.site)} />}
-    <link rel="icon" href="/logo-64.png" />
+    {noindex || testDeploy ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={new URL(current, Astro.site)} />}
+    <link rel="icon" href={logo} />
     <script is:inline set:html={themeInit} />
   </head>
   <body id="top">
     <a class="skip-link" href="#content">Skip to content</a>
     <header id="site-header" class="site-header">
-      <a class="site-title" href="/" aria-label="BananaHackers Wiki home"><img src="/logo-64.png" alt="" width="32" height="32" /><span>BananaHackers Wiki</span></a>
+      <a class="site-title" href={base} aria-label="BananaHackers Wiki home"><img src={logo} alt="" width="32" height="32" /><span>BananaHackers Wiki</span></a>
       <a class="site-button menu-button" href="#site-nav">Menu</a>
       <script is:inline set:html={themeButton} />
     </header>

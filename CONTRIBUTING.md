@@ -149,8 +149,8 @@ pnpm check:compat    # after a build: CSS/JS that KaiOS 2.5 can't handle
 
 Notes:
 
-- After changing a remark plugin in `src/plugins/`, run `pnpm build --force`. Astro caches
-  rendered Markdown and doesn't notice plugin changes.
+- After changing a remark plugin in `src/plugins/`, or the `SITE_URL` environment variable,
+  run `pnpm build --force`. Astro caches rendered Markdown and doesn't notice either change.
 - Redirects for the old mixed-case URLs (e.g. `/Customizations/...`) are skipped on
   case-insensitive file systems (the macOS and Windows defaults), because they would overwrite
   the lowercase pages. Builds on Linux, including the deploy build, include them.

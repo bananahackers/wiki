@@ -2,15 +2,18 @@
 // Site navigation. Always visible on wide screens; on small screens it is hidden until the
 // "Menu" link targets it (#site-nav, CSS :target), so it works without JS and with the D-pad.
 import { nav } from '../data/nav.mjs';
+import { withBase } from '../lib/url.mjs';
 
 interface Props {
   current: string; // canonical URL of the current page
 }
 const { current } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const links = nav.map((item) => (item.kind === 'link' && !item.external ? { ...item, href: withBase(base, item.href) } : item));
 ---
 <nav id="site-nav" class="site-nav" aria-label="Wiki navigation">
   <ul class="nav-list">
-    {nav.map((item) =>
+    {links.map((item) =>
       item.kind === 'header' ? (
         <li class="nav-header">{item.label}</li>
       ) : item.kind === 'divider' ? (

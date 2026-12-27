@@ -257,10 +257,14 @@ after the page-diff check passes.
     - Freeze Wiki.js (read-only).
     - Re-export, and diff the export against the repo to catch edits made since
       2026-12-13.
-    - Optionally stage first: point a temporary subdomain (e.g. `new.wiki`) at
-      `bananahackers.github.io` with a CNAME, set it as the custom domain and check the
-      site there. Root-absolute links do not work at `bananahackers.github.io/wiki/`.
-    - Set the custom domain `wiki.bananahackers.net` in Settings → Pages, and switch DNS
+    - Test first at https://bananahackers.github.io/wiki/: set the repository variable
+      `SITE_URL=https://bananahackers.github.io/wiki/` (Settings → Secrets and variables →
+      Actions → Variables) and re-run the workflow. Every link, asset, redirect and the 404
+      fallback then get the `/wiki` prefix (`astro.config.mjs` `base`, `src/lib/url.mjs`).
+      Mixed-case and `/en/` redirects work there as well.
+    - Delete the `SITE_URL` variable (or set it to `https://wiki.bananahackers.net/`) and
+      re-run the workflow. Then set the custom domain `wiki.bananahackers.net` in
+      Settings → Pages, and switch DNS
       to `wiki CNAME bananahackers.github.io.` (remove the old A/AAAA records).
       Optionally verify the domain in the org's Pages settings to prevent takeover.
     - Wait for the GitHub Pages certificate, then enable "Enforce HTTPS".

@@ -1,21 +1,24 @@
 ---
 // Breadcrumbs from the page path. Ancestors that are pages get their title and a link;
 // path segments without a page are shown as plain text.
+import { withBase } from '../lib/url.mjs';
+
 interface Props {
   id: string; // page id, e.g. 'devices/nokia/nokia-argon'
   titles: Map<string, string>; // page id -> title, published pages only
 }
 const { id, titles } = Astro.props;
+const base = import.meta.env.BASE_URL;
 const parts = id === 'home' ? [] : id.split('/');
 const crumbs = parts.slice(0, -1).map((segment, i) => {
   const ancestor = parts.slice(0, i + 1).join('/');
-  return { label: titles.get(ancestor) ?? segment, href: titles.has(ancestor) ? `/${ancestor}/` : undefined };
+  return { label: titles.get(ancestor) ?? segment, href: titles.has(ancestor) ? withBase(base, `/${ancestor}/`) : undefined };
 });
 ---
 {parts.length > 0 && (
   <nav aria-label="Breadcrumb">
     <ol class="breadcrumbs">
-      <li><a href="/">Home</a></li>
+      <li><a href={base}>Home</a></li>
       {crumbs.map((c) => <li>{c.href ? <a href={c.href}>{c.label}</a> : c.label}</li>)}
     </ol>
   </nav>

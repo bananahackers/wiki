@@ -86,3 +86,17 @@ test('inline scripts are ES5 and cannot break out of <script>', () => {
   assert.doesNotMatch(script, /=>|\blet\b|\bconst\b|`|<\/script|\u2028/);
   assert.doesNotMatch(redirectScript('/x</script>'), /<\/script/);
 });
+
+test('with a base path, redirect targets and the 404 fallback use it', () => {
+  const based = buildRedirects({ contentDir, publicDir, base: '/wiki/' });
+  assert.equal(based.redirects['/en/root'], '/wiki/root/'); // sources stay unprefixed (Astro adds the base)
+  assert.equal(based.redirects['/devices/nokia-8110-4g'], '/wiki/devices/nokia/nokia-argon/');
+  const script = fallbackScript({ ...based, base: '/wiki/' });
+  assert.equal(run('/wiki/ROOT', script), '/wiki/root/?q=1#h');
+  assert.equal(run('/wiki/it/root', script), '/wiki/root/?q=1#h');
+  assert.equal(run('/WIKI/devices/NOKIA-8110-4G', script), '/wiki/devices/nokia/nokia-argon/?q=1#h');
+  assert.equal(run('/wiki/EN', script), '/wiki/?q=1#h');
+  assert.equal(run('/wiki/nope', script), null);
+  assert.equal(run('/wiki/root/', script), null);
+  assert.equal(run('/wikipedia', script), null); // only a whole /wiki segment is the base
+});

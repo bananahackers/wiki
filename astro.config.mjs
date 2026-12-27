@@ -9,11 +9,18 @@ import { fileURLToPath } from 'node:url';
 
 const contentDir = fileURLToPath(new URL('./src/content/wiki', import.meta.url));
 const publicDir = fileURLToPath(new URL('./public', import.meta.url));
+// Where the site is served. Set SITE_URL to test it under a path, e.g. on GitHub Pages before the
+// DNS switch: SITE_URL=https://bananahackers.github.io/wiki/ (CI reads the repository variable).
+// Links in rendered Markdown include the base and Astro caches them: after changing SITE_URL
+// locally, build with `pnpm build --force`.
+const siteUrl = new URL(process.env.SITE_URL || 'https://wiki.bananahackers.net/');
+const base = siteUrl.pathname.replace(/\/?$/, '/'); // '/' or '/wiki/'
 // Old Wiki.js URLs (/en/*, mixed case, legacy device paths, moved pages). See src/lib/redirects.mjs.
-const { redirects } = buildRedirects({ contentDir, publicDir });
+const { redirects } = buildRedirects({ contentDir, publicDir, base });
 
 export default defineConfig({
-  site: 'https://wiki.bananahackers.net',
+  site: siteUrl.origin,
+  base,
   output: 'static',
   // 'directory' (default) is the only format where GitHub Pages serves both /x and /x/.
   build: { format: 'directory' },
@@ -36,7 +43,7 @@ export default defineConfig({
       smartypants: false,
       // Wiki.js dialect first ({.attrs}, callouts, heading ids); then single newlines -> <br>.
       // remarkLinks rewrites internal links to canonical URLs and fails the build on broken ones.
-      remarkPlugins: [remarkWikijs, [remarkLinks, { contentDir, publicDir }], remarkBreaks],
+      remarkPlugins: [remarkWikijs, [remarkLinks, { contentDir, publicDir, base }], remarkBreaks],
     }),
   },
 });

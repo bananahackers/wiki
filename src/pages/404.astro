@@ -6,11 +6,12 @@ import WikiPage from '../layouts/WikiPage.astro';
 import { buildRedirects, fallbackScript } from '../lib/redirects.mjs';
 
 // Pages are bundled before rendering, so resolve from the project root (astro runs there).
-const script = fallbackScript(buildRedirects({ contentDir: resolve('src/content/wiki'), publicDir: resolve('public') }));
+const base = import.meta.env.BASE_URL;
+const script = fallbackScript({ ...buildRedirects({ contentDir: resolve('src/content/wiki'), publicDir: resolve('public'), base }), base });
 ---
 <WikiPage title="Page not found" noindex>
   <script is:inline set:html={script} />
-  <p>This page doesn't exist (anymore). Try the <a href="/">home page</a> or the navigation.</p>
+  <p>This page doesn't exist (anymore). Try the <a href={base}>home page</a> or the navigation.</p>
   <p>
     If you followed a link from another site, the page may not have been ported to the new wiki yet;
     please <a href="https://github.com/bananahackers/wiki/issues">open an issue</a>.
