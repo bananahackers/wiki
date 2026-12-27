@@ -1,0 +1,15 @@
+# External link check (https://lychee.cli.rs), run weekly by .github/workflows/external-links.yml.
+# Internal links are checked by `pnpm check:links` instead. Run it locally with:
+#   lychee --root-dir "$PWD/public" 'src/content/wiki/**/*.md'
+
+# Only web links. Root-relative links ("/root/") resolve under --root-dir to file:// URLs,
+# which this skips.
+scheme = ["https", "http"]
+
+# Many sites answer bots with 403 (Cloudflare and similar) or 429 (rate limit): not dead.
+accept = ["200..=299", "403", "429"]
+
+max_concurrency = 16
+timeout = 20
+max_retries = 2
+no_progress = true

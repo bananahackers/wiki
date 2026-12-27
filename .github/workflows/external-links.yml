@@ -1,0 +1,59 @@
+# Weekly check of the external links in the wiki pages (settings: lychee.toml). It never blocks
+# anything: broken links are listed in one issue, "Broken external links", which is updated on
+# every run and closed once all links work again. Internal links are checked on every build.
+name: External links
+
+on:
+  schedule:
+    - cron: '17 4 * * 1' # Mondays 04:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.repository == 'bananahackers/wiki' # not in forks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # Third-party action: pinned to v2.9.0 by commit.
+      - name: Check links
+        id: lychee
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --config lychee.toml --root-dir "${{ github.workspace }}/public" 'src/content/wiki/**/*.md'
+          fail: false
+      - name: Update the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXIT_CODE: ${{ steps.lychee.outputs.exit_code }}
+        run: |
+          # lychee exits with 2 when links are broken; anything else non-zero is a failed run.
+          if [ "$EXIT_CODE" != 0 ] && [ "$EXIT_CODE" != 2 ]; then
+            echo "lychee failed (exit code $EXIT_CODE)"; exit 1
+          fi
+          title="Broken external links"
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" \
+            --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -n 1)
+          if [ "$EXIT_CODE" = 2 ]; then
+            {
+              echo "Found by the weekly [external link check]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)."
+              echo "This issue is updated on every run and closed when all links work."
+              echo
+              cat lychee/out.md
+            } > report.md
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --repo "$GITHUB_REPOSITORY" --body-file report.md
+            else
+              gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file report.md
+            fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --repo "$GITHUB_REPOSITORY" --comment "All external links work again."
+          fi

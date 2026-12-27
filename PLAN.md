@@ -317,7 +317,11 @@ after the page-diff check passes.
   - Add an alias map for name variants (e.g. `Cyan` / `cyan2048`).
   - Leaderboard by pages authored and last edit, from frontmatter. Git stats can
     come later.
-- **External links.** A scheduled lychee job that reports and does not block.
+- **External links.** Done. `.github/workflows/external-links.yml` runs lychee (settings in
+  `lychee.toml`) every Monday on the page sources and never blocks anything. Broken links go
+  into one issue, "Broken external links", which is updated on each run and closed when all
+  links work. Bot-blocking answers (403, 429) count as working. The first local run found 99
+  broken links out of about 800, mostly old MDN, KaiOS developer and KaiOS Store pages.
 - **KaiOS polish.** Test on a real device, with focus and softkey ergonomics and
   page-weight budgets.
 
