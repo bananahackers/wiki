@@ -98,7 +98,7 @@ Some additional ideas for wiki topics. (additional to the information that we tr
 | AT&amp;T Cingular Flex 2/Cricket Debut Flex | 3.1 | 🔒 | ADB reports as unauthorized.Credits to u/canyouswim73 on Reddit for confirming |
 | Cricket Debut Flip | 3.1 | 🔒 | ADB reports as unauthorized |
 | TCL Flip Pro | 3.0 | 🔒 | ADB fails to detect device |
-| IRIS Flip | 3.1 | 🔒 | First phone with eSIM support and 1GB of RAM. To enable ADB access, dial *#*#9527#*#*. DevTools is restricted for now |
+| IRIS Flip | 3.1 | 🔒 | First phone with eSIM support and 1GB of RAM. To enable ADB access, dial `*#*#9527#*#*`. DevTools is restricted for now |
 | myPhone Up Smart 3G | 2.5.1.1 | ❓ |
 | myPhone Up Smart LTE | 2.5.3.1 | 🔒 | ADB reports as unauthorized |
 | Crosscall Core-S4 | 2.5.3.2 | ✅ | No engmode-extension apps |

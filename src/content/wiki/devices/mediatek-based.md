@@ -53,6 +53,6 @@ On this KaiOS device sold in Pakistan, you can use the "cache injection" method 
 
 ### Sigma X-Style S3500 sKai
 
-The first exclusive Ukrainian KaiOS phone, based upon MediaTek MT6572, runs an heavily customized KaiOS 2.5.1.1 version. The recovery menu shows up the KOT49H marking, which means it's based upon Android 4.4.2 low-level base, and release-keys. Recovery, which is entered by powering up while holding #, shows a way of custom userdata backup/restore system. Among known working codes are *#06#, *#07# (SAR level, shows 0), *#2886# (KaiOS MMI test), *#8378269# (cut-down MTK Engineering menu) and *#*#0574#*#* (MTKLogger). The "app:// URL" trick has been fixed, so we can't view the app asset contents from browser.
+The first exclusive Ukrainian KaiOS phone, based upon MediaTek MT6572, runs an heavily customized KaiOS 2.5.1.1 version. The recovery menu shows up the KOT49H marking, which means it's based upon Android 4.4.2 low-level base, and release-keys. Recovery, which is entered by powering up while holding #, shows a way of custom userdata backup/restore system. Among known working codes are `*#06#`, `*#07#` (SAR level, shows 0), `*#2886#` (KaiOS MMI test), `*#8378269#` (cut-down MTK Engineering menu) and `*#*#0574#*#*` (MTKLogger). The "app:// URL" trick has been fixed, so we can't view the app asset contents from browser.
 [Source](https://groups.google.com/forum/#!topic/bananahackers/DrA8CH8L7Yk).
 [take a look to cain.bananahackers.net](https://cain.bananahackers.net/)
