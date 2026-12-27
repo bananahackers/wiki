@@ -89,6 +89,14 @@ details { margin: 1em 0; }
 summary { cursor: pointer; font-weight: 600; }
 summary[dir="rtl"] { direction: ltr; text-align: left; }
 iframe { max-width: 100%; border: 0; }
+/* Copy button: inserted by script only where the Clipboard API works (never on KaiOS 2.5). */
+.code-block { position: relative; }
+.copy-button {
+  position: absolute; top: .4em; right: .4em; padding: .1em .5em;
+  border: 1px solid var(--border); border-radius: 4px; background: var(--bg); color: var(--text);
+  font: inherit; font-size: .8rem; cursor: pointer; opacity: .85;
+}
+.copy-button:hover, .copy-button:focus { opacity: 1; }
 
 /* ---------- Shiki (dual themes: light by default, dark via html.dark) ---------- */
 .astro-code { background-color: var(--bg-soft) !important; }
