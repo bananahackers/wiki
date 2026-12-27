@@ -24,7 +24,7 @@ The application that takes care of the clock alarm is located in*
 */system/b2g/webapps/clock.gaiamobile.org, you can safely extract
 it from the system ROM using the command:*
 
-```
+```shell
 adb pull /system/b2g/webapps/clock.gaiamobile.org
 ```
 
@@ -86,7 +86,7 @@ To install our custom Clock app, use WebIDE, like any other third party app. The
 
 1. Get the `webapps.json` file:
 
-```
+```shell
 adb pull /data/local/webapps/webapps.json
 ```
 
@@ -102,7 +102,7 @@ Use again the [JSONLint](https://jsonlint.com/?code=) website o verify that the 
 
 1. Afther this change push the `webapps.json` file in its place and reboot the phone:
 
-```
+```shell
 adb push webapps.json /data/local/webapps/
 adb reboot
 ```

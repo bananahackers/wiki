@@ -108,7 +108,7 @@ If the flashing doesn't succeed:
 
 Use the following commands from (rooted) ADB shell:
 
-```
+```shell
 adb shell
 echo 'root' > /cache/__post_reset_cmd__
 reboot
@@ -142,7 +142,7 @@ In theory, you can also just modify `/cache` partition to include this `__post_r
 
    - 2.3. Put the phone into the Fastboot mode with the following command (the script is in the archive):
 
-     ```
+     ```shell
      python3 mtk-bootseq.py FASTBOOT your_port
      ```
 
@@ -150,13 +150,13 @@ In theory, you can also just modify `/cache` partition to include this `__post_r
 
 3. Flash the prepared cache image (the image is in the archive):
 
-   ```
+   ```shell
    fastboot flash cache cache-jb.img -u
    ```
 
 4. Reconnect the USB cable and perform NORMAL reboot:
 
-   ```
+   ```shell
    fastboot reboot
    ```
 
@@ -166,7 +166,7 @@ In theory, you can also just modify `/cache` partition to include this `__post_r
 
 7. Reboot the system into recovery - use the combination for your device to get into it, or enable ADB+DevTools access and run:
 
-   ```
+   ```shell
    adb reboot recovery
    ```
 

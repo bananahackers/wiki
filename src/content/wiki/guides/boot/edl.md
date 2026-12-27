@@ -104,11 +104,11 @@ Once you've decided which EDL package you want to use, find and download the cor
 ### Linux
 
 1. Open Terminal and install Python and `pip3` from your operating system's package manager i.e.
-   ```
+   ```shell
    sudo apt-get install python pip3 adb
    ```
 2. Then, type this to install the dependencies for EDL tools:
-   ```
+   ```shell
    sudo -H pip3 install pyusb pyserial capstone keystone-engine docopt
    ```
 3. Switch your phone to EDL mode and connect it to your computer.
@@ -124,7 +124,7 @@ We'll be using Homebrew to quickly set up Python, `pip3` and dependencies for th
 
 1. Follow the instructions to install Homebrew on [its homepage](https://brew.sh). Basically just open Terminal and copy the long streak of code shown on the page, and type your password when prompted.
 2. While you're in Terminal, type this into the command-line:
-   ```
+   ```shell
    brew install python android-platform-tools libusb &&
    pip3 install pyusb pyserial capstone keystone-engine docopt
    ```
@@ -137,7 +137,7 @@ We'll be using Homebrew to quickly set up Python, `pip3` and dependencies for th
    ![python.png](/edl/python.png)
 
 2. Open Command Prompt with administrator privileges and run this command:
-   ```
+   ```shell
    pip3 install pyusb pyserial capstone keystone-engine docopt
    ```
    ![pythoooon.png](/edl/pythoooon.png)
@@ -170,41 +170,41 @@ Open Terminal/Command Prompt and use `cd` to redirect to the EDL tools folder yo
 {.is-info}
 
 1. **Get the GPT partition table layout:**
-   ```
+   ```shell
    python edl.py printgpt --loader=[loader.mbn]
    ```
 
 2. **Dump the content of partition(s):**
-   ```
+   ```shell
    python edl.py r [partition1,partition2...] [file1,file2...] --loader=[loader.mbn]
    ```
    i.e. `python edl.py r boot boot.img --loader=8k.mbn`
    `python edl.py r boot,system boot.img,system.img --loader=2720.mbn`
 
    You can dump the content of multiple partitions with:
-   ```
+   ```shell
    python edl.py rl [folder_dir] --skip=[partition_name] --genxml --loader=[loader.mbn]
    ```
    i.e. `python edl.py rl dumps --skip=userdata,cache --genxml` will dump the content of all partitions in the phone's filesystem into `dumps` directory, EXCEPT `userdata` and `cache`, and also generate a `rawprogram0.xml` in the process.
 
 3. **Flash an image file onto a partition:**
-   ```
+   ```shell
    python edl.py w [partition_name] [filename] --loader=[loader.mbn]
    ```
    i.e. `python edl.py w boot boot.img --loader=8k.mbn`
 
    You can flash multiple images in a directory to respective partitions:
-   ```
+   ```shell
    python edl.py wl [folder_dir] --loader=[loader.mbn]
    ```
 
 4. **Erase the content of a partition:**
-   ```
+   ```shell
    python edl.py e [partition_name] --loader=[loader.mbn]
    ```
 
 5. **Reboot the phone:**
-   ```
+   ```shell
    python edl.py reset
    ```
    For the full list of commands, including dumping/writing raw BIN image files and sectors, you can type `python edl.py -h` or consult the tool's [GitHub repository](https://github.com/bkerler/edl).
@@ -217,29 +217,29 @@ Open Terminal/Command Prompt and use `cd` to redirect to the EDL tools folder yo
 {.is-info}
 
 1. **Get the GPT partition table layout:**
-   ```
+   ```shell
    python edl.py -loader [loader.mbn] -printgpt
    ```
 
 2. **Dump the content of partition(s):**
-   ```
+   ```shell
    python edl.py -loader [loader.mbn] r [partition_name] [filename]
    ```
    i.e. `python edl.py -loader 2720.mbn -r boot boot.img`
 
 3. **Flash an image file onto a partition:**
-   ```
+   ```shell
    python edl.py -loader [loader.mbn] w [partition_name] [filename]
    ```
    i.e. `python edl.py -loader 800t.mbn w boot boot.img`
 
 4. **Erase the content of a partition:**
-   ```
+   ```shell
    python edl.py -loader [loader.mbn] e [partition_name]
    ```
 
 5. **Reboot the phone:**
-   ```
+   ```shell
    python edl.py reset
    ```
 

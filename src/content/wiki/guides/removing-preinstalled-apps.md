@@ -42,7 +42,7 @@ There are two ways, debending on the use of the "telnet" protocol or a direct ro
 
 2. Get the `webapps.json` file from the `/data` partition:
 
-   ```
+   ```shell
    adb shell
    busybox telnet localhost
    cp /data/local/webapps/webapps.json /sdcard/
@@ -57,14 +57,14 @@ There are two ways, debending on the use of the "telnet" protocol or a direct ro
 
     * To have a modded copy of webapps.json on device's temp-folder.
 
-   ```
+   ```shell
    adb push webapps.json /data/local/tmp
    ```
 
     * To replace the 'real' file `webapps.json`:
     
 
-   ```
+   ```shell
    adb shell
    busybox telnet localhost
    cd /data/local/webapps
@@ -103,18 +103,18 @@ But until factory-reset the apps are gone and the space on `/data` is freed.
 
 2. Get the webapps.json file from the `/data` partition:
 
-   ```
+   ```shell
    adb pull /data/local/webapps/webapps.json_
    ```
    doing a backup of this file is recommended, from Linux / macOS:
 
-   ```
+   ```shell
    cp webapps.json webapps.json.bak_
    ```
 
    from Windows (PowerShell), assuming ADB is installed in "C":
 
-   ```
+   ```powershell
    Copy-Item -Path C://webapps.json -Destination C://webapps.json.bak
    ```
 
@@ -122,13 +122,13 @@ But until factory-reset the apps are gone and the space on `/data` is freed.
 
 4. Push the `webapps.json` on `/data/local/webapps`:
 
-   ```
+   ```shell
    adb push webapps.json /data/local/webapps/
    ```
 
 5. If all is correct and without errors:
 
-   ```
+   ```shell
    adb reboot
    ```
 

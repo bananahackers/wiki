@@ -26,7 +26,7 @@ Recovery Mode is a way of starting a device from which it is possible to manage 
 
 To access it through ADB use the command:
 
-```
+```shell
 adb reboot recovery
 ```
 
@@ -49,12 +49,12 @@ However it is possible to use a personalized Recovery also temporarily, and then
 
 Use [temporary root access](/root/temporary-root) on your device and perform `dd` from ADB shell:
 
-```
+```shell
 dd if=/dev/block/bootdevice/by-name/recovery of=/sdcard/recovery.img bs=2048
 ```
 
 the `recovery.img` file will be saved on the SD card. And you can pull it via `adb pull`:
-```
+```shell
 adb pull /sdcard/recovery.img
 ```
 
@@ -79,7 +79,7 @@ In addition, ADB root support can also be implemented using a ADBD rooted binary
 
  - a. in this way you extract the recovery.img and the internal `initrd.img` that contains the essential files
 
-    ```
+    ```shell
     abootimg -x recovery.img
     abootimg-unpack-initrd
     ```
@@ -87,7 +87,7 @@ In addition, ADB root support can also be implemented using a ADBD rooted binary
 - b. with these commands you remove the stock dev-keys in
     /ramdisk/res/ and replace them with the keys from the keys.v12 file
 
-   ```
+   ```shell
    rm ramdisk/res/keys
    cp keys.v12 ramdisk/res/keys
    ```
@@ -98,14 +98,14 @@ In addition, ADB root support can also be implemented using a ADBD rooted binary
 
  - b1. with these commands you remove the stock ADBD binary in /ramdisk/sbin/ and replace it with the new one
 
-   ```
+   ```shell
    rm ramdisk/sbin/adbd
    cp adbd ramdisk/sbin/adbd
    ```
 
  - b2. now you have to edit the default.prop file in this main folder
 
-    ```
+    ```shell
     cp ramdisk/default.prop ./
     ```
 
@@ -119,14 +119,14 @@ In addition, ADB root support can also be implemented using a ADBD rooted binary
 
     now push again the default.prop file in its place:
 
-    ```
+    ```shell
     rm ramdisk/default.prop
     cp default.prop ramdisk/default.prop
     ```
 
  - c. with these commands you remove initrd.img from the main folder, repack the new one end rewrite it in recovery.img
 
-    ```
+    ```shell
     rm initrd.img
     abootimg-pack-initrd
     abootimg -u recovery.img -r initrd.img
@@ -151,7 +151,7 @@ In this part of the guide we will follow two steps, everything depends on whethe
 
 5. Replace the Recovery with the following commands:
 
-   ```
+   ```shell
    adb shell
    dd if=/dev/block/bootdevice/by-name/recovery of=/sdcard/recovery-backup.img bs=2048
    dd if=/sdcard/recovery.img of=/dev/block/bootdevice/by-name/recovery
@@ -182,7 +182,7 @@ the first boot because the file `/system/bin/install-recovery.sh`.
      - a. Now we need to disable integrity checking from the system
        partition. This will block official updates, but you can always restore it if you first backup your system partition, in this way:
 
-       ```
+       ```shell
        dd if=/dev/block/bootdevice/by-name/system of=/sdcard/system-backup.img
        bs=2048
        ```

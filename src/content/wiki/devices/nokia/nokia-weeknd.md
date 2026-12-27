@@ -28,7 +28,7 @@ Don't confuse the Power/End call key on the keypad (right below the Back key) wi
 With the phone powered off, press and hold both the Power/End call key on the keypad and the Volume down button. When the boot splash screen (KaiOS logo) shows, release the Power/End call key, but keep holding Volume down until the bootloader menu appears.
 
 From here, to interact with the Fastboot interface, you need to connect your phone to a computer with an USB cable, and have the `fastboot` CLI tool on the computer. On macOS and Linux, `fastboot` should be included in the `android-tools` package, which you can install from Homebrew or your package manager:
-```
+```shell
 brew install android-tools
 ```
 On Windows, you can get `fastboot` from the Android SDK Platform Tools package by following [Sideloading and debugging third-party applications/ADB and WebIDE](/development/webide); you may want to install Google's INF driver so that the computer can see your phone in Fastboot mode (right-click the `android_winusb.inf` file and click Install; requires administrator privileges). Otherwise, you can also open Device Manager (`devmgmt.msc`), look for an "Android" device with an exclamation mark, right click and select *Install Driver...*, *Browse my computer for drivers*, *Let me pick from a list of device drivers on my computer*, *Have Disk...* and select the INF file.
@@ -36,7 +36,7 @@ On Windows, you can get `fastboot` from the Android SDK Platform Tools package b
 Once the driver is installed, you should see your phone in Device Manager as *Android Bootloader Interface*.
   
 If you want to wipe all data on the phone and reset it to factory settings:
-```
+```shell
 fastboot oem sudo
 fastboot erase userdata
 fastboot erase cache

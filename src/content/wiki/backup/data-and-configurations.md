@@ -28,7 +28,7 @@ You need these permissions:
 Dependencies:
 - ADB shell
 
-```
+```shell
 mkdir local && cd ./local && adb pull /data/local/webapps && adb pull /data/local/permissions.sqlite && adb pull /data/local/storage && adb pull /data/local/config && cd`
 ```
 
@@ -42,7 +42,7 @@ You need these permissions:
 - [Root](/root)
 - [Debug mode](/development/debug-mode)
 
-```
+```shell
 adb push local /data/
 adb reboot
 ```

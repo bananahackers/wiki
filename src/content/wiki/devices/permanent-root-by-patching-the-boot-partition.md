@@ -154,12 +154,12 @@ python3 -m venv .venv && source .venv/bin/activate
 Download and install the dependencies for edl.py from PyPI, using `pip`:
 
 - bkerler's EDL:
-	```
+	```shell
   pip3 install -r requirements.txt
   ```
   
 - andybalholm's EDL:
-	```
+	```shell
   pip3 install pyusb pyserial keystone-engine capstone docopt setuptools
   ```
   
@@ -204,7 +204,7 @@ Follow the instructions to install [Homebrew](https://brew.sh) on its homepage.
 
 Download and install the Android SDK Platform Tools package, latest version of Python 3, `libusb` and Git formulae:
 
-```
+```shell
 brew install python android-platform-tools libusb git
 ```
 
@@ -230,12 +230,12 @@ python3 -m venv .venv && source .venv/bin/activate
 Download and install the dependencies for edl.py from PyPI, using `pip`:
 
 - bkerler's EDL:
-	```
+	```shell
   pip3 install -r requirements.txt
   ```
   
 - andybalholm's EDL:
-	```
+	```shell
   pip3 install pyusb pyserial keystone-engine capstone docopt setuptools
   ```
 
@@ -267,7 +267,7 @@ In both cases, the screen should flash the 'enabled by KaiOS' logo then become b
    
 4. Download and install [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) so we can clone/download the EDL tool repository (default configuration is good). If you're using Windows 10 or later and have [App Installer](ms-windows-store://pdp?hl=en-us&gl=us&productid=9nblggh4nns1) installed, you can do so with `winget`:
 
-	 ```
+	 ```bat
    winget install --id Git.Git -e --source winget
 	 ```
 

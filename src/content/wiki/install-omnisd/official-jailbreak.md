@@ -72,7 +72,7 @@ OmniSD accepts app packages in the `.zip` format with a specific structure. An a
 
 3. `metadata.json` file in the following format:
 
-```
+```json
 {"version": 1, "manifestURL": "app://[your_app_id]/manifest.webapp"},
 ```
 

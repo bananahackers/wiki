@@ -19,7 +19,7 @@ wikijs:
 
 We often find devices on the market that have the ability to run ADB, but not debug. This means that it is not possible for a developer to work on it easily. You can check the problem with this command:
 
-```
+```shell
 adb shell getprop ro.secure
 ```
 it should return 1 as output.
@@ -62,7 +62,7 @@ In this guide I will show you how to use some simple ADB commands in detail to p
 
 Where read-only can be accessed we can explore the device, particularly in the system partition, using the "ls" command. To know the basic commands available on the system, we can type the command:
 
-``` 
+```shell
 adb shell ls /system/bin
 ```
 
@@ -72,7 +72,7 @@ Often the pull command works to extract single files or even a complete folder (
 
 - To get the folder containing all the pre-installed applications:
 
-``` 
+```shell
 adb pull /system/b2g/webapps 
 ```
 
@@ -84,7 +84,7 @@ Now you can start a thorough search to find all possible information, such as se
 
 1. Now that you've downloaded the "webapps" folder, extract all the application.zip files contained in the sub-folders:
 
-   ``` 
+   ```shell
    for f in $(find . -type d); do
        unzip $f/application.zip -d $f/app/;
    done 
@@ -94,7 +94,7 @@ Now you can start a thorough search to find all possible information, such as se
 
 2. Run the search filter, here for example there are the various correspondences to the sequences between # and * and the numbers from 0 to 9:
 
-   ``` 
+   ```shell
    grep -EIro 'debug' . 
    ```
 
@@ -106,7 +106,7 @@ Now you can start a thorough search to find all possible information, such as se
 
 Busybox is a very important binary file within Linux systems, as it allows you to perform all possible actions with root privileges, that's why many manufacturers remove it from their devices. It is usually found in /system/bin, but if it is removed you can take advantage of it from the [busybox official website](https://busybox.net) (you can also rename it to made it easier to use, for example "busybox-armv7l" become "busybox") from a more accessible path for a common user:
 
-```
+```shell
 adb push busybox /data/local/tmp
 adb shell
 cd /data/local/tmp
@@ -118,7 +118,7 @@ The shell will respond by showing all commands available in busybox. You can rep
 
 After placing "busybox" in /data/local/tmp and enabling local permissions, you can extract a copy of many system files to a .tar archive on the SD card with the command:
 
-``` 
+```shell
 ./busybox tar -cvf /sdcard/system.tar /system 
 ```
 
@@ -142,7 +142,7 @@ Download one between [tnroot](https://groups.google.com/group/bananahackers/atta
 
 1) perform the commands -
 
-   ``` 
+   ```shell
    adb push SCRIPT /data/local/tmp
    adb shell
    cd /data/local/tmp

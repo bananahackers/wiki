@@ -62,7 +62,7 @@ device...but how?
 #### Devices that do not allow for adb root/remount
 If you have ADB access but without debugging, you can check the problem in this 
 way:
-```
+```shell
 adb shell getprop ro.secure
 ```
 

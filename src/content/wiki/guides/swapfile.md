@@ -49,7 +49,7 @@ Creating a swapfile on your phone's internal storage and direct the system to us
 2. Get a [temporary root access](/root/temporary-root). Remember, the following commands are written if you use Telnetd app, but you can get root in a easier way using Wallace and ADBRoot. Using them you don't need to write `busybox` or `busybox telnet localhost` and just write `exit` one time.
 
 3. Create the swapfile and push the file init into a new folder:
-   ```
+   ```shell
    adb shell
    busybox telnet localhost
    mount -o remount,rw /system
@@ -67,7 +67,7 @@ Creating a swapfile on your phone's internal storage and direct the system to us
 
    __NOTE: This will interrupt system updates, so [make a backup of the "system" partition](/backup/) so that you can restore everything in the future, when necessary.__
 
-   ```
+   ```shell
    adb shell
    busybox telnet localhost
    mount -o remount,rw /system
@@ -82,7 +82,7 @@ Creating a swapfile on your phone's internal storage and direct the system to us
 ## Verifying
 
 To verify that everything works correctly, run from the terminal:
-```
+```shell
 adb shell
 B2G-info
 ```

@@ -39,7 +39,7 @@ We can copy the pre-installed applications from the system ROM and modify them a
 
 1. Get a [temporary root access](/root/temporary-root) on your phone, then get a copy of the webapps folders of both `/system` and `/data`:
 
-   ```
+   ```shell
    adb pull /system/b2g/webapps webapps-system
    adb pull /data/local/webapps
    ```
@@ -66,7 +66,7 @@ We can copy the pre-installed applications from the system ROM and modify them a
 
 4. Afther this change push the webapps folder in its place and reboot the phone:
 
-   ```
+   ```shell
    adb push webapps /data/local/
    adb reboot
    ```
@@ -99,7 +99,7 @@ As we have already seen, all we have to patch are the `webapps` folder and the `
 
 [Using a root access](/root/temporary-root) we can easily extract all this into a folder called local with this command:
 
-```
+```shell
 mkdir local &&
 cd ./local &&
 adb pull /data/local/webapps &&
@@ -111,7 +111,7 @@ cd
 
 To install it on another device simply use the command ([always with root access](/root/temporary-root)):
 
-```
+```shell
 adb push local /data/
 adb reboot
 ```

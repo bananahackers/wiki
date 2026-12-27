@@ -42,7 +42,7 @@ Waiting for the KaiOS 2.5.2 update, on Nokia 8110 4G we can use a third party mo
 
 1. Get a copy of the system.gaiamobile.org application's folder from the system:
 
-   ```
+   ```shell
    adb pull /system/b2g/webapps/system.gaiamobile.org
    ```
 
@@ -103,7 +103,7 @@ Just download `task_manager.js`, `hardware_buttons.js` and `app_window_manager.j
 
 1. Get a copy of the `system.gaiamobile.org` application's folder from the system:
 
-   ```
+   ```shell
    adb pull /system/b2g/webapps/system.gaiamobile.org
    ```
 
@@ -111,13 +111,13 @@ Just download `task_manager.js`, `hardware_buttons.js` and `app_window_manager.j
 
 3. Push the app and its folder on the data partition, exactly in `/data/local/webapps` using a [temporary root access](/root/temporary-root):
 
-   ```
+   ```shell
    adb push system.gaiamobile.org /data/local/webapps
    ```
 
 4. Get the `webapps.json` file:
 
-   ```
+   ```shell
    adb pull /data/local/webapps/webapps.json
    ```
 
@@ -133,7 +133,7 @@ Just download `task_manager.js`, `hardware_buttons.js` and `app_window_manager.j
 
 5. Afther this change push the `webapps.json` file in its place and reboot the phone:
 
-   ```
+   ```shell
    adb push webapps.json /data/local/webapps/
    adb reboot
    ```

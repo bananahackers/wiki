@@ -45,11 +45,11 @@ Our clean dumps, combined with the tools that massively restore the partitions, 
 You can read the logs in three ways:
 
 1.) From adb shell, as root, we can read the logs list with the following command:
-```
+```shell
 ls /cache/recovery
 ```
 Usually the errors are listed in the last_log file, you can read it in this way:
-```
+```shell
 more /cache/recovery/last_log
 ```
 2.) From Recovery Mode select "`view recovery logs`";
@@ -57,11 +57,11 @@ more /cache/recovery/last_log
 3.) Copy the cache partition with this command, as root:
 
 - On Qualcomm-based phones
-```
+```shell
 dd if=/dev/block/bootdevice/by-name/cache of=/sdcard/cache.img bs=2048
 ```
 - On Spreadtrum-based phones
-```
+```shell
 dd if=/dev/block/platform/soc/by-name/cache of=/sdcard/cache.img bs=2048
 ```
 

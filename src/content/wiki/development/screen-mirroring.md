@@ -42,7 +42,7 @@ KaiScr is is a project with two scripts: `kailive.py` and `kaiscr.py`. The first
 ### `kaiscr.py`
 
 Run the script with `-h` to see how you should use it:
-```
+```shell
 python3 kaiscr.py -h
 ```
 Then it will print the usage to standard output:
@@ -65,7 +65,7 @@ optional arguments:
 #### Example: Making a GIF animation
 Assuming you are on Linux and you have ImageMagick installed, use these commands to take 100 screenshots and then convert them to a GIF:
 
-```
+```shell
 python3 kaiscr.py --count 100 --prefix shot
 # ... after the script finished its task ...
 convert -delay 5 -loop 0 shot*.png shots.gif
@@ -76,13 +76,13 @@ Then you'll have `shots.gif`.
 #### Example: Making a .mp4
 convert them to a .mp4 with memcoder
 
-```
+```shell
 mencoder mf://*.png -mf w=800:h=600:fps=20:type=png   -ovc lavc -lavcopts vcodec=mpeg4:mbd=2:trell -oac copy -o output.mp4
 ```
 
 ### `kailive.py` 
 You only need to run the script after you have forwarded the debugger-socket:
-```
+```shell
 python3 kailive.py
 ```
 Press <kbd>q</kbd> anytime to exit.

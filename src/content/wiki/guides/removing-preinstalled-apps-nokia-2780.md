@@ -35,7 +35,7 @@ First, acquire temporary root access via the methods detailed above.
 
 Next, grab the apps.sqlite file from the device via `adb shell`
 
-```
+```shell
  adb shell
   su
   cp /data/local/webapps/apps.sqlite /sdcard/
@@ -52,7 +52,7 @@ Once you're satisfied with the needed changes, save the database.
 
 Reconnect the SD card to your Nokia and copy the modified database back over to your device. We will also be deleting the `apps.sqlite-wal` and `apps.sqlite-shm` files. These are temporary files used by the sqlite database.
 
-```
+```shell
  adb shell
   su
   cp /sdcard/apps.sqlite /sdcard/ /data/local/webapps/

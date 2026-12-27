@@ -87,7 +87,7 @@ recognized on Linux, we can rely on this manual configuration (from [here](https
 
 1. Download and install the Android rules using this long command:
 
-   ```
+   ```shell
    wget -S -O - https://raw.githubusercontent.com/cm-b2g/B2G/1230463/tools/51-android.rules |
    sudo tee >/dev/null /etc/udev/rules.d/51-android.rules;
    sudo udevadm control --reload-rules
@@ -113,7 +113,7 @@ recognized on Linux, we can rely on this manual configuration (from [here](https
 
 4. Run the command:
 
-   ```
+   ```shell
    sudo chmod a+r /etc/udev/rules.d/51-android.rules
    ```
 

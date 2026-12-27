@@ -255,7 +255,7 @@ should find something like this:
 5. Afther this change push the webapps.json file in its place and
 reboot the phone:
 
-   ```
+   ```shell
    adb push webapps.json /data/local/webapps/
    adb reboot
    ```
@@ -279,7 +279,7 @@ After enabling vibration shortcut (read above) come back here. This is what we a
 
 1. Get a copy of the `system.gaiamobile.org` application\'s folder from the system:
 
-   ```
+   ```shell
    adb pull /system/b2g/webapps/
    system.gaiamobile.org
    ```
@@ -294,7 +294,7 @@ After enabling vibration shortcut (read above) come back here. This is what we a
 
    add this new line below it:
 
-   ```
+   ```js
    window.addEventListener('holdstar', this);
    ```
 
@@ -360,7 +360,7 @@ After enabling vibration shortcut (read above) come back here. This is what we a
 
 8. After this change push the webapps.json file in its place and
 reboot the phone:
-   ```
+   ```shell
    adb push webapps.json /data/local/webapps/
    adb reboot
    ```

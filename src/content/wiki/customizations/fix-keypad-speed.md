@@ -36,13 +36,13 @@ is the solution to fix it:
 3. Push the app and its folder on the data partition, exactly in `/data/local/webapps` 
 using [temporary root access](/root/temporary-root):
 
-   ```
+   ```shell
    adb push keyboard.gaiamobile.org /data/local/webapps
    ```
 
 4. Get `webapps.json` file:
 
-   ```
+   ```shell
    adb pull /data/local/webapps/webapps.json
    ```
 
@@ -59,7 +59,7 @@ using [temporary root access](/root/temporary-root):
    is correct.
 
 5. After this change push `webapps.json` file in its place and reboot the phone:
-   ```
+   ```shell
    adb push webapps.json /data/local/webapps/
    adb reboot
    ```

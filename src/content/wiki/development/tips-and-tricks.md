@@ -14,6 +14,6 @@ wikijs:
 
 ## Change in-app status bar colour
 
-```
+```html
 <meta name="theme-color" content="rgb(255, 255, 255)">
 ```

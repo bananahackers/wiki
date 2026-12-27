@@ -116,7 +116,7 @@ This is probably the easiest and most versatile way of jailbreaking most existin
 
 It just calls a hidden activity in the Settings app that opens the developer menu directly:
 
-```
+```js
 new MozActivity({name: "configure",
                  data: {target: "device",
                         section: "developer"}})

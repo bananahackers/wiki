@@ -48,7 +48,7 @@ Now that you have tha `application.zip` file, you can act in two different ways:
 
 5. Afther this change push the `webapps.json` file in its place and reboot the phone:
 
-   ```
+   ```shell
    adb push webapps.json /data/local/webapps/
    adb reboot
    ```

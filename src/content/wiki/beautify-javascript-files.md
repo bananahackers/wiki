@@ -19,19 +19,19 @@ You can use several tools, online and offline to beautify a Javascript file maki
 
 If you already have NodeJS installed, you can use `prettier` which is used in various web apps(KaiOS or otherwise) to make the code "pretty". To install it globally:
 
-```
+```shell
 npm i prettier -g
 ```
 
 To use it on some file:
 
-```
+```shell
 npx prettier --write file.js
 ```
 
 or to use it on all files in the current directory, including CSS and HTML to make them pretty:
 
-```
+```shell
 npx prettier --write .
 ```
 

@@ -21,14 +21,14 @@ If you own a dual-SIM version of 8110 but never need another SIM card,
 you can switch the phone to a single-SIM mode to conserve some battery
 life. To do this, run the following commands:
 
-```
+```shell
 adb shell setprop persist.radio.multisim.config none
 adb reboot
 ```
 After reboot, the phone will completely start acting as a single-SIM model.
 
 To change the settings back, you\'ll need to run:
-```
+```shell
 adb shell setprop persist.radio.multisim.config dsds
 adb shell setprop persist.moz.ril.0.network_types gsm,wcdma,lte
 adb shell setprop persist.moz.ril.1.network_types gsm,wcdma,lte
@@ -46,7 +46,7 @@ for the SIM that has data transfer enabled, other being always 2G. To
 enable selection of all network types for both SIMs, issue the following
 commands:
 
-```
+```shell
 adb shell setprop persist.moz.ril.0.network_types gsm,wcdma,lte
 adb shell setprop persist.moz.ril.1.network_types gsm,wcdma,lte
 adb reboot
@@ -60,7 +60,7 @@ types for both SIMs in the \"Mobile Network & Data\" settings submenu.
 This is an old tweak for Android that works on KaiOS too. Add these
 lines in your list using these commands from the shell:
 
-```
+```shell
 adb shell 
 setprop persist.net.tcp.buffersize.wifi 524288,1048576,2097152,524288,1048576,2097152
 setprop persist.net.tcp.buffersize.umts 6144,87380,1048576,6144,87380,524288

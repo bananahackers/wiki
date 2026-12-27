@@ -36,7 +36,7 @@ See also [fullscreen behaviour](http://ukaiosdev.wikidot.com/device#toc9) and [h
 ## permissions
 Some APIs require certain permissions, these must be declared in the manifest.json file
 
-```
+```json
 "permissions": {
   "contacts": {
     "description": "Required for autocompletion in the share screen",

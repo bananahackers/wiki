@@ -24,7 +24,7 @@ This guide assumes you have your phone [rooted](/root)  and also you have [ADB](
 ## Proceedings
 Once you're at a shell with root ADB access, you need to pull two files from the filesystem: the homescreen app package and the `webapps` list. This can be done with in this way:
 
-```
+```shell
 adb pull /system/b2g/webapps/launcher.gaiamobile.org
 adb pull /data/local/webapps/webapps.json
 ```

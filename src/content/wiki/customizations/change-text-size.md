@@ -37,22 +37,22 @@ This modification does require root ADB access.
 
 1. Gain root ADB access
 2. Pull the desired app with adb:
-   ```
+   ```shell
    adb pull /system/b2g/webapps/notes.gaiamobile.org
    ```
 3. Create a working directory and extract the application.zip file:
-   ```
+   ```shell
    mkdir source
    unzip notes.gaiamobile.org/application.zip -d source
    ```
 4. Find the CSS file in question, it is usually called whatever the app's name is, or possibly "style.css"
 5. We want to edit the html body block, specifically change the line:
-   ```
+   ```css
    font-size: 10px;
    ```
    to whatever you want. I recommend 7.5px.
 6. Time to put the app back on the phone! zip up the source and use ADB to push the entire package back onto the phone, but this time we will push it to `/data/local/webapps`.
-   ```
+   ```shell
    cd source
    rm ../notes.gaiamobile.org/application.zip
    zip -r ../notes.gaiamobile.org/application.zip ./*
@@ -60,19 +60,19 @@ This modification does require root ADB access.
    adb push notes.gaiamobile.org /data/local/webapps
    ```
 7. Almost there! We just need to tell the phone to launch our newly modified system app. Pull the webapps.json file:
-   ```
+   ```shell
    adb pull /data/local/webapps.json
    ```
 8. Change the notes.gaiamobile.org basePath value:
-   ```
+   ```json
    "basePath": "/system/b2g/webapps",
    ```
    needs to change to:
-   ```
+   ```json
    "basePath": "/data/local/webapps",
    ```
 9. Push webapps.json back to the phone and reboot:
-   ```
+   ```shell
    adb push webapps.json /data/local/webapps/
    adb reboot
    ```

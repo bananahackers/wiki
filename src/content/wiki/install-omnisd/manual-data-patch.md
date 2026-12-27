@@ -35,25 +35,25 @@ Using EDL.PY for your device (for example your-firehose-x0000b.mbn) you must kno
 
 - First get the partition table layout with `-printgpt` option:
 
-```
+```shell
 python3 edl.py -loader your-firehose-x0000b.mbn -printgpt
 ```
 
 - Backup any partition *from the device with `-r [partname] [filename]` option. For instance (in our case we need to work on `userdata`):
 
-```
+```shell
 python3 edl.py -loader your-firehose-x0000b.mbn -r recovery userdata.img
 ```
 
 - To erase the partition, supply the `-e [partname]` option:
 
-```
+```shell
 python3 edl.py -loader your-firehose-x0000b.mbn -e userdata
 ```
 
 - To flash the new partition image, supply the `-w [partname] [filename]` option:
 
-```
+```shell
 python3 edl.py -loader your-firehose-x0000b.mbn -w userdata userdata.img
 ```
 
@@ -113,13 +113,13 @@ Our custom data partition is ready to make the app sideload. Using [EDL.PY](/gui
 
 - To erase the partition, supply the `-e [partname]` option:
 
-```
+```shell
 python3 edl.py -loader your-firehose-x0000b.mbn -e userdata
 ```
 
 - To flash a new partition image, supply the `-w [partname] [filename]` option:
 
-```
+```shell
 python3 edl.py -loader your-firehose-x0000b.mbn -w userdata userdata.img
 ```
 

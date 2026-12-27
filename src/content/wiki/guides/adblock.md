@@ -49,7 +49,7 @@ wikijs:
 
 6. Get a [temporary root access](/root/temporary-root). Remember, the following commands are written if you use *Telnetd* app, but you can get root in a easier way using *Wallace* and *ADBRoot*. Using them you dont need to write `busybox` or `busybox telnet localhost` and just write `exit` one time:
 
-   ```
+   ```shell
    adb shell
    busybox telnet localhost
    mount -o remount,rw /system

@@ -21,7 +21,7 @@ For minifying Javascript, CSS and/or HTML files to optimize and compress them so
 
 If you already have NodeJS installed, you can simply install [uglify-js](https://www.npmjs.com/package/uglify-js) and use it to minify any Javascript file:
 
-```
+```shell
 npm i uglify-js -g
 npx uglifyjs input.js -c -m -o output.js
 ```

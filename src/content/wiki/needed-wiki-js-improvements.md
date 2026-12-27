@@ -21,7 +21,7 @@ Url for Bugs/Issues/Feature Requests: https://github.com/Requarks/wiki/issues
 Url for Feature Requests: https://wiki.js.org/feedback/
 
 When adding something here make sure to follow the following template:
-```
+```md
 ## [Short Title]
 |||
 ------|--------------------

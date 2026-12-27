@@ -28,13 +28,13 @@ wikijs:
 Before making extreme changes, take the following precautions:
 
 1. Create a backup of the system partition and save it on the SD card. Run as [root](/root) on your device (using `adb shell`):
-   ```
+   ```shell
    dd if=/dev/block/bootdevice/by-name/system of=/sdcard/system.img bs=2048
    ```
 
 2. Place the [RestoreSystem_signed.zip](https://groups.google.com/group/bananahackers/attach/15596b0f0a6906/RestoreSystem_signed.zip?part=0.1&authuser=0)
 file on the SD card, next to system.img:
-   ```
+   ```shell
    adb push RestoreSystem_signed.zip /sdcard/
    ```
 

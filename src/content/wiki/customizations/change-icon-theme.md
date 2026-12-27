@@ -38,7 +38,7 @@ wikijs:
    Use the [JSONLint website](https://jsonlint.com/) to verify that the format is correct for any json file you want to modify.
 
 5. After this change push the webapps.json file in its place and reboot the phone:
-   ```
+   ```shell
    adb push webapps.json /data/local/webapps/
    adb reboot
    ```
