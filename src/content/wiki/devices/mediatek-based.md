@@ -17,10 +17,8 @@ All devices with Mediatek chipsets able to get the Developer menu in Settings us
 1. Use SP Flash Tool to get two backup-copies of your boot partition [SP FLASH TOOL](https://spflashtool.com/) keep one to prevent problems, and edit the other;
 2. Use MTK-Tools by Bruno Martins (on GitHub) to easily unpack / repack boot.img; [MTK-TOOLS by Bruno Martins](https://github.com/bgcngm/mtk-tools).
 3. Use a text editor and change the following values in the "default.prop" file:
-
-- `ro.debuggable` must be `1` (in this way the device is able to use debug);
-- `ro.adb.secure` must be `0` (needed to enable ADB).
-
+   - `ro.debuggable` must be `1` (in this way the device is able to use debug);
+   - `ro.adb.secure` must be `0` (needed to enable ADB).
 4. Use SP Flash Tool again to flash the boot partition. Now you're ready to use ADB normally using the jailbreak method for Mediatek-based KaiOS devices: [Mediatek Jailbreak](/install-omnisd/cache-injection).
 
 ![mediatek.png](/devices/mediatek.png)
@@ -29,19 +27,22 @@ All devices with Mediatek chipsets able to get the Developer menu in Settings us
 Thanks to Mus Tofa from [Discord](https://discord.com/invite/rQ93zEu), we also know working codes that should work on other MTK devices:
 
 
-- i)Deacativate call barring: *#33# call button
-- ii)Deactivate call waiting: *#43# call button
-- iii)Check IMEI: *#06#
-- iv)SAR Info: *#07#
-- v)MTK Logger: *#*#0574#*#*
-- vi)Enginering mode: *#364# with call button, or *#7788#, or *#*#2637643#*#* with call button, or *#*#3646633#*#* with call button, or *#8378269#
-- vii)MMI Test: *#2886#, or *#5566#, or *#8888# with call button, or *#8301#
-- viii)Hardware info: *#68140#, or *#8802# with call button
-- ix)Factory reset: *#5701#
-- x)SW Version: *#8808# with call button, or *#*#1212#
-- xi)Aging Test: *#8816#
-- xii)Version: *#87# with call button, or *#29864#* with call button.
-- [take a look to cain.bananahackers.net](https://cain.bananahackers.net/)
+| Function | Code |
+|---|---|
+| Deactivate call barring | `*#33#` + call button |
+| Deactivate call waiting | `*#43#` + call button |
+| Check IMEI | `*#06#` |
+| SAR info | `*#07#` |
+| MTK Logger | `*#*#0574#*#*` |
+| Engineering mode | `*#364#` + call button, `*#7788#`, `*#*#2637643#*#*` + call button, `*#*#3646633#*#*` + call button, or `*#8378269#` |
+| MMI test | `*#2886#`, `*#5566#`, `*#8888#` + call button, or `*#8301#` |
+| Hardware info | `*#68140#`, or `*#8802#` + call button |
+| Factory reset | `*#5701#` |
+| SW version | `*#8808#` + call button, or `*#*#1212#` |
+| Aging test | `*#8816#` |
+| Version | `*#87#` + call button, or `*#29864#*` + call button |
+
+[Take a look at cain.bananahackers.net](https://cain.bananahackers.net/).
 
 
 ### Jazz Digit 4G
