@@ -231,17 +231,38 @@ after the page-diff check passes.
     - The repo https://github.com/bananahackers/wiki/ must be public with Issues enabled
       before cutover; until then the edit, source and issue links 404.
     - Every page has an "Edit this page on GitHub" link (step 8).
-12. **Deploy.** A GitHub Actions workflow builds the site on every push to `main`.
-    - It deploys to GitHub Pages (custom domain via `CNAME`).
-    - Optionally, the same job `rsync`s `dist/` to the SSH host using a deploy key
-      stored in secrets.
-    - PRs get a build check, including the link check and the Gecko 48 guard, but
-      no deploy.
+12. **Deploy.** Done: `.github/workflows/deploy.yml`.
+    - Every PR and push runs `pnpm install --frozen-lockfile`, `test`, `check:links`, `build` and
+      `check:compat` on Ubuntu, so the build is case-sensitive and includes the mixed-case
+      redirects. Pushes to `main` deploy `dist/` to GitHub Pages (upload-pages-artifact +
+      deploy-pages); PRs are only checked.
+    - Optional SSH mirror: the `ssh` job rsyncs `dist/` when the repository variable
+      `SSH_DEPLOY` is `true`. It needs the secrets `SSH_PRIVATE_KEY`, `SSH_KNOWN_HOSTS` and
+      `SSH_TARGET`, a server that serves 404.html, and a case-sensitive file system.
+    - One-time repository settings (the repo must be public first):
+      - Settings → Pages → Source: **GitHub Actions**, *before* the first push to `main`.
+        Otherwise the pages job fails, and you re-run it via Actions → Build and deploy →
+        Run workflow. The custom domain goes on the same page; with an Actions deploy no
+        `CNAME` file is needed.
+      - Settings → Actions → General → fork pull request workflows: "Require approval for
+        first-time contributors who are new to GitHub". Fork PRs get a read-only token and
+        no secrets.
+      - Optional: a ruleset on `main` requiring the "build" check, with "Repository admin"
+        in the bypass list so maintainers can still push directly.
+      - SSH mirror only: an environment `ssh-mirror` limited to `main`, holding the three
+        SSH secrets, plus the variable `SSH_DEPLOY=true`.
+    - Node 22 (latest 22.x, at least 22.23.4) and pnpm from `packageManager` (12.9.0, also
+      recorded in pnpm-lock.yaml). Verified by running the same steps in a fresh clone.
 13. **Cutover.**
     - Freeze Wiki.js (read-only).
     - Re-export, and diff the export against the repo to catch edits made since
       2026-12-13.
-    - Add `public/CNAME` and switch DNS.
+    - Optionally stage first: point a temporary subdomain (e.g. `new.wiki`) at
+      `bananahackers.github.io` with a CNAME, set it as the custom domain and check the
+      site there. Root-absolute links do not work at `bananahackers.github.io/wiki/`.
+    - Set the custom domain `wiki.bananahackers.net` in Settings → Pages, and switch DNS
+      to `wiki CNAME bananahackers.github.io.` (remove the old A/AAAA records).
+      Optionally verify the domain in the org's Pages settings to prevent takeover.
     - Wait for the GitHub Pages certificate, then enable "Enforce HTTPS".
     - Retire the old host.
 

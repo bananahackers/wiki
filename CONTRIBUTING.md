@@ -12,11 +12,13 @@ reviews it before it goes live.
    **Propose changes**. On the "Comparing changes" page click **Create pull request**, then
    **Create pull request** again on the form that follows.
 4. A maintainer reviews it. Each PR is built and checked (broken links fail the check, and the
-   PR page tells you). Once it is merged, the site is rebuilt and published.
+   PR page tells you); for your first PR a maintainer has to start the check. Once it is merged,
+   the site is rebuilt and published.
 
 GitHub's **Preview** is only approximate: the frontmatter shows up as a table, `{…}` blocks
-show up as text, and single line breaks are not kept. The real site renders them properly, so
-look at the PR build (or `pnpm dev`) if you are unsure.
+show up as text, and single line breaks are not kept. The real site renders them properly. The PR check only
+tells you whether the page builds and its links work; to see the rendered page, run `pnpm dev`
+(see below).
 
 **New page:** in your fork, open `src/content/wiki/`, choose **Add file → Create new file** and
 type the path, e.g. `devices/my-phone.md` (a `/` creates a folder). Paste the frontmatter below,

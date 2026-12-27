@@ -1,0 +1,112 @@
+# Build and check every pull request; deploy main to GitHub Pages.
+# Optional: also upload the built site to an SSH host (see the "ssh" job).
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time; never cancel a running deployment.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest # Linux, case-sensitive: includes the mixed-case redirects
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false # dependency code runs later in this job
+      # Only third-party action: pinned to v6.1.1 by commit. Reads the pnpm version from
+      # "packageManager" in package.json.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22 # Astro needs >= 22.23.4
+          check-latest: true # the runner's preinstalled 22.x may be older
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Unit tests
+        run: pnpm test
+      - name: Internal links
+        run: pnpm check:links
+      - name: Build
+        run: pnpm build
+      - name: KaiOS 2.5 (Gecko 48) compatibility
+        run: pnpm check:compat
+      - name: Upload site for GitHub Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - name: Upload site for the SSH host
+        if: github.event_name != 'pull_request' && vars.SSH_DEPLOY == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: dist
+          retention-days: 1
+
+  # Needs Settings → Pages → Source: "GitHub Actions" (set it before the first push to main;
+  # otherwise re-run via Actions → Build and deploy → Run workflow). The custom domain is set on
+  # the same settings page. The github-pages environment is created automatically.
+  pages:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  # Optional mirror on a plain SSH host (e.g. the old Wiki.js server). Disabled unless the
+  # repository variable SSH_DEPLOY is "true". Put these secrets in the "ssh-mirror" environment
+  # (Settings → Environments), limited to the main branch, so other branches cannot read them:
+  #   SSH_PRIVATE_KEY  deploy key (no passphrase) allowed to write to the target directory
+  #   SSH_KNOWN_HOSTS  output of `ssh-keyscan <host>` (compare with the server's real fingerprint)
+  #   SSH_TARGET       e.g. user@example.org:/var/www/wiki/ (absolute path, trailing slash)
+  # Use a directory dedicated to the wiki: rsync --delete removes everything else in it. For a
+  # port other than 22, add `-p <port>` to the ssh command below.
+  # Give the key an account that can only write the web root (ideally a forced `rrsync`
+  # command in authorized_keys): rsync --delete removes everything else in the target.
+  # The web server must serve 404.html for unknown paths (nginx: `error_page 404 /404.html;`)
+  # and its file system must be case-sensitive (mixed-case redirect stubs).
+  ssh:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.SSH_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    environment: ssh-mirror
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist
+      - name: Upload with rsync
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          SSH_TARGET: ${{ secrets.SSH_TARGET }}
+        run: |
+          # Refuse anything but host:/absolute/path/ so a typo cannot wipe a home directory.
+          case "$SSH_TARGET" in
+            *:/?*/) ;;
+            *) echo "SSH_TARGET must look like user@host:/absolute/path/"; exit 1 ;;
+          esac
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          rsync -rlz --checksum --delete-after --delay-updates \
+            -e "ssh -i ~/.ssh/deploy_key -o BatchMode=yes -o IdentitiesOnly=yes" dist/ "$SSH_TARGET"
