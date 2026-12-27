@@ -43,3 +43,9 @@ wikis that still have to be ported are listed in [MISSING-PAGES.md](MISSING-PAGE
 
 The original Wiki.js export (rendered HTML and the old theme files) is kept in `wiki-export/`
 as a reference until the migration is complete.
+
+## Credits
+
+The community icons in the header are from [Font Awesome Free](https://fontawesome.com) 6.7.2
+by Fonticons, Inc., licensed under [CC BY 4.0](https://fontawesome.com/license/free)
+(full license: [src/icons/LICENSE.txt](src/icons/LICENSE.txt)).

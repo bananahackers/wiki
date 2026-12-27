@@ -2,6 +2,7 @@
 // Site navigation. Always visible on wide screens; on small screens it is hidden until the
 // "Menu" link targets it (#site-nav, CSS :target), so it works without JS and with the D-pad.
 import { nav } from '../data/nav.mjs';
+import CommunityLinks from './CommunityLinks.astro';
 import { withBase } from '../lib/url.mjs';
 
 interface Props {
@@ -32,6 +33,7 @@ const links = nav.map((item) => (item.kind === 'link' && !item.external ? { ...i
       ),
     )}
   </ul>
+  <CommunityLinks variant="nav" />
   {/* Opening and closing the menu add history entries (Back reopens it once); accepted for no-JS. */}
   <a class="nav-close" href="#top">Close menu</a>
 </nav>

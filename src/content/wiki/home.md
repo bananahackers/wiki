@@ -13,9 +13,6 @@ wikijs:
   path: home
 ---
 
-[BananaHackers Store](https://store.bananahackers.net)&emsp;&nbsp;[Google Forums](https://groups.google.com/g/bananahackers/)&emsp;&nbsp;[Discord](https://discord.gg/rQ93zEu)&emsp;&nbsp;[Reddit](https://www.reddit.com/r/KaiOS)
-{.text-center .mt-0}
-
 ![An illustration image of open and closed flip phones](/kaios_flip-phone.png){.object-cover width="100%" height="200"}
 
 In 2016, Mozilla discontinued Firefox OS, its attempt to put the Gecko engine on smartphones. A few former Mozilla employees then forked the codebase of Firefox OS to create KaiOS, a web-based operating system for feature phones, with a focus to open the Internet to more people around the world.

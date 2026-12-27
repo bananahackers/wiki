@@ -5,9 +5,11 @@
 // tiny inline ES5 snippets for the light/dark theme switch (the button only exists with JS).
 import '../styles/wiki.css';
 import Sidebar from '../components/Sidebar.astro';
+import CommunityLinks from '../components/CommunityLinks.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Toc from '../components/Toc.astro';
 import { tocItems } from '../lib/toc.mjs';
+import themeIcon from '../icons/circle-half-stroke.svg?raw';
 import { withBase } from '../lib/url.mjs';
 
 interface Props {
@@ -38,7 +40,10 @@ const themeInit = `try{if(localStorage.getItem('theme')==='dark')document.docume
 // sent to the server.
 const searchUrl = withBase(base, '/search/');
 const searchBox = `(function(){var s=document.currentScript,f=document.createElement('form'),i=document.createElement('input'),a=document.createElement('a');f.className='site-search';f.action=${JSON.stringify(searchUrl)};f.method='get';f.setAttribute('role','search');f.onsubmit=function(){location.href=f.action+'#q='+encodeURIComponent(i.value);return false};i.type='search';i.name='q';i.placeholder='Search';i.setAttribute('aria-label','Search the wiki');f.appendChild(i);a.className='site-button search-link';a.href=${JSON.stringify(searchUrl)};a.appendChild(document.createTextNode('Search'));s.parentNode.insertBefore(f,s);s.parentNode.insertBefore(a,s)})();`;
-const themeButton = `(function(){var h=document.documentElement,b=document.createElement('button');b.type='button';b.className='site-button theme-button';b.appendChild(document.createTextNode('Theme'));b.title='Switch light/dark theme';function s(){b.setAttribute('aria-pressed',h.className.indexOf('dark')<0?'false':'true')}s();b.onclick=function(){var d=h.className.indexOf('dark')<0;h.className=d?(h.className+' dark'):h.className.replace(/\\s*dark/g,'');s();try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}};document.getElementById('site-header').appendChild(b)})();`;
+// Icon only (Font Awesome circle-half-stroke); its comment is dropped: "<!--" inside a script
+// would confuse the HTML parser.
+const themeSvg = themeIcon.replace(/<!--[\s\S]*?-->/, '').replace('<svg ', '<svg class="icon" aria-hidden="true" focusable="false" fill="currentColor" ');
+const themeButton = `(function(){var h=document.documentElement,b=document.createElement('button');b.type='button';b.className='site-button theme-button';b.innerHTML=${JSON.stringify(themeSvg)};b.title='Switch light/dark theme';b.setAttribute('aria-label','Dark theme');function s(){b.setAttribute('aria-pressed',h.className.indexOf('dark')<0?'false':'true')}s();b.onclick=function(){var d=h.className.indexOf('dark')<0;h.className=d?(h.className+' dark'):h.className.replace(/\\s*dark/g,'');s();try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}};document.getElementById('site-header').appendChild(b)})();`;
 // Copy buttons on code blocks, only where the async Clipboard API exists (not KaiOS 2.5, which
 // lacks it, nor plain-http sites): no dead buttons. Each <pre> gets a wrapper so the button
 // stays put while the code scrolls sideways.
@@ -60,6 +65,7 @@ const copyButtons = `(function(){var c=navigator.clipboard;if(!c||!c.writeText)r
     <header id="site-header" class="site-header">
       <a class="site-title" href={base} aria-label="BananaHackers Wiki home"><img src={logo} alt="" width="32" height="32" /><span>BananaHackers Wiki</span></a>
       {current !== searchUrl && <script is:inline set:html={searchBox} />}
+      <CommunityLinks variant="header" />
       <a class="site-button menu-button" href="#site-nav">Menu</a>
       <script is:inline set:html={themeButton} />
     </header>
