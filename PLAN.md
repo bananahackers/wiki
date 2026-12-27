@@ -257,14 +257,14 @@ after the page-diff check passes.
     - Freeze Wiki.js (read-only).
     - Re-export, and diff the export against the repo to catch edits made since
       2026-12-13.
-    - Test first at https://bananahackers.github.io/wiki/: set the repository variable
-      `SITE_URL=https://bananahackers.github.io/wiki/` (Settings → Secrets and variables →
-      Actions → Variables) and re-run the workflow. Every link, asset, redirect and the 404
-      fallback then get the `/wiki` prefix (`astro.config.mjs` `base`, `src/lib/url.mjs`).
-      Mixed-case and `/en/` redirects work there as well.
-    - Delete the `SITE_URL` variable (or set it to `https://wiki.bananahackers.net/`) and
-      re-run the workflow. Then set the custom domain `wiki.bananahackers.net` in
-      Settings → Pages, and switch DNS
+    - Test first at https://bananahackers.github.io/wiki/. The build asks GitHub Pages for the
+      site URL (`actions/configure-pages`), so until a custom domain is set every link, asset,
+      redirect and the 404 fallback get the `/wiki` prefix automatically (`astro.config.mjs`
+      `base`, `src/lib/url.mjs`), and pages are `noindex`. The repository variable `SITE_URL`
+      overrides this if needed.
+    - Set the custom domain `wiki.bananahackers.net` in Settings → Pages (and delete a
+      `SITE_URL` variable if one was set), then re-run the workflow: setting the domain does
+      not rebuild the site, and the new build drops the `/wiki` prefix. Switch DNS
       to `wiki CNAME bananahackers.github.io.` (remove the old A/AAAA records).
       Optionally verify the domain in the org's Pages settings to prevent takeover.
     - Wait for the GitHub Pages certificate, then enable "Enforce HTTPS".

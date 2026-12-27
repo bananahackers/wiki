@@ -20,6 +20,9 @@ jobs:
   build:
     runs-on: ubuntu-latest # Linux, case-sensitive: includes the mixed-case redirects
     timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read # configure-pages reads the site's URL
     steps:
       - uses: actions/checkout@v7
         with:
@@ -33,6 +36,12 @@ jobs:
           check-latest: true # the runner's preinstalled 22.x may be older
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # Where GitHub Pages serves the site: https://bananahackers.github.io/wiki until the custom
+      # domain is set, then https://wiki.bananahackers.net. Skipped for PRs (fork tokens).
+      - name: Look up the Pages URL
+        id: pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v6
       - name: Unit tests
         run: pnpm test
       - name: Internal links
@@ -40,10 +49,9 @@ jobs:
       - name: Build
         run: pnpm build
         env:
-          # Where the site is served. Repository variable; while testing on GitHub Pages without
-          # the custom domain set it to https://bananahackers.github.io/wiki/ (all links then get
-          # the /wiki prefix). Unset = https://wiki.bananahackers.net/.
-          SITE_URL: ${{ vars.SITE_URL }}
+          # Site URL and base path for all links. The repository variable SITE_URL overrides the
+          # URL GitHub Pages reports; PR builds use the default https://wiki.bananahackers.net/.
+          SITE_URL: ${{ vars.SITE_URL || steps.pages.outputs.base_url }}
       - name: KaiOS 2.5 (Gecko 48) compatibility
         run: pnpm check:compat
       - name: Upload site for GitHub Pages
