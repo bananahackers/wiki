@@ -104,13 +104,13 @@ Once you've decided which EDL package you want to use, find and download the cor
 ### Linux
 
 1. Open Terminal and install Python and `pip3` from your operating system's package manager i.e.
-```
-sudo apt-get install python pip3 adb
-```
+   ```
+   sudo apt-get install python pip3 adb
+   ```
 2. Then, type this to install the dependencies for EDL tools:
-```
-sudo -H pip3 install pyusb pyserial capstone keystone-engine docopt
-```
+   ```
+   sudo -H pip3 install pyusb pyserial capstone keystone-engine docopt
+   ```
 3. Switch your phone to EDL mode and connect it to your computer.
 
 Additionally, if you have issue with device access:
@@ -124,41 +124,41 @@ We'll be using Homebrew to quickly set up Python, `pip3` and dependencies for th
 
 1. Follow the instructions to install Homebrew on [its homepage](https://brew.sh). Basically just open Terminal and copy the long streak of code shown on the page, and type your password when prompted.
 2. While you're in Terminal, type this into the command-line:
-```
-brew install python android-platform-tools libusb &&
-pip3 install pyusb pyserial capstone keystone-engine docopt
-```
+   ```
+   brew install python android-platform-tools libusb &&
+   pip3 install pyusb pyserial capstone keystone-engine docopt
+   ```
 3. Switch your phone to EDL mode and connect it to your computer.
 
 ### Windows
 
 1. Download the [Python installer](https://www.python.org/downloads) from its homepage and proceed with installation. Remember to tick the box next to "Add Python 3.x to PATH". This would make Python able to be called everywhere in the command-line instead of specifically pointing to its folder, which the next part of the guide won't cover on.
 
-![python.png](/edl/python.png)
+   ![python.png](/edl/python.png)
 
 2. Open Command Prompt with administrator privileges and run this command:
-```
-pip3 install pyusb pyserial capstone keystone-engine docopt
-```
-![pythoooon.png](/edl/pythoooon.png)
+   ```
+   pip3 install pyusb pyserial capstone keystone-engine docopt
+   ```
+   ![pythoooon.png](/edl/pythoooon.png)
 
 3. Open the extracted EDL tools folder, go to the Drivers > Windows folder and run `Qualcomm_Diag_QD_Loader_2016_driver.exe` with administrator rights. Proceed with installation and leave everything as default, restart the computer if it prompts you to do so.
 
-![whatever.png](/edl/whatever.png)
+   ![whatever.png](/edl/whatever.png)
 
 4. Switch your phone to EDL mode and connect it to your computer.
 
 5. Download and run [Zadig 2.7](https://github.com/pbatard/libwdi/releases/tag/v1.4.1) (use this version and NOT the one provided by the EDL package). Select Options > List All Devices. 
 
-![listall.png](/edl/listall.png)
+   ![listall.png](/edl/listall.png)
 
 6. In the front dropdown menu, select `QHSUSB__BULK` (your device in EDL mode). 
 
-![qhsusb.png](/edl/qhsusb.png)
+   ![qhsusb.png](/edl/qhsusb.png)
 
 7. In the target driver box (which the green arrow is pointing to), click on the up/down arrows until you see `libusb-win32` and click on Replace Driver.
 
-![arg.png](/edl/arg.png)
+   ![arg.png](/edl/arg.png)
 
 8. If you're installing the driver for the first time, an "USB Device Not Recognised" pop-up may appear. Exit EDL mode by removing and re-inserting the battery, then turn on the phone in EDL mode again.
 
@@ -170,44 +170,44 @@ Open Terminal/Command Prompt and use `cd` to redirect to the EDL tools folder yo
 {.is-info}
 
 1. **Get the GPT partition table layout:**
-```
-python edl.py printgpt --loader=[loader.mbn]
-```
+   ```
+   python edl.py printgpt --loader=[loader.mbn]
+   ```
 
 2. **Dump the content of partition(s):**
-```
-python edl.py r [partition1,partition2...] [file1,file2...] --loader=[loader.mbn]
-```
-i.e. `python edl.py r boot boot.img --loader=8k.mbn`
-`python edl.py r boot,system boot.img,system.img --loader=2720.mbn`
+   ```
+   python edl.py r [partition1,partition2...] [file1,file2...] --loader=[loader.mbn]
+   ```
+   i.e. `python edl.py r boot boot.img --loader=8k.mbn`
+   `python edl.py r boot,system boot.img,system.img --loader=2720.mbn`
 
-You can dump the content of multiple partitions with:
-```
-python edl.py rl [folder_dir] --skip=[partition_name] --genxml --loader=[loader.mbn]
-```
-i.e. `python edl.py rl dumps --skip=userdata,cache --genxml` will dump the content of all partitions in the phone's filesystem into `dumps` directory, EXCEPT `userdata` and `cache`, and also generate a `rawprogram0.xml` in the process.
+   You can dump the content of multiple partitions with:
+   ```
+   python edl.py rl [folder_dir] --skip=[partition_name] --genxml --loader=[loader.mbn]
+   ```
+   i.e. `python edl.py rl dumps --skip=userdata,cache --genxml` will dump the content of all partitions in the phone's filesystem into `dumps` directory, EXCEPT `userdata` and `cache`, and also generate a `rawprogram0.xml` in the process.
 
 3. **Flash an image file onto a partition:**
-```
-python edl.py w [partition_name] [filename] --loader=[loader.mbn]
-```
-i.e. `python edl.py w boot boot.img --loader=8k.mbn`
+   ```
+   python edl.py w [partition_name] [filename] --loader=[loader.mbn]
+   ```
+   i.e. `python edl.py w boot boot.img --loader=8k.mbn`
 
-You can flash multiple images in a directory to respective partitions:
-```
-python edl.py wl [folder_dir] --loader=[loader.mbn]
-```
+   You can flash multiple images in a directory to respective partitions:
+   ```
+   python edl.py wl [folder_dir] --loader=[loader.mbn]
+   ```
 
 4. **Erase the content of a partition:**
-```
-python edl.py e [partition_name] --loader=[loader.mbn]
-```
+   ```
+   python edl.py e [partition_name] --loader=[loader.mbn]
+   ```
 
 5. **Reboot the phone:**
-```
-python edl.py reset
-```
-For the full list of commands, including dumping/writing raw BIN image files and sectors, you can type `python edl.py -h` or consult the tool's [GitHub repository](https://github.com/bkerler/edl).
+   ```
+   python edl.py reset
+   ```
+   For the full list of commands, including dumping/writing raw BIN image files and sectors, you can type `python edl.py -h` or consult the tool's [GitHub repository](https://github.com/bkerler/edl).
 
 ## andybalholm's edl
 
@@ -217,31 +217,31 @@ Open Terminal/Command Prompt and use `cd` to redirect to the EDL tools folder yo
 {.is-info}
 
 1. **Get the GPT partition table layout:**
-```
-python edl.py -loader [loader.mbn] -printgpt
-```
+   ```
+   python edl.py -loader [loader.mbn] -printgpt
+   ```
 
 2. **Dump the content of partition(s):**
-```
-python edl.py -loader [loader.mbn] r [partition_name] [filename]
-```
-i.e. `python edl.py -loader 2720.mbn -r boot boot.img`
+   ```
+   python edl.py -loader [loader.mbn] r [partition_name] [filename]
+   ```
+   i.e. `python edl.py -loader 2720.mbn -r boot boot.img`
 
 3. **Flash an image file onto a partition:**
-```
-python edl.py -loader [loader.mbn] w [partition_name] [filename]
-```
-i.e. `python edl.py -loader 800t.mbn w boot boot.img`
+   ```
+   python edl.py -loader [loader.mbn] w [partition_name] [filename]
+   ```
+   i.e. `python edl.py -loader 800t.mbn w boot boot.img`
 
 4. **Erase the content of a partition:**
-```
-python edl.py -loader [loader.mbn] e [partition_name]
-```
+   ```
+   python edl.py -loader [loader.mbn] e [partition_name]
+   ```
 
 5. **Reboot the phone:**
-```
-python edl.py reset
-```
+   ```
+   python edl.py reset
+   ```
 
 ## QFIL
 

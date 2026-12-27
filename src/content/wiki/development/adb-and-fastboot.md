@@ -87,41 +87,41 @@ recognized on Linux, we can rely on this manual configuration (from [here](https
 
 1. Download and install the Android rules using this long command:
 
-```
-wget -S -O - https://raw.githubusercontent.com/cm-b2g/B2G/1230463/tools/51-android.rules |
-sudo tee >/dev/null /etc/udev/rules.d/51-android.rules;
-sudo udevadm control --reload-rules
-```
+   ```
+   wget -S -O - https://raw.githubusercontent.com/cm-b2g/B2G/1230463/tools/51-android.rules |
+   sudo tee >/dev/null /etc/udev/rules.d/51-android.rules;
+   sudo udevadm control --reload-rules
+   ```
 
 2. Plug the device to your computer using a USB cable and use the command `lsusb` to get the Vendor ID, from the terminal, in my case on Qualcomm (Nokia 8110 4G) the output is:
 
-```
-Bus 001 Device 007: ID 05c6:f003 Qualcomm, Inc. Nokia 8110 4G
-```
+   ```
+   Bus 001 Device 007: ID 05c6:f003 Qualcomm, Inc. Nokia 8110 4G
+   ```
 
-so my vendor ID is `05c6`.
+   so my vendor ID is `05c6`.
 
 3. Check the new `/etc/udev/rules.d/51-android.rules` file, if the line for your ID vendor is not available, just add it as this:
 
-```
-#Qualcomm*
+   ```
+   #Qualcomm*
 
-SUBSYSTEM=="usb", ATTR{idVendor}=="05c6", MODE="0664", GROUP="plugdev"
-```
+   SUBSYSTEM=="usb", ATTR{idVendor}=="05c6", MODE="0664", GROUP="plugdev"
+   ```
 
-Obviously for Spreadtrum and Mediatek the value from the `lsusb` output will be different.
+   Obviously for Spreadtrum and Mediatek the value from the `lsusb` output will be different.
 
 4. Run the command:
 
-```
-sudo chmod a+r /etc/udev/rules.d/51-android.rules
-```
+   ```
+   sudo chmod a+r /etc/udev/rules.d/51-android.rules
+   ```
 
 5. Create the file `/.android/adb_usb.ini` in your HOME directory (**not as root**) ant put the value of vendor ID on this file using hex format. In my example the value is `0x05c6`, where `05c6` is the vendor ID that we got before, for Nokia 8110 4G. Here are some screenshots of what it must look like:
 
-![setup-usb-linux0.png](/setup-usb-linux0.png){.align-center}
-![setup-usb-linux1.png](/setup-usb-linux1.png){.align-center}
-![setup-usb-linux3.png](/setup-usb-linux3.png){.align-center}
+   ![setup-usb-linux0.png](/setup-usb-linux0.png){.align-center}
+   ![setup-usb-linux1.png](/setup-usb-linux1.png){.align-center}
+   ![setup-usb-linux3.png](/setup-usb-linux3.png){.align-center}
 
 
 6. Use the command `adb devices` on the terminal to list all devices connected on your PC. Your device should be listed and is ready to receive Gaia apps or use it on [WebIDE](/development/webide). 

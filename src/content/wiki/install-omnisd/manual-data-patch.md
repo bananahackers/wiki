@@ -83,26 +83,26 @@ Jio Phone users can find ready-made userdata.img files on the Internet. This pro
 
 4. In the tab Browse Data select `moz_perms`:
 
-![moz_perms-in-permissions.sqlite.png](/moz_perms-in-permissions.sqlite.png)
+   ![moz_perms-in-permissions.sqlite.png](/moz_perms-in-permissions.sqlite.png)
 
-As you can see there are several lines that represent the permissions of the apps themselves.
+   As you can see there are several lines that represent the permissions of the apps themselves.
 
 5. You have to add five lines:
 
-- 1st column: origin, we must write `app://omnisd.831337.xyz\^appId=LOCALID` for all the lines. Replace `LOCALID` with the value following the previous application and do the same in `webapps.json` (in this example the number is `1048`).
+   - 1st column: origin, we must write `app://omnisd.831337.xyz\^appId=LOCALID` for all the lines. Replace `LOCALID` with the value following the previous application and do the same in `webapps.json` (in this example the number is `1048`).
 
-- 2nd column: `type`, we must be sure to enter the correct parameters (for OmniSD are `indexDB`, `device-storage:apps:read`, `device-storage:sdcard:read`, `webapps-manage` and `power`). Every name says what is the related function of the app.
+   - 2nd column: `type`, we must be sure to enter the correct parameters (for OmniSD are `indexDB`, `device-storage:apps:read`, `device-storage:sdcard:read`, `webapps-manage` and `power`). Every name says what is the related function of the app.
 
-- 3rd column: `permission`, enable the permissions by adding 1.
+   - 3rd column: `permission`, enable the permissions by adding 1.
 
-- 4th and Fifth columns: `expireType` and `expireTime`, enter the number zero for both.
+   - 4th and Fifth columns: `expireType` and `expireTime`, enter the number zero for both.
 
-- 6th column: `modificationTime`, set an increasing time, even of few digits, as in the example.
+   - 6th column: `modificationTime`, set an increasing time, even of few digits, as in the example.
 
-![pls-rename-me-to-a-good-name.png](/pls-rename-me-to-a-good-name.png)
+   ![pls-rename-me-to-a-good-name.png](/pls-rename-me-to-a-good-name.png)
 
-> Make sure that `localId` in `webapps.json` and `LOCALID` in origin match, and also `installTime` and `updateTime` must match precisely the first and last lines. This applies to any application you are going to install manually!
-{.is-warning}
+   > Make sure that `localId` in `webapps.json` and `LOCALID` in origin match, and also `installTime` and `updateTime` must match precisely the first and last lines. This applies to any application you are going to install manually!
+   {.is-warning}
 
 6. Save the file and flash the `userdata.img` file, now the app is
 working with the right permissions... even if some updates preventing the app to work as it should.

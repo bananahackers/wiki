@@ -28,15 +28,15 @@ wikijs:
 Before making extreme changes, take the following precautions:
 
 1. Create a backup of the system partition and save it on the SD card. Run as [root](/root) on your device (using `adb shell`):
-```
-dd if=/dev/block/bootdevice/by-name/system of=/sdcard/system.img bs=2048
-```
+   ```
+   dd if=/dev/block/bootdevice/by-name/system of=/sdcard/system.img bs=2048
+   ```
 
 2. Place the [RestoreSystem_signed.zip](https://groups.google.com/group/bananahackers/attach/15596b0f0a6906/RestoreSystem_signed.zip?part=0.1&authuser=0)
 file on the SD card, next to system.img:
-```
-adb push RestoreSystem_signed.zip /sdcard/
-```
+   ```
+   adb push RestoreSystem_signed.zip /sdcard/
+   ```
 
 3. Permanently replace the recovery mode with a custom one ([read the guide](/guides/boot/recovery)).
 4. Now you can safely customize the system. To receive official updates you will need to restore everything by running the `RestoreSystem_signed.zip` file from Recovery. Once the process is complete, a system script will reinstall the stock version of the recovery on first boot.

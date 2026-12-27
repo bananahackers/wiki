@@ -30,17 +30,17 @@ wikijs:
 4. Get the **webapps.json** file:
 `adb pull /data/local/webapps/webapps.json`
 
-And change the value of the contact․gaiamobile․org app
-`"basePath": "/system/b2g/webapps",`
-in this way:
-`"basePath": "/data/local/webapps",`
+   And change the value of the contact․gaiamobile․org app
+   `"basePath": "/system/b2g/webapps",`
+   in this way:
+   `"basePath": "/data/local/webapps",`
 
-Use the [JSONLint website](https://jsonlint.com/) to verify that the format is correct for any json file you want to modify.
+   Use the [JSONLint website](https://jsonlint.com/) to verify that the format is correct for any json file you want to modify.
 
 5. After this change push the webapps.json file in its place and reboot the phone:
-```
-adb push webapps.json /data/local/webapps/
-adb reboot
-```
+   ```
+   adb push webapps.json /data/local/webapps/
+   adb reboot
+   ```
 
 After rebooting you will see the new icon theme on your app. You can do the same in bulk, by apply the changes in the whole folder.

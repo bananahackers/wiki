@@ -151,11 +151,11 @@ In this part of the guide we will follow two steps, everything depends on whethe
 
 5. Replace the Recovery with the following commands:
 
-```
-adb shell
-dd if=/dev/block/bootdevice/by-name/recovery of=/sdcard/recovery-backup.img bs=2048
-dd if=/sdcard/recovery.img of=/dev/block/bootdevice/by-name/recovery
-```
+   ```
+   adb shell
+   dd if=/dev/block/bootdevice/by-name/recovery of=/sdcard/recovery-backup.img bs=2048
+   dd if=/sdcard/recovery.img of=/dev/block/bootdevice/by-name/recovery
+   ```
 
 Now your recovery is temporarily replaced. If your system is clean, an
 internal script will reinstall the recovery stock on the next reboot. In

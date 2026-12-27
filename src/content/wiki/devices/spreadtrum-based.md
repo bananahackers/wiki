@@ -82,16 +82,16 @@ With firmware files available here:
 
 1. You can download SPD Flash Tool (for Windows) here:
 
-- [SPD FLASH TOOL](https://spdflashtool.com/download/spd-flash-tool-r19-0-0001)
+   - [SPD FLASH TOOL](https://spdflashtool.com/download/spd-flash-tool-r19-0-0001)
 
 2. The best way to patch the image of the data partition is to enable ADB and Dev Tools using this guide:
 
-- [Enable ADB & DevTools](https://next.bananahackers.net/docs/install-omnisd/enable-adb-devtools)
+   - [Enable ADB & DevTools](https://next.bananahackers.net/docs/install-omnisd/enable-adb-devtools)
 
-This should be enough to get ADB and WebIDE working as them should, so you will be able to perform the sideload and the jailbreak normally, like every other Debug-enabled device!
+   This should be enough to get ADB and WebIDE working as them should, so you will be able to perform the sideload and the jailbreak normally, like every other Debug-enabled device!
 
 3. If the above procedure is not enough because "permissions are denied" on ADB, you can choose to flash the boot partition by enabling ADB support using this guide:
 
-- [Custom Firmware](https://sites.google.com/view/bananahackers/root/custom-firmware)
+   - [Custom Firmware](https://sites.google.com/view/bananahackers/root/custom-firmware)
 
-Remember to keep a clean copy of the /boot partition, in case of notification of the availability of new updates you will have to replace the partition again, but usually points 1 and 2 are sufficient to obtain the privileged mode always, also after the update, without any problem!
+   Remember to keep a clean copy of the /boot partition, in case of notification of the availability of new updates you will have to replace the partition again, but usually points 1 and 2 are sufficient to obtain the privileged mode always, also after the update, without any problem!

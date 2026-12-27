@@ -30,27 +30,27 @@ Now that you have tha `application.zip` file, you can act in two different ways:
 
 3. Push the app and its folder on the data partition, exactly in `/data/local/webapps` using a [temporary root access](/root/temporary-root)  
 
-`adb push system.gaiamobile.org /data/local/webapps`
+   `adb push system.gaiamobile.org /data/local/webapps`
 
 4. Get the webapps.json file:
 
-`adb pull /data/local/webapps/webapps.json`
+   `adb pull /data/local/webapps/webapps.json`
 
-And change the value of the `system.gaiamobile.org` app
+   And change the value of the `system.gaiamobile.org` app
 
-- `basePath: /system/b2g/webapps,`
+   - `basePath: /system/b2g/webapps,`
 
-in this way
+   in this way
 
-- `basePath: /data/local/webapps,`
+   - `basePath: /data/local/webapps,`
 
-Use the [JSONLint](https://jsonlint.com/?code=) website to verify that the format is correct for any json file you want to modify.
+   Use the [JSONLint](https://jsonlint.com/?code=) website to verify that the format is correct for any json file you want to modify.
 
 5. Afther this change push the `webapps.json` file in its place and reboot the phone:
 
-```
-adb push webapps.json /data/local/webapps/
-adb reboot
-```
+   ```
+   adb push webapps.json /data/local/webapps/
+   adb reboot
+   ```
 
 After rebooting you can finally enjoy your custom startup sound. 

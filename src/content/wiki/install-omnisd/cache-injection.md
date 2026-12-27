@@ -136,29 +136,29 @@ In theory, you can also just modify `/cache` partition to include this `__post_r
 
 2. Put the phone into the Fastboot mode. Do the following steps (2.1 to 2.3) if your phone does not have Fastboot key combination:
 
-- 2.1. Install Python 3 and pyserial as the dependency. Install necessary MediaTek serial port drivers if on Windows.
+   - 2.1. Install Python 3 and pyserial as the dependency. Install necessary MediaTek serial port drivers if on Windows.
 
-- 2.2. Determine which port appears in `/dev` (on Linux/Mac) or in COMx (on Windows) when you connect the turned-off device to PC and repeatedly short-press the <kbd>End</kbd> key.
+   - 2.2. Determine which port appears in `/dev` (on Linux/Mac) or in COMx (on Windows) when you connect the turned-off device to PC and repeatedly short-press the <kbd>End</kbd> key.
 
-- 2.3. Put the phone into the Fastboot mode with the following command (the script is in the archive):
+   - 2.3. Put the phone into the Fastboot mode with the following command (the script is in the archive):
 
-```
-python3 mtk-bootseq.py FASTBOOT your_port
-```
+     ```
+     python3 mtk-bootseq.py FASTBOOT your_port
+     ```
 
-(where `your_port` is the port you detected at the previous step)
+     (where `your_port` is the port you detected at the previous step)
 
 3. Flash the prepared cache image (the image is in the archive):
 
-```
-fastboot flash cache cache-jb.img -u
-```
+   ```
+   fastboot flash cache cache-jb.img -u
+   ```
 
 4. Reconnect the USB cable and perform NORMAL reboot:
 
-```
-fastboot reboot
-```
+   ```
+   fastboot reboot
+   ```
 
 5. Verify that the Developer menu is in place (Settings > Device > Developer).
 
@@ -166,9 +166,9 @@ fastboot reboot
 
 7. Reboot the system into recovery - use the combination for your device to get into it, or enable ADB+DevTools access and run:
 
-```
-adb reboot recovery
-```
+   ```
+   adb reboot recovery
+   ```
 
 8. Reset the cache partition: find and select the "wipe cache partition" item in your stock recovery menu.
 

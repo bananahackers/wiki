@@ -78,18 +78,18 @@ The simplest way to do this is to patch the runtime setting `developer.menu.enab
 
 2. Look for the `developer.menu.enabled` string in the dump.
 
-![enable-adb-devtools0.png](/enable-adb-devtools0.png)
+   ![enable-adb-devtools0.png](/enable-adb-devtools0.png)
 
 3. Find the closest "faultValu" string fragment next to it.
 
-![enable-adb-devtools3.png](/enable-adb-devtools3.png)
+   ![enable-adb-devtools3.png](/enable-adb-devtools3.png)
 
 4. Measure exactly 8 bytes from that last 'u' letter (the target byte should be 00) and change the value of that byte from 00 **to 01**.
 
-![enable-adb-devtools1.png](/enable-adb-devtools1.png)
-![enable-adb-devtools2.png](/enable-adb-devtools2.png)
+   ![enable-adb-devtools1.png](/enable-adb-devtools1.png)
+   ![enable-adb-devtools2.png](/enable-adb-devtools2.png)
 
-Yes, we change a single bit in the huge image that weights over 1GB, and after the device reboot the developer menu appears where it should: in the Settings - Device - Developer. You get both rooted ADB and DevTools access.
+   Yes, we change a single bit in the huge image that weights over 1GB, and after the device reboot the developer menu appears where it should: in the Settings - Device - Developer. You get both rooted ADB and DevTools access.
 
 5. "Save as", in this way we'll create a backup copy of our file without modify the original.
 
@@ -103,21 +103,21 @@ Now that we have enabled the Developer menu in Settings, we have to enable the a
 
 1. Mount the custom `userdata.img` and use root privileges to navigate/edit the file, for example:
 
-```
-mkdir /MOUNTPOINT
-mount -o loop /LOCATION/userdata.img /MOUNTPOINT*
-```
+   ```
+   mkdir /MOUNTPOINT
+   mount -o loop /LOCATION/userdata.img /MOUNTPOINT*
+   ```
 
-where `LOCATION` is the folder containing the `userdata.img` file and `MOUNTPOINT` is the folder where you have mounted it, for example `/mnt/img`
+   where `LOCATION` is the folder containing the `userdata.img` file and `MOUNTPOINT` is the folder where you have mounted it, for example `/mnt/img`
 
-![data-partition-adb-enable.png](/data-partition-adb-enable.png)
+   ![data-partition-adb-enable.png](/data-partition-adb-enable.png)
 
 2. Copy the `adb-publick-key` on `/data/misc/adb/adb_keys` using these commands:
 
-```
-cd ~/.android
-cp -R adbkey.pub /MOUNTPOINT/misc/adb/adb_keys
-```
+   ```
+   cd ~/.android
+   cp -R adbkey.pub /MOUNTPOINT/misc/adb/adb_keys
+   ```
 
 3. Unmount the userdata.img file with the command `umount /MOUNTPOINT/`
 

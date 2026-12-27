@@ -34,32 +34,32 @@ This modification isn't hard, but does require root ADB access.
 
 1. Gain root ADB access and pull the sms.gaiamobile.org app from /system/b2g/webapps/
 2. Place the tone you want into the sounds/ directory and open js/activity_handler.js. The line we want to change is `notifyAudio:` below:
-```
-let ActivityHandler = {
-  isLocked: false,
-  handlerBackup: null,
-  activityBackup: null,
+   ```
+   let ActivityHandler = {
+     isLocked: false,
+     handlerBackup: null,
+     activityBackup: null,
 
-  // Will hold current activity object
-  _activity: null,
-  _lastMessage: false,
+     // Will hold current activity object
+     _activity: null,
+     _lastMessage: false,
 
-  // Define the notify sound file.
-  // Defect7662961-tingting.chao@tcl.com-begin
-  //notifyAudio: '/sounds/New Message_MA.ogg',
-  // Defect8253798-tingting.chao@tcl.com-begin
-  //notifyAudio: '/sounds/ATT_MOBILITY_BNS_TEXT_IN.mp3',
-  //notifyAudio: '/sounds/CRICKET_GUITAR.WAV',
-  notifyAudio: '/sounds/Strum.ogg',
-  // Defect8253798-tingting.chao@tcl.com-end
-  // Defect7662961-tingting.chao@tcl.com-end
-  alertBody: null,// Defect7425993-tingting.chao@tcl.com-Delivery/Read Report Indicators-add
+     // Define the notify sound file.
+     // Defect7662961-tingting.chao@tcl.com-begin
+     //notifyAudio: '/sounds/New Message_MA.ogg',
+     // Defect8253798-tingting.chao@tcl.com-begin
+     //notifyAudio: '/sounds/ATT_MOBILITY_BNS_TEXT_IN.mp3',
+     //notifyAudio: '/sounds/CRICKET_GUITAR.WAV',
+     notifyAudio: '/sounds/Strum.ogg',
+     // Defect8253798-tingting.chao@tcl.com-end
+     // Defect7662961-tingting.chao@tcl.com-end
+     alertBody: null,// Defect7425993-tingting.chao@tcl.com-Delivery/Read Report Indicators-add
 
-  init: function() {
-    if (!window.navigator.mozSetMessageHandler) {
-      return;
-    }
-```
+     init: function() {
+       if (!window.navigator.mozSetMessageHandler) {
+         return;
+       }
+   ```
 3. Zip up the app and push it back to /data/local/webapps/
 4. Change the /data/local/webapps/webapps.json file so that it looks for the sms app in /data/local/webapps instead of /system/b2g/webapps, and you should be good to go!
 
@@ -136,29 +136,29 @@ To install our custom Clock app, use WebIDE, like any other third party app. The
 
 1. Push the app and its folder on the data partition, exactly in `/data/local/webapps` using a [temporary root access](/root/temporary-root):
 
-`adb push clock.gaiamobile.org /data/local/webapps`
+   `adb push clock.gaiamobile.org /data/local/webapps`
 
 1. Get the `webapps.json` file:
 
-```
-adb pull /data/local/webapps/webapps.json
-```
+   ```
+   adb pull /data/local/webapps/webapps.json
+   ```
 
-And change the value of the `clock.gaiamobile.org` app
+   And change the value of the `clock.gaiamobile.org` app
 
-- `basePath: /system/b2g/webapps,`
+   - `basePath: /system/b2g/webapps,`
 
-in this way
+   in this way
 
-- `basePath: /data/local/webapps,`
+   - `basePath: /data/local/webapps,`
 
-Use again the [JSONLint](https://jsonlint.com/?code=) website o verify that the JSON file format is correct.
+   Use again the [JSONLint](https://jsonlint.com/?code=) website o verify that the JSON file format is correct.
 
 1. Afther this change push the `webapps.json` file in its place and reboot the phone:
 
-```
-adb push webapps.json /data/local/webapps/
-adb reboot
-```
+   ```
+   adb push webapps.json /data/local/webapps/
+   adb reboot
+   ```
 
 After rebooting you have your personal alarm clock to choose on the list!

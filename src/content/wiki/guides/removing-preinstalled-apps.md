@@ -42,49 +42,49 @@ There are two ways, debending on the use of the "telnet" protocol or a direct ro
 
 2. Get the `webapps.json` file from the `/data` partition:
 
-```
-adb shell
-busybox telnet localhost
-cp /data/local/webapps/webapps.json /sdcard/
-exit
-exit
-adb pull /sdcard/webapps.json
-```
+   ```
+   adb shell
+   busybox telnet localhost
+   cp /data/local/webapps/webapps.json /sdcard/
+   exit
+   exit
+   adb pull /sdcard/webapps.json
+   ```
 
 3. Open `webapps.json` with a text-editor which preserve the line-endings (on Windows you can use Notepad++ which is free and free and lightweight). For every app you might want to uninstall, change the field/line `"removable": false,` to `"removable": true,`
 
 4. Push the webapps.json on `/data/local/tmp`:
 
- * To have a modded copy of webapps.json on device's temp-folder.
+    * To have a modded copy of webapps.json on device's temp-folder.
 
-```
-adb push webapps.json /data/local/tmp
-```
+   ```
+   adb push webapps.json /data/local/tmp
+   ```
 
- * To replace the 'real' file `webapps.json`:
+    * To replace the 'real' file `webapps.json`:
     
 
-```
-adb shell
-busybox telnet localhost
-cd /data/local/webapps
-cp webapps.json webapps.json_bak
-rm webapps.json && cp /data/local/tmp/webapps.json . && chmod 600 webapps.json && chown root:root webapps.json
-```
+   ```
+   adb shell
+   busybox telnet localhost
+   cd /data/local/webapps
+   cp webapps.json webapps.json_bak
+   rm webapps.json && cp /data/local/tmp/webapps.json . && chmod 600 webapps.json && chown root:root webapps.json
+   ```
 
 5. Now check permissions:
 
-`ls -la webapps.json`
+   `ls -la webapps.json`
 
-should respond with something like this
+   should respond with something like this
 
-`-rw------- root root 57563 2019-03-23 15:58 webapps.json`
+   `-rw------- root root 57563 2019-03-23 15:58 webapps.json`
 
-Date and time may differ, but the `-rw------- root root` part needs to be exact!
+   Date and time may differ, but the `-rw------- root root` part needs to be exact!
 
 6. If all is correct and without errors:
 
-`adb reboot`
+   `adb reboot`
 
 After the reboot the apps are still there, but the "options" menu of the app-drawer now allows you to uninstall them in a clean way like any other app!
 
@@ -103,34 +103,34 @@ But until factory-reset the apps are gone and the space on `/data` is freed.
 
 2. Get the webapps.json file from the `/data` partition:
 
-```
-adb pull /data/local/webapps/webapps.json_
-```
-doing a backup of this file is recommended, from Linux / macOS:
+   ```
+   adb pull /data/local/webapps/webapps.json_
+   ```
+   doing a backup of this file is recommended, from Linux / macOS:
 
-```
-cp webapps.json webapps.json.bak_
-```
+   ```
+   cp webapps.json webapps.json.bak_
+   ```
 
-from Windows (PowerShell), assuming ADB is installed in "C":
+   from Windows (PowerShell), assuming ADB is installed in "C":
 
-```
-Copy-Item -Path C://webapps.json -Destination C://webapps.json.bak
-```
+   ```
+   Copy-Item -Path C://webapps.json -Destination C://webapps.json.bak
+   ```
 
 3. Open `webapps.json` with a text-editor which preserve the line-endings (on Windows you can use Notepad++). For every app you might want to uninstall, change the field/line `"removable": false,` to `"removable": true,`
 
 4. Push the `webapps.json` on `/data/local/webapps`:
 
-```
-adb push webapps.json /data/local/webapps/
-```
+   ```
+   adb push webapps.json /data/local/webapps/
+   ```
 
 5. If all is correct and without errors:
 
-```
-adb reboot
-```
+   ```
+   adb reboot
+   ```
 
 After the reboot the apps are still there, but the "options" menu of the app-drawer now allows you to uninstall them in a clean way like any other app!
 

@@ -32,16 +32,16 @@ wikijs:
 
 3. (optional) If you want, you can edit the list by just adding unwanted sites into the following space:
 
-```
-# Custom host records are listed here.
+   ```
+   # Custom host records are listed here.
 
 
-# End of custom host records.
+   # End of custom host records.
 
-# Start StevenBlack
-```
+   # Start StevenBlack
+   ```
 
-By adding the line `0.0.0.0 ssp.kaiads.com` you can remove annoyng ads from the official KaiOSs store, but this **can cause problems installing many apps, like WhatsApp**. Use this extension at your own risk. The author personally don't need it, they doesn't use official KaiOSs apps :) Visit the BananaHackers Store(accessible from the menu of this wiki which is on the left side if you are on Computer or top on small screens or [this link if you are too lame](https://store.bananahackers.net)) for so many alternative apps which number of them are growing.
+   By adding the line `0.0.0.0 ssp.kaiads.com` you can remove annoyng ads from the official KaiOSs store, but this **can cause problems installing many apps, like WhatsApp**. Use this extension at your own risk. The author personally don't need it, they doesn't use official KaiOSs apps :) Visit the BananaHackers Store(accessible from the menu of this wiki which is on the left side if you are on Computer or top on small screens or [this link if you are too lame](https://store.bananahackers.net)) for so many alternative apps which number of them are growing.
 
 4. Put the file on your SD card
 
@@ -49,15 +49,15 @@ By adding the line `0.0.0.0 ssp.kaiads.com` you can remove annoyng ads from the 
 
 6. Get a [temporary root access](/root/temporary-root). Remember, the following commands are written if you use *Telnetd* app, but you can get root in a easier way using *Wallace* and *ADBRoot*. Using them you dont need to write `busybox` or `busybox telnet localhost` and just write `exit` one time:
 
-```
-adb shell
-busybox telnet localhost
-mount -o remount,rw /system
-cp -f /sdcard/hosts /system/etc
-exit
-exit
-adb reboot
-```
+   ```
+   adb shell
+   busybox telnet localhost
+   mount -o remount,rw /system
+   cp -f /sdcard/hosts /system/etc
+   exit
+   exit
+   adb reboot
+   ```
 
 7. Done! Now your web pages are faster... and (almost) without ADs!
 

@@ -39,37 +39,37 @@ We can copy the pre-installed applications from the system ROM and modify them a
 
 1. Get a [temporary root access](/root/temporary-root) on your phone, then get a copy of the webapps folders of both `/system` and `/data`:
 
-```
-adb pull /system/b2g/webapps webapps-system
-adb pull /data/local/webapps
-```
+   ```
+   adb pull /system/b2g/webapps webapps-system
+   adb pull /data/local/webapps
+   ```
 
-In this way the systems version will be saved as webapps-system and we can work on the version of the data partition without troubles.
+   In this way the systems version will be saved as webapps-system and we can work on the version of the data partition without troubles.
 
 2. Copy the system folders that you want to customize to the webapps one and start customizing it as you want. For example, here are listed other improvements:
 
- - [Change icon theme](/customizations/change-icon-theme)
- - [Fix the keypad speed](/customizations/fix-keypad-speed)
- - [Screenshots on 8110](/customizations/screenshots-on-8110)
+    - [Change icon theme](/customizations/change-icon-theme)
+    - [Fix the keypad speed](/customizations/fix-keypad-speed)
+    - [Screenshots on 8110](/customizations/screenshots-on-8110)
 
-**At the webapp level you can make any changes you want.**
+   **At the webapp level you can make any changes you want.**
 
 3. Edit the* webapps.json file and change the `basePath` value of the applications that you want to modify
 
-- `basePath: /system/b2g/webapps,`
+   - `basePath: /system/b2g/webapps,`
 
-in this way
+   in this way
 
-- `basePath: /data/local/webapps,`
+   - `basePath: /data/local/webapps,`
 
-Use the [JSONLint](https://jsonlint.com/?code=) website to verify that the format is correct for any json file you want to modify.
+   Use the [JSONLint](https://jsonlint.com/?code=) website to verify that the format is correct for any json file you want to modify.
 
 4. Afther this change push the webapps folder in its place and reboot the phone:
 
-```
-adb push webapps /data/local/
-adb reboot
-```
+   ```
+   adb push webapps /data/local/
+   adb reboot
+   ```
 
 After rebooting your changes will be applied. Them will be restored after a factory reset or after the future updates.
 

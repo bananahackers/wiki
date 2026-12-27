@@ -35,47 +35,47 @@ Creating a swapfile on your phone's internal storage and direct the system to us
 
 
 
-```bash
-#!/system/bin/sh
-#################################################################
-# uncomment the following 2 lines to enable existing swapfile...
-#################################################################
-swapon /data/opt/swapfile
-swapoff /dev/block/zram0
-#################################################################
-busybox telnetd -l /system/bin/sh -b 127.0.0.1
-```
+   ```bash
+   #!/system/bin/sh
+   #################################################################
+   # uncomment the following 2 lines to enable existing swapfile...
+   #################################################################
+   swapon /data/opt/swapfile
+   swapoff /dev/block/zram0
+   #################################################################
+   busybox telnetd -l /system/bin/sh -b 127.0.0.1
+   ```
 
 2. Get a [temporary root access](/root/temporary-root). Remember, the following commands are written if you use Telnetd app, but you can get root in a easier way using Wallace and ADBRoot. Using them you don't need to write `busybox` or `busybox telnet localhost` and just write `exit` one time.
 
 3. Create the swapfile and push the file init into a new folder:
-```
-adb shell
-busybox telnet localhost
-mount -o remount,rw /system
-mount -o remount,rw /data
-busybox mkdir /data/opt
-busybox dd if=/dev/zero of=/data/opt/swapfile bs=1024 count=524288
-busybox mkswap /data/opt/swapfile
-exit
-exit
-adb push init /data/opt/init
-adb shell chmod +x /data/opt/init
-```
+   ```
+   adb shell
+   busybox telnet localhost
+   mount -o remount,rw /system
+   mount -o remount,rw /data
+   busybox mkdir /data/opt
+   busybox dd if=/dev/zero of=/data/opt/swapfile bs=1024 count=524288
+   busybox mkswap /data/opt/swapfile
+   exit
+   exit
+   adb push init /data/opt/init
+   adb shell chmod +x /data/opt/init
+   ```
 
 4. We finally created the swapfile and placed init inside the partition /data. But now we need to activate it. **The system must recognize the presence of the SWAP and to do this we must interact with the /system/etc/init.qcom.post_boot.sh file.**
 
-__NOTE: This will interrupt system updates, so [make a backup of the "system" partition](/backup/) so that you can restore everything in the future, when necessary.__
+   __NOTE: This will interrupt system updates, so [make a backup of the "system" partition](/backup/) so that you can restore everything in the future, when necessary.__
 
-```
-adb shell
-busybox telnet localhost
-mount -o remount,rw /system
-echo '/data/opt/init & ###bootstrap###' >> /system/etc/init.qcom.post_boot.sh
-sync
-mount -o remount,ro /system
-reboot
-```
+   ```
+   adb shell
+   busybox telnet localhost
+   mount -o remount,rw /system
+   echo '/data/opt/init & ###bootstrap###' >> /system/etc/init.qcom.post_boot.sh
+   sync
+   mount -o remount,ro /system
+   reboot
+   ```
 
 5. After the reboot you have 1GB in total (512 RAM + 512 swap) and more space for caching!
 
