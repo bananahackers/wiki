@@ -5,7 +5,7 @@ import { withBase } from './url.mjs';
 
 // Label for a result: the title of the nearest ancestor page, else the parent folder's name
 // ("install-omnisd" -> "Install omnisd"). Top-level pages get none.
-function sectionOf(id: string, titles: Map<string, string>) {
+export function sectionOf(id: string, titles: Map<string, string>) {
   const parts = id.split('/');
   for (let n = parts.length - 1; n > 0; n--) {
     const title = titles.get(parts.slice(0, n).join('/'));

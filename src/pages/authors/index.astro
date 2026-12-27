@@ -1,0 +1,17 @@
+---
+// Everyone listed as an author of a published page, alphabetically (no ranking).
+import WikiPage from '../../layouts/WikiPage.astro';
+import { pagesByAuthor } from '../../lib/author-pages';
+import { withBase } from '../../lib/url.mjs';
+
+const base = import.meta.env.BASE_URL;
+const authors = await pagesByAuthor();
+---
+<WikiPage title="Authors" description="People listed as authors of the wiki's pages.">
+  <ul class="author-list">
+    {[...authors].map(([slug, a]) => (
+      <li><a href={withBase(base, `/authors/${slug}/`)}>{a.name}</a> ({a.pages.length} {a.pages.length === 1 ? 'page' : 'pages'})</li>
+    ))}
+  </ul>
+  <p>Names come from each page's <code>authors:</code> list. Pages from the old Wiki.js wiki list at most two people, usually whoever created the page and whoever edited it last, so others who helped may be missing. To change how you are listed, open an issue or a pull request.</p>
+</WikiPage>

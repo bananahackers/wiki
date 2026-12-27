@@ -10,6 +10,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Toc from '../components/Toc.astro';
 import { tocItems } from '../lib/toc.mjs';
 import themeIcon from '../icons/circle-half-stroke.svg?raw';
+import { authorSlug, pageAuthors } from '../data/authors.mjs';
 import { withBase } from '../lib/url.mjs';
 
 interface Props {
@@ -26,6 +27,7 @@ interface Props {
 }
 const { title, description, authors = [], date, id, titles = new Map(), headings = [], noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const shownAuthors = pageAuthors(authors); // aliases merged, Administrator left out
 // Test deployments (e.g. bananahackers.github.io/wiki/) must not be indexed as a copy of the wiki.
 const testDeploy = Astro.site?.host !== 'wiki.bananahackers.net';
 const current = Astro.url.pathname;
@@ -82,11 +84,15 @@ const copyButtons = `(function(){var c=navigator.clipboard;if(!c||!c.writeText)r
         <div class="page-body">
           <slot />
         </div>
-        <footer class="page-footer">
-          {authors.length > 0 && <p>Authors: {authors.join(', ')}</p>}
-          {date && <p>Last edited: <time datetime={date.toISOString()}>{date.toISOString().slice(0, 10)}</time></p>}
-          {editUrl && <p><a href={editUrl}>Edit this page on GitHub</a></p>}
-        </footer>
+        {(shownAuthors.length > 0 || date || editUrl) && (
+          <footer class="page-footer">
+            {shownAuthors.length > 0 && (
+              <p>Authors: {shownAuthors.map((a, i) => <>{i > 0 && ', '}<a href={withBase(base, `/authors/${authorSlug(a)}/`)}>{a}</a></>)}</p>
+            )}
+            {date && <p>Last edited: <time datetime={date.toISOString()}>{date.toISOString().slice(0, 10)}</time></p>}
+            {editUrl && <p><a href={editUrl}>Edit this page on GitHub</a></p>}
+          </footer>
+        )}
       </main>
     </div>
     <script is:inline set:html={copyButtons} />

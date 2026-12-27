@@ -1,0 +1,22 @@
+---
+// The pages of one author.
+import WikiPage from '../../layouts/WikiPage.astro';
+import { pagesByAuthor } from '../../lib/author-pages';
+import { withBase } from '../../lib/url.mjs';
+
+export async function getStaticPaths() {
+  const authors = await pagesByAuthor();
+  return [...authors].map(([slug, a]) => ({ params: { author: slug }, props: a }));
+}
+
+const { name, pages } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<WikiPage title={`Pages by ${name}`} description={`${pages.length} ${pages.length === 1 ? 'page' : 'pages'} on the wiki.`}>
+  <ul class="author-pages">
+    {pages.map((p) => (
+      <li><a href={p.url}>{p.title}</a>{p.section && <span class="author-section"> ({p.section})</span>}</li>
+    ))}
+  </ul>
+  <p><a href={withBase(base, '/authors/')}>All authors</a></p>
+</WikiPage>

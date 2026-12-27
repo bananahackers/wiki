@@ -312,11 +312,11 @@ after the page-diff check passes.
     as the maintainer decided. `/search.js` is about 14 KB (5 KB gzipped).
   - **Not MiniSearch:** it uses `\p{…}` regexes, `flatMap` and `Object.fromEntries`, which
     Gecko 48 can't run. Pagefind needs WebAssembly (Firefox 52).
-- **Authors.**
-  - Build `/authors/[slug]/`.
-  - Add an alias map for name variants (e.g. `Cyan` / `cyan2048`).
-  - Leaderboard by pages authored and last edit, from frontmatter. Git stats can
-    come later.
+- **Authors.** Done. `/authors/` lists everyone alphabetically with their page count (no
+  ranking, the maintainer's choice), and `/authors/<name>/` lists their pages. The names on
+  each page link there. `src/data/authors.mjs` merges name variants (`cyan2048` → `Cyan`)
+  and hides accounts that aren't people (`Administrator`). Names come from frontmatter only;
+  git stats could come later. 18 authors.
 - **External links.** Done. `.github/workflows/external-links.yml` runs lychee (settings in
   `lychee.toml`) every Monday on the page sources and never blocks anything. Broken links go
   into one issue, "Broken external links", which is updated on each run and closed when all

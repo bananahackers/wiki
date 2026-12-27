@@ -29,7 +29,8 @@ choose **Add file → Upload files**, and use it as `/devices/my-phone.png` in t
 upload images instead of linking to other sites.
 
 **When you edit a page,** set `date` to today and add your name to `authors` if you want credit.
-Both are shown at the bottom of the page.
+Both are shown at the bottom of the page, and your name links to your author page under
+`/authors/`. If you appear under more than one name, add an alias in `src/data/authors.mjs`.
 
 **What a PR should say:** for a ported page, link its archived source. For new information,
 say which device and firmware you tested it on. The Wiki is English only for now, so please
