@@ -8,9 +8,17 @@ export async function getStaticPaths() {
   const titles = new Map(pages.map((p) => [p.id, p.data.title]));
   // Every internal sidebar link must be a published page.
   for (const item of nav) {
-    if (item.kind !== 'link' || item.external) continue;
+    if (item.kind !== 'link' || item.external || item.generated) continue;
     const id = item.href.replace(/#.*$/, '').replace(/^\/|\/$/g, '') || 'home';
     if (!titles.has(id)) throw new Error(`[nav] "${item.label}" links to ${item.href}, which is not a published page`);
+  }
+  // Built sections (the nav's `generated` links, e.g. /authors/) hide wiki pages at the same path.
+  for (const item of nav) {
+    if (item.kind !== 'link' || !item.generated) continue;
+    const section = item.href.replace(/^\/|\/$/g, '');
+    for (const id of titles.keys()) {
+      if (id === section || id.startsWith(`${section}/`)) throw new Error(`[nav] ${id}.md would be hidden by the built ${item.href} pages; move it`);
+    }
   }
   // The Wiki.js home page is served at the site root.
   return pages.map((page) => ({ params: { slug: page.id === 'home' ? undefined : page.id }, props: { page, titles } }));
