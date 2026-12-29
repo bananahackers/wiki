@@ -278,10 +278,20 @@ after the page-diff check passes.
 
 ## Phase 2
 
-- **Tags.**
-  - Build `/tags/` and `/tags/[tag]/`.
-  - Normalise tags (lowercase, merge duplicates).
-  - Most pages have no tags yet, so a tagging pass is part of this.
+- **Tags.** Done, in a pull request for the other maintainers to approve.
+  - **List:** 18 tags in `src/data/tags.mjs`. Each one says when it applies, and the
+    content schema rejects any other tag. They cover what folders don't: what a guide needs
+    or changes (`needs-root`, `modifies-system`), method (`jailbreak`, `edl`, `partition`,
+    `snippet`), chipset, brand, five Nokia models and `kaios-3`. Fable reviewed the list
+    before it was used.
+  - **Old tags:** about 90 Wiki.js tags were mapped onto the list or dropped (e.g. `800t` →
+    `nokia-800-tough`, `hmd` → `nokia`; `guide`, `kaios` and other one-offs dropped).
+  - **Tagging:** Sonnet agents tagged the 127 eligible pages, quoting evidence from each page.
+    Fable then checked every page and corrected 15, and a later audit across similar pages
+    fixed 10 more. Index, archive, template, glossary and unpublished pages have no tags.
+    76 pages are tagged now.
+  - **Pages:** `/tags/` (grouped, with counts) and `/tags/<tag>/`, a "Tags" link in the
+    sidebar, and the tags under each page's description.
 - **Search.** Done, full text (maintainer's choice). The phone only looks terms up, and the
   browser code (`src/lib/search-core.mjs`, `search-ui.js`) is hand-written ASCII ES5, one
   closure, checked by acorn in `pnpm check:compat` and `pnpm test`.

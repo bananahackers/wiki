@@ -6,7 +6,11 @@ dateCreated: "2025-02-01T15:57:07.842Z"
 authors:
   - "Bùi Minh Đức"
 tags:
+  - edl
+  - partition
   - qualcomm
+  - nokia
+  - nokia-6300
 locale: en
 wikijs:
   id: 153

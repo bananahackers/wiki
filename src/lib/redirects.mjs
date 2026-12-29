@@ -128,7 +128,8 @@ const inlineJson = (value) =>
 /**
  * Inline ES5 script for the 404 page (must run on KaiOS 2.5 / Gecko 48). Recovers old URLs that
  * no static redirect covers: other casing, a 2-letter locale prefix, the Wiki.js /e/ (editor),
- * /h/ (history) and /s/ (source) prefixes, trailing slashes and /index.html.
+ * /h/ (history) and /s/ (source) prefixes, trailing slashes and /index.html. Wiki.js tag browsing
+ * (/t, /t/<tags>) goes to /tags/: the old tags were renamed or merged, so there's no 1:1 target.
  */
 export function fallbackScript({ redirects, pages, base = '/' }) {
   const prefix = base.replace(/\/+$/, '');
@@ -153,6 +154,13 @@ export function fallbackScript({ redirects, pages, base = '/' }) {
   var noLocale = bare.replace(/^\\/[a-z]{2}(?=\\/.)/, '');
   if (noLocale !== bare) candidates.push(noLocale);
   if (bare === '/en') candidates.push('');
+  // /Tags/Nokia -> /tags/nokia/; a tag that doesn't exist (e.g. an old Wiki.js one) -> /tags/
+  if (/^\\/tags(\\/|$)/.test(path)) {
+    var tag = prefix + path + '/';
+    location.replace((tag !== location.pathname ? tag : prefix + '/tags/') + location.search + location.hash);
+    return;
+  }
+  if (/^\\/t(\\/|$)/.test(noLocale)) { location.replace(prefix + '/tags/' + location.search + location.hash); return; }
   for (var i = 0; i < candidates.length; i++) {
     var hit = table[candidates[i]];
     var target = hit === 1 ? prefix + (candidates[i] || '') + '/' : hit;

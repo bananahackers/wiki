@@ -8,11 +8,9 @@ authors:
   - BMO
   - "Bùi Minh Đức"
 tags:
-  - alcatel
-  - kaios
-  - firefox os
-  - greatcall
-  - jitterbug
+  - partition
+  - qualcomm
+  - tcl
 locale: en
 wikijs:
   id: 95

@@ -5,7 +5,10 @@ date: "2022-06-04T09:54:48.381Z"
 dateCreated: "2020-10-30T06:26:02.293Z"
 authors:
   - Farooq Karimi Zadeh
-tags: []
+tags:
+  - jailbreak
+  - partition
+  - mediatek
 locale: en
 wikijs:
   id: 19

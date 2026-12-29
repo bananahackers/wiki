@@ -7,7 +7,8 @@ dateCreated: "2022-09-19T13:08:58.611Z"
 authors:
   - un_ours_blanc
   - cyan2048
-tags: []
+tags:
+  - mediatek
 locale: en
 wikijs:
   id: 114

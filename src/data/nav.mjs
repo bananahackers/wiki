@@ -2,7 +2,7 @@
 // kind: 'link' | 'header' | 'divider'. External links get `external: true` (opens in a new tab
 // when `newTab` is set; only those get the external-link arrow, as on Wiki.js). Internal targets are
 // canonical URLs; [...slug].astro fails the build if one is not a published page (except
-// `generated` ones, which are built pages such as /authors/).
+// `generated` ones, which are built pages such as /tags/ and /authors/).
 // The Wiki.js "Contributing to the Wiki" section was restricted to editors; it is public now and
 // points to the GitHub workflow (CONTRIBUTING.md). Announcements (migration-progress) was removed.
 export const nav = [
@@ -12,6 +12,7 @@ export const nav = [
   { kind: 'link', label: 'Sideloading and debugging', href: '/sideloading/' },
   { kind: 'link', label: 'Developer resources', href: '/development/' },
   { kind: 'link', label: 'Customization', href: '/guides/' },
+  { kind: 'link', label: 'Tags', href: '/tags/', generated: true }, // built page, not a wiki page
   { kind: 'header', label: 'Contributing to the Wiki' },
   { kind: 'link', label: 'How to contribute', href: '/#_contributing_to_the_wiki' },
   { kind: 'link', label: 'Source on GitHub', href: 'https://github.com/bananahackers/wiki/', external: true },

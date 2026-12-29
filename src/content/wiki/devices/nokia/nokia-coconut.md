@@ -5,7 +5,10 @@ date: "2025-08-13T17:40:58.878Z"
 dateCreated: "2021-01-26T02:10:38.259Z"
 authors:
   - Farooq Karimi Zadeh
-tags: []
+tags:
+  - qualcomm
+  - nokia
+  - nokia-800-tough
 locale: en
 wikijs:
   id: 78

@@ -5,7 +5,8 @@ date: "2024-06-08T16:12:15.256Z"
 dateCreated: "2020-11-03T05:44:45.611Z"
 authors:
   - Farooq Karimi Zadeh
-tags: []
+tags:
+  - needs-root
 locale: en
 wikijs:
   id: 55

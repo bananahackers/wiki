@@ -6,9 +6,6 @@ date: "2025-10-10T13:42:42.180Z"
 dateCreated: "2025-08-12T22:17:45.786Z"
 authors:
   - "Bùi Minh Đức"
-tags:
-  - nokia
-  - hmd
 locale: en
 wikijs:
   id: 165

@@ -5,7 +5,8 @@ date: "2021-06-26T08:47:41.334Z"
 dateCreated: "2021-06-20T10:13:38.026Z"
 authors:
   - John-David Deubl
-tags: []
+tags:
+  - snippet
 locale: en
 wikijs:
   id: 86

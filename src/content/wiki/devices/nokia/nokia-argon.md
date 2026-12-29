@@ -7,7 +7,11 @@ authors:
   - Farooq Karimi Zadeh
   - "Bùi Minh Đức"
 tags:
-  - bananaphone
+  - edl
+  - partition
+  - qualcomm
+  - nokia
+  - nokia-8110
 locale: en
 wikijs:
   id: 12

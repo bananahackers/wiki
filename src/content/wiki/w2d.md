@@ -8,9 +8,8 @@ authors:
   - cyan2048
   - "Bùi Minh Đức"
 tags:
-  - w2d
   - jailbreak
-  - mozactivity
+  - kaios-3
 locale: en
 wikijs:
   id: 125

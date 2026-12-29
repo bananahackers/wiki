@@ -6,7 +6,8 @@ dateCreated: "2021-06-26T09:00:25.563Z"
 authors:
   - John-David Deubl
   - Affe Null
-tags: []
+tags:
+  - snippet
 locale: en
 wikijs:
   id: 92

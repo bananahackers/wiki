@@ -5,12 +5,6 @@ date: "2021-12-11T15:16:17.467Z"
 dateCreated: "2021-12-09T17:13:01.515Z"
 authors:
   - Farooq Karimi Zadeh
-tags:
-  - development
-  - service-worker
-  - sw
-  - webide
-  - app-development
 locale: en
 wikijs:
   id: 101

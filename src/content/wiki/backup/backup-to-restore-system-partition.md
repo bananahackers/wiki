@@ -7,7 +7,9 @@ dateCreated: "2020-10-30T18:49:11.590Z"
 authors:
   - Farooq Karimi Zadeh
   - "4Omin"
-tags: []
+tags:
+  - needs-root
+  - partition
 locale: en
 wikijs:
   id: 38

@@ -8,8 +8,7 @@ authors:
   - Tania
   - Farooq Karimi Zadeh
 tags:
-  - guide
-  - customization
+  - needs-root
 locale: en
 wikijs:
   id: 42

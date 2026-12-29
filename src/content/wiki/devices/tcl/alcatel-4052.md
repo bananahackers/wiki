@@ -7,7 +7,11 @@ dateCreated: "2020-10-30T06:29:14.671Z"
 authors:
   - Farooq Karimi Zadeh
   - "Bùi Minh Đức"
-tags: []
+tags:
+  - edl
+  - partition
+  - qualcomm
+  - tcl
 locale: en
 wikijs:
   id: 22

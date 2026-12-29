@@ -6,7 +6,7 @@ dateCreated: "2021-12-27T12:33:33.892Z"
 authors:
   - John-David Deubl
 tags:
-  - code-snippet
+  - snippet
 locale: en
 wikijs:
   id: 104

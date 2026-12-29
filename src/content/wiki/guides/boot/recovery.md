@@ -8,9 +8,9 @@ authors:
   - Affe Null
   - "Bùi Minh Đức"
 tags:
-  - passcode
-  - forgot
-  - reset
+  - needs-root
+  - modifies-system
+  - partition
 locale: en
 wikijs:
   id: 79

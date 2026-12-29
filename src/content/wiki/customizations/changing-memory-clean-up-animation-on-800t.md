@@ -6,13 +6,8 @@ dateCreated: "2022-12-27T18:25:23.566Z"
 authors:
   - Farooq Karimi Zadeh
 tags:
-  - customization
   - nokia
-  - memory-cleanup
-  - animation
-  - "800t-customization"
-  - "800t"
-  - nokia-customization
+  - nokia-800-tough
 locale: en
 wikijs:
   id: 115

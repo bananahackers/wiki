@@ -1,0 +1,27 @@
+---
+// All tags, grouped as in src/data/tags.mjs, with their page counts. Tags without pages are left out.
+import WikiPage from '../../layouts/WikiPage.astro';
+import { tagGroups } from '../../data/tags.mjs';
+import { pagesByTag } from '../../lib/tag-pages';
+import { withBase } from '../../lib/url.mjs';
+
+const base = import.meta.env.BASE_URL;
+const byTag = await pagesByTag();
+const groups = tagGroups
+  .map((g) => ({ ...g, tags: g.tags.filter((t) => byTag.get(t.tag)!.length > 0) }))
+  .filter((g) => g.tags.length > 0);
+---
+<WikiPage title="Tags" description="Pages by what they need or change, and by chipset, phone and KaiOS version.">
+  {groups.map((g) => (
+    <section>
+      <h2>{g.group}</h2>
+      <ul class="tag-list">
+        {g.tags.map((t) => (
+          <li>
+            <a href={withBase(base, `/tags/${t.tag}/`)}>{t.tag}</a> ({byTag.get(t.tag)!.length}): {t.about}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</WikiPage>

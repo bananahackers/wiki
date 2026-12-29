@@ -5,7 +5,8 @@ date: "2024-12-10T17:16:53.025Z"
 dateCreated: "2024-07-23T09:45:26.155Z"
 authors:
   - "Bùi Minh Đức"
-tags: []
+tags:
+  - spreadtrum
 locale: en
 wikijs:
   id: 143

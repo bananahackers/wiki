@@ -7,8 +7,7 @@ dateCreated: "2020-10-29T22:26:22.146Z"
 authors:
   - Farooq Karimi Zadeh
   - cyan2048
-tags:
-  - partition
+tags: []
 locale: en
 wikijs:
   id: 2

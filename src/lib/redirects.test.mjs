@@ -73,6 +73,17 @@ test('404 fallback: casing, locale and Wiki.js prefixes, index.html', () => {
   assert.equal(run('/EN'), '/?q=1#h');
 });
 
+test('404 fallback: Wiki.js tag browsing goes to the tag list', () => {
+  assert.equal(run('/t'), '/tags/?q=1#h');
+  assert.equal(run('/t/800t/customization'), '/tags/?q=1#h');
+  assert.equal(run('/en/t/nokia'), '/tags/?q=1#h');
+  assert.equal(run('/tools'), null); // only /t itself, not words starting with t
+  assert.equal(run('/Tags/Nokia'), '/tags/nokia/?q=1#h'); // casing
+  assert.equal(run('/tags/customization/'), '/tags/?q=1#h'); // no such tag (any more)
+  assert.equal(run('/tagsx'), null);
+  assert.equal(run('/wiki/t/nokia', fallbackScript({ ...built, base: '/wiki/' })), '/wiki/tags/?q=1#h');
+});
+
 test('404 fallback leaves unknown paths, bare 2-letter paths and the current page alone', () => {
   assert.equal(run('/nope'), null);
   assert.equal(run('/en/nope'), null);

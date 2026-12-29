@@ -6,7 +6,8 @@ dateCreated: "2020-10-30T06:37:15.630Z"
 authors:
   - Farooq Karimi Zadeh
   - "Bùi Minh Đức"
-tags: []
+tags:
+  - jailbreak
 locale: en
 wikijs:
   id: 29

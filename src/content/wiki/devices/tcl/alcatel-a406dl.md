@@ -7,6 +7,7 @@ authors:
   - "Bùi Minh Đức"
 tags:
   - qualcomm
+  - tcl
 locale: en
 wikijs:
   id: 155

@@ -6,9 +6,9 @@ dateCreated: "2025-08-13T17:47:27.471Z"
 authors:
   - "Bùi Minh Đức"
 tags:
-  - hmd
-  - nokia
   - qualcomm
+  - nokia
+  - nokia-2720
 locale: en
 wikijs:
   id: 168

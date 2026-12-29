@@ -6,12 +6,6 @@ date: "2022-05-03T13:55:24.001Z"
 dateCreated: "2022-04-23T13:07:56.761Z"
 authors:
   - Farooq Karimi Zadeh
-tags:
-  - kaios-dev
-  - app-dev
-  - hack
-  - android
-  - kaios-development-on-android
 locale: en
 wikijs:
   id: 109

@@ -5,7 +5,10 @@ date: "2020-10-30T18:21:17.917Z"
 dateCreated: "2020-10-30T06:35:34.736Z"
 authors:
   - Farooq Karimi Zadeh
-tags: []
+tags:
+  - needs-root
+  - nokia
+  - nokia-8110
 locale: en
 wikijs:
   id: 27

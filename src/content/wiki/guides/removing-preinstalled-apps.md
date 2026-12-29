@@ -7,10 +7,9 @@ authors:
   - Farooq Karimi Zadeh
   - "Bùi Minh Đức"
 tags:
-  - debloat
-  - bloatware
-  - remove
-  - app
+  - needs-root
+  - nokia
+  - nokia-2720
 locale: en
 wikijs:
   id: 28

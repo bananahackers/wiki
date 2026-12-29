@@ -6,7 +6,8 @@ date: "2024-06-09T18:36:29.659Z"
 dateCreated: "2020-10-30T06:38:45.332Z"
 authors:
   - Farooq Karimi Zadeh
-tags: []
+tags:
+  - jailbreak
 locale: en
 wikijs:
   id: 31

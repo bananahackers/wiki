@@ -5,10 +5,6 @@ date: "2024-06-07T21:40:38.008Z"
 dateCreated: "2024-06-07T19:21:34.812Z"
 authors:
   - cyan2048
-tags:
-  - api
-  - domrequest
-  - typescript
 locale: en
 wikijs:
   id: 135

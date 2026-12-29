@@ -23,10 +23,12 @@ interface Props {
   id?: string;
   titles?: Map<string, string>;
   headings?: { depth: number; slug: string; text: string }[];
+  /** Shown under the description, each linking to /tags/<tag>/. */
+  tags?: string[];
   /** For the 404 page: no canonical URL, not indexed. */
   noindex?: boolean;
 }
-const { title, description, authors = [], date, id, titles = new Map(), headings = [], noindex = false } = Astro.props;
+const { title, description, authors = [], date, id, titles = new Map(), headings = [], tags = [], noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const shownAuthors = pageAuthors(authors); // aliases merged, Administrator left out
 // Test deployments (e.g. bananahackers.github.io/wiki/) must not be indexed as a copy of the wiki.
@@ -79,6 +81,9 @@ const copyButtons = `(function(){var c=navigator.clipboard;if(!c||!c.writeText)r
         <header class="page-header">
           <h1>{title}</h1>
           {description && <p class="description">{description}</p>}
+          {tags.length > 0 && (
+            <p class="page-tags">Tags: {tags.map((t, i) => <>{i > 0 && ', '}<a href={withBase(base, `/tags/${t}/`)}>{t}</a></>)}</p>
+          )}
           {hasToc && <p class="toc-jump"><a href="#toc">Contents</a></p>}
         </header>
         <Toc headings={headings} />

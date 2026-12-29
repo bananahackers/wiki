@@ -6,9 +6,6 @@ date: "2026-04-08T16:15:34.810Z"
 dateCreated: "2024-12-30T15:39:50.111Z"
 authors:
   - "Bùi Minh Đức"
-tags:
-  - sms
-  - storage
 locale: en
 wikijs:
   id: 152
