@@ -117,7 +117,7 @@ after the page-diff check passes.
    - No prefetch and no view transitions.
    - All JS goes in `is:inline` or one prebuilt esbuild file with
      `target: firefox48`. No module scripts. (Since the redesign, extras for wide screens
-     are one module script, `src/scripts/wide.mjs`; Gecko 48 skips it. See REDESIGN.md.)
+     are one module script, `src/scripts/wide.mjs`; Gecko 48 skips it. See docs/design.md.)
    - esbuild only lowers syntax, so avoid post-2016 APIs such as `Array.flat`,
      `Object.fromEntries` and `Promise.finally`.
 3. **Content schema.**
@@ -186,7 +186,7 @@ after the page-diff check passes.
      migration pages were deleted. Heading anchors (`#x`) are not checked yet.
 8. **Layout and style.** Done: `src/layouts/WikiPage.astro`, `src/components/`
    (Sidebar, Breadcrumbs, Toc), `src/styles/wiki.css` and `src/data/nav.mjs`, which
-   replaces navigation.json. (Since replaced by the redesign: REDESIGN.md and Phase 2.)
+   replaces navigation.json. (Since replaced by the redesign: docs/design.md and Phase 2.)
    - It follows the live wiki (`bh-wiki.css`): a top bar, a fixed 256 px nav column from
      940 px up, a title + description header and WARNING/CAUTION labels on callouts.
      Below 940 px it uses the `fix4wiki` look: a header with a Menu link and a
@@ -325,7 +325,7 @@ after the page-diff check passes.
   into one issue, "Broken external links", which is updated on each run and closed when all
   links work. Bot-blocking answers (403, 429) count as working. The first local run found 99
   broken links out of about 800, mostly old MDN, KaiOS developer and KaiOS Store pages.
-- **Redesign.** Done, see `REDESIGN.md`: a page tree in the side column (`src/lib/tree.mjs`),
+- **Redesign.** Done, see `docs/design.md`: a page tree in the side column (`src/lib/tree.mjs`),
   breadcrumbs from the tree, "Pages that link here", a nearby-pages graph and `/map/` drawn
   in the browser from `/graph.json`, and an "All sections" list on the home page. Links are
   read from the Markdown sources (`src/lib/page-links.mjs`). At `adb21f2`: 127 pages in the

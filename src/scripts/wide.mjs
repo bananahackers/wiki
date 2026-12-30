@@ -1,6 +1,6 @@
 // Extras for wide screens, loaded as a module script: Gecko 48 (KaiOS 2.5) skips module scripts,
 // and no KaiOS phone is 940 px wide anyway. Everything here only adds to pages that already work
-// without it (REDESIGN.md, section 7):
+// without it (docs/design.md):
 //   graphs (>= 1240 px; always on /map/), contents marker (>= 1240 px), tree position, search in
 //   the tree and link previews (>= 940 px).
 import { readGraph, localGraph, fullGraph, hotPath, centres } from '../lib/graph-draw.mjs';

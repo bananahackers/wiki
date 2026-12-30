@@ -1,0 +1,83 @@
+# Site design
+
+How the wiki's layout, navigation and KaiOS app mode work, and why. Page content and how to edit it:
+`CONTRIBUTING.md`.
+
+## Rules
+
+- **KaiOS 2.5 (Gecko 48, 240×320) is a first-class target.** Flexbox only, no web fonts, ES5 in
+  every classic script; `pnpm check:compat` checks the build.
+- **Reading and navigating work without JavaScript.** The page tree, menu (`:target`), breadcrumbs,
+  contents, "Pages that link here", the home page's section list and the map page's list of
+  unlinked pages are static HTML.
+- **Yellow (`--here`) means "you are here"**: the current page in the tree, the current heading, the
+  current graph dot, focus and search matches. Nothing else is yellow; links are green.
+- Internal URLs go through `withBase()`; the test site runs under `/wiki/`.
+
+## Layout
+
+| Width | Layout |
+|---|---|
+| ≥ 1240 px | Side column (logo, search, page tree), article, rail with the nearby-pages graph and the contents |
+| 940–1239 px | Side column and article; the contents follow the article |
+| < 940 px | Header bar with Search and Menu; the menu opens the tree. Contents after the article |
+
+DOM order is reading and D-pad order; nothing is reordered with CSS.
+
+## Navigation
+
+- **Page tree** (`src/lib/tree.mjs`, `Sidebar.astro`): every published page, grouped into sections.
+  A page's parent comes from its path, unless `parents` says otherwise. Empty pages and those matching
+  `hidden` stay published and searchable, but are not in the tree. A folder is a `<details>` whose
+  name links to the folder's own page, because Gecko 48 has no `<details>`. `pnpm test` fails if a
+  page falls outside every section.
+- **Breadcrumbs** follow the tree; the **tree path** ("Special boot modes / Recovery mode") labels
+  pages in "Pages that link here", search results and author pages.
+- **Links between pages** are read from the Markdown sources (`src/lib/page-links.mjs`), not in the
+  remark plugin, because Astro caches rendered Markdown. `src/lib/site.ts` loads pages, tree and
+  link graph once per build.
+- **Graphs**: the nearby-pages graph, the small map on the home page and `/map/` (pan and zoom) are
+  drawn in the browser from `/graph.json` by the module script `src/scripts/wide.mjs`. Gecko 48 never
+  loads module scripts, so the pages carry no SVG and work without it. The same script adds search in
+  the side column, link previews and the contents marker on wide screens.
+
+## KaiOS app mode
+
+In the KaiOS browser the softkeys belong to the browser and the D-pad moves a pointer. Installed as a
+hosted app (`/manifest.webapp`, no `cursor` entry), both belong to the page, so the wiki gets a
+softkey bar, D-pad reading, a menu (Wiki, Contents, Linked; About this wiki; Display) and search.
+Source: https://developer.kaiostech.com/docs/design-guide/hosted-app/
+
+- **Installing**: in a browser that has `navigator.mozApps.install` (the KaiOS browser), the site
+  shows an install banner ("Not now" hides it for good) and "Install as app" above the page tree,
+  unless the app is installed. For development: WebIDE, "Open Hosted App" with the manifest URL. The
+  manifest must be served as `application/x-web-app-manifest+json`; `astro preview` doesn't do that.
+- **Switching on**: the app starts at `/?app=1`, which sets a `sessionStorage` flag (`?app=0` clears
+  it; not `localStorage`, so a shared link can't trap a normal browser). With the flag, `/app.js`
+  (`src/lib/app-ui.js`) loads in `<head>` and sets the `k-app` class; if it fails, the normal page
+  stays. Styles: `src/styles/kaios.css`.
+- **Keys**: Down/Up step through links without scrolling past one, Left/Right jump between headings,
+  Centre opens (external links with `window.open`), Back is the system's Back. The softkey labels
+  always say what the key does now. On a computer: a 240×294 window, `?app=1`, Ctrl + Left/Right
+  for the softkeys.
+- **Phone test** (`/app-test/`, not linked): a key log and checks for what the documentation leaves
+  open. Install `/app-test.webapp` (`launch_path`) and `/app-test-start.webapp` (`start_url`) and
+  note which starts; then check both softkeys (pressed, held, `keyup`), the right softkey while
+  typing, Back after `preventDefault`, `window.open` and Back, `sessionStorage` across pages, canvas
+  speed, the window size, and starting without a connection.
+
+## Open
+
+- Phone test results; until then app mode is tested in desktop Chrome only.
+- Graph tab and full map for app mode: use `/graph.json`, with the map's positions computed at build
+  time.
+- Home page Privacy text: mention the app flag, the text size and the dismissed install banner.
+  `development/your-first-app` may need correcting (`start_url` vs `launch_path`). Both are wiki text:
+  the maintainer decides.
+- `public/app-112.png` is the 64 px logo scaled up; needs a sharp original.
+- Images aren't resized at build; on the heaviest page they take about 200 MB once decoded.
+- Content questions the tree shows (maintainer's call): unclear titles (`backup/dump-all-partitions`
+  is "backup"; `list-files`, `keys`, `toaster`, …), typos ("webAcitivity-snippets", twice;
+  "Javscript"), empty published pages (`devices/cat-b35`, `install-omnisd/enable-adb-devtools`,
+  `install-omnisd/temporary-root`), three overlapping pages on removing pre-installed apps, and
+  published leftovers (`archive/*`, `templates/*`, `wiki-ideas`, `needed-wiki-js-improvements`).

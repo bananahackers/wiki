@@ -183,6 +183,18 @@ a[href^="https://www.youtube.com/watch"] > img { display: block; }
 .nav-extra a[aria-current="page"] { color: var(--heading); font-weight: 700; }
 .nav-extra a[aria-current="page"]:focus { color: var(--here-ink); }
 .nav-extra a.external:after { content: " \2197"; }
+/* "Install as app" banner (KaiOS browser only, by script). */
+.install-banner { display: flex; flex-wrap: wrap; align-items: center; padding: .5rem .75rem; background: var(--success-bg); border-bottom: 1px solid var(--border); font-size: .9375rem; line-height: 1.35; }
+.install-banner p { flex: 1 1 100%; margin: 0 0 .35rem; color: var(--heading); }
+.install-banner a { display: block; margin-right: .5rem; padding: .35rem .75rem; border-radius: 5px; text-decoration: none; }
+.install-banner .install-go { background: var(--accent); color: var(--bg); font-weight: 700; }
+.install-banner .install-no { color: var(--accent); }
+.install-banner a:focus { background: var(--here); color: var(--here-ink); }
+.k-app .install-banner, .k-app .nav-install { display: none; }
+.nav-install { list-style: none; margin: 0 0 .5rem; padding: 0 0 .5rem; border-bottom: 1px solid var(--border); }
+.nav-install li { margin: 0; }
+.nav-install a { display: block; padding: .5rem .6rem .5rem 1.85rem; border-radius: 5px; font-weight: 700; text-decoration: none; line-height: 1.35; }
+.nav-install a:hover { background: var(--bg-hover); }
 .nav-close { display: block; padding: .6rem 1.85rem; font-size: .9375rem; }
 .icon { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -.2em; }
 .nav-foot { display: none; align-items: center; padding: .25rem .5rem; }

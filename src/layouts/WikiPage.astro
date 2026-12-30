@@ -1,11 +1,12 @@
 ---
 // Page shell: side column (brand, search, page tree), the article, and a rail with the nearby-pages
-// graph and the contents. Layout and its reasons: REDESIGN.md and src/styles/wiki.css.
+// graph and the contents. Layout and its reasons: docs/design.md and src/styles/wiki.css.
 // Reading and navigating work without JS (KaiOS 2.5 / Gecko 48): the menu opens via :target. The
 // inline scripts are tiny ES5 snippets (theme switch, search box, copy buttons); the extras for
 // wide screens (graphs, previews, tree search) are a module script, which Gecko 48 never loads.
 import '../styles/wiki.css';
 import '../styles/code-colors.css';
+import '../styles/kaios.css';
 import Sidebar from '../components/Sidebar.astro';
 import CommunityLinks from '../components/CommunityLinks.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
@@ -48,6 +49,11 @@ const day = date?.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', y
 const joiner = (i: number, n: number) => (i === 0 ? '' : i === n - 1 ? ' and ' : ', ');
 // Applied before first paint so dark mode does not flash; ES5, and survives disabled storage.
 const themeInit = `try{if(localStorage.getItem('theme')==='dark')document.documentElement.className+=' dark'}catch(e){}`;
+// KaiOS app mode: the installed app starts at /?app=1 (manifest.webapp), which sets a flag for this
+// tab (sessionStorage, so a shared ?app=1 link can't trap a normal browser; ?app=0 clears it).
+// With the flag, /app.js loads right here, before the page is drawn, so nothing jumps; it sets the
+// k-app class itself, so if it fails to load the normal page is shown.
+const appInit = `try{var q=location.search,s=sessionStorage;if(/[?&]app=1(&|$)/.test(q))s.setItem('bh-app','1');else if(/[?&]app=0(&|$)/.test(q))s.removeItem('bh-app');if(s.getItem('bh-app'))document.write('<script src="${withBase(base, '/app.js')}"><\\/script>')}catch(e){}`;
 // The search box and the theme button are inserted by script, so there is no dead control
 // without JS.
 // Search box (wide screens) and a Search link (small screens), inserted where this script runs.
@@ -59,6 +65,20 @@ const searchBox = `(function(){var s=document.currentScript,f=document.createEle
 // would confuse the HTML parser.
 const themeSvg = themeIcon.replace(/<!--[\s\S]*?-->/, '').replace('<svg ', '<svg class="icon" aria-hidden="true" focusable="false" fill="currentColor" ');
 const themeButton = `(function(){var h=document.documentElement,b=document.createElement('button');b.type='button';b.className='site-button theme-button';b.innerHTML=${JSON.stringify(themeSvg)};b.title='Switch light/dark theme';b.setAttribute('aria-label','Dark theme');function s(){b.setAttribute('aria-pressed',h.className.indexOf('dark')<0?'false':'true')}s();b.onclick=function(){var d=h.className.indexOf('dark')<0;h.className=d?(h.className+' dark'):h.className.replace(/\\s*dark/g,'');s();try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}};var c=document.currentScript;c.parentNode.insertBefore(b,c)})();`;
+// "Install as app" (docs/design.md): only where the browser can install KaiOS apps (navigator.mozApps,
+// the KaiOS 2.5 browser), not in app mode, and only while the app is not installed. A banner at the
+// top of the page (until "Not now", remembered in localStorage) and a link above the page tree.
+// If checkInstalled never answers, they appear after 2 s anyway (and go if it says installed later).
+const manifestPath = withBase(base, '/manifest.webapp');
+const installApp = `(function(){var m=navigator.mozApps,nav=document.getElementById('site-nav'),tree=nav&&nav.querySelector('.tree'),body=document.querySelector('.site-body'),url=location.protocol+'//'+location.host+${JSON.stringify(manifestPath)},links=[];if(!m||!m.install||!tree||!body)return;try{if(sessionStorage.getItem('bh-app'))return}catch(e){}
+function say(t){for(var i=0;i<links.length;i++)links[i].firstChild.nodeValue=t}
+function install(){var r;try{r=m.install(url)}catch(e){say('Could not install the app');return false}r.onsuccess=function(){say('Installed: find it in your apps')};r.onerror=function(){var n=this.error&&this.error.name;say(n==='REINSTALL_FORBIDDEN'?'Already installed':'Could not install the app'+(n?' ('+n+')':''))};return false}
+function link(text,cls,fn){var a=document.createElement('a');a.href=${JSON.stringify(manifestPath)};a.className=cls;a.appendChild(document.createTextNode(text));a.onclick=fn;return a}
+var shown=[];function remove(){for(var i=0;i<shown.length;i++)if(shown[i].parentNode)shown[i].parentNode.removeChild(shown[i])}
+function add(){var ul=document.createElement('ul'),li=document.createElement('li'),a=link('Install as app','',install);links.push(a);ul.className='nav-install';li.appendChild(a);ul.appendChild(li);nav.insertBefore(ul,tree);shown.push(ul);
+var off=false;try{off=localStorage.getItem('install-banner')==='off'}catch(e){}if(off)return;
+var b=document.createElement('div'),p=document.createElement('p'),go=link('Install','install-go',install),no=link('Not now','install-no',function(){try{localStorage.setItem('install-banner','off')}catch(e){}b.parentNode.removeChild(b);return false});b.className='install-banner';b.setAttribute('role','region');b.setAttribute('aria-label','Install the wiki');p.appendChild(document.createTextNode('Use the wiki as an app: softkeys and a page menu.'));links.push(go);b.appendChild(p);b.appendChild(go);b.appendChild(no);body.parentNode.insertBefore(b,body);shown.push(b)}
+var done=false;function once(){if(!done){done=true;add()}}setTimeout(once,2000);try{var c=m.checkInstalled&&m.checkInstalled(url);if(!c)return once();c.onsuccess=function(){if(c.result){done=true;remove()}else once()};c.onerror=once}catch(e){once()}})();`;
 // Copy buttons on code blocks, only where the async Clipboard API exists (not KaiOS 2.5, which
 // lacks it, nor plain-http sites): no dead buttons. Each <pre> gets a wrapper so the button
 // stays put while the code scrolls sideways.
@@ -74,6 +94,7 @@ const copyButtons = `(function(){var c=navigator.clipboard;if(!c||!c.writeText)r
     {noindex || testDeploy ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={new URL(current, Astro.site)} />}
     <link rel="icon" href={logo} />
     <script is:inline set:html={themeInit} />
+    <script is:inline set:html={appInit} />
   </head>
   <body id="top">
     <a class="skip-link" href="#content">Skip to content</a>
@@ -121,6 +142,7 @@ const copyButtons = `(function(){var c=navigator.clipboard;if(!c||!c.writeText)r
       </div>
     </div>
     <script is:inline set:html={copyButtons} />
+    <script is:inline set:html={installApp} />
     <script>
       import '../scripts/wide.mjs';
     </script>

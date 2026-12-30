@@ -177,4 +177,7 @@ The site has to work on KaiOS 2.5 phones (Gecko 48, a Firefox 48 engine from 201
   the current dot in a graph, keyboard focus and search matches. Don't use it for anything else.
 - CSS uses flexbox only: no grid, flex `gap`, `:is()`, `:where()`, `clamp()` and so on.
   `pnpm check:compat` lists what to avoid.
+- The KaiOS app mode (`docs/design.md`) can be tried in a desktop browser: open any page with
+  `?app=1` in a window of 240×294, use the arrow keys, Enter, Backspace to close the menu or search,
+  Alt + Left for Back, and Ctrl + Left/Right for the softkeys. `?app=0` switches it off again.
 - Keep pages light: no web fonts and no embedded iframes, and check the image file size.

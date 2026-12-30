@@ -1,0 +1,73 @@
+/* KaiOS app mode: the wiki opened as an installed app on a keypad phone, where both softkeys belong
+   to us (src/lib/app-ui.js). Everything here is scoped to .k-app or to elements only that script
+   makes; without it nothing changes. Gecko 48: flexbox only, no gap.
+   240x320 screen minus the 26px system status bar = 240x294; the softkey bar takes 30px. */
+.k-app .site-side, .k-app .toc-jump, .k-app .rail, .k-app .page-edit, .k-app .copy-button { display: none; }
+/* Orientation only here: the D-pad skips them, the menu does their job. */
+.k-app .breadcrumbs a, .k-app .page-meta a { text-decoration: none; }
+.k-app .content { padding: .8rem .75rem 1.5rem; }
+.k-app body { padding-bottom: 30px; }
+
+/* ---------- softkey bar: one label above each physical key ---------- */
+.k-app .softkeys {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; height: 30px; display: flex; align-items: center;
+  background: var(--bg-soft); border-top: 1px solid var(--border); color: var(--heading); line-height: 29px; white-space: nowrap;
+}
+.k-app .softkeys > span { flex: 1 1 0%; min-width: 0; padding: 0 8px; font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.k-app .softkeys > .csk { flex: 0 0 auto; padding: 0; font-size: 15px; font-weight: 700; text-align: center; }
+.k-app .softkeys > .rsk { text-align: right; }
+
+/* ---------- reading: the stop the D-pad is on has real focus (a:focus in wiki.css) ---------- */
+.k-app a:focus code, .k-app a:focus span { background: transparent; color: inherit; }
+/* Commands wrap instead of scrolling sideways; continued lines are indented so they read as one. */
+.k-app pre { white-space: normal; padding: .6em .7em; }
+.k-app pre .line { display: block; min-height: 1.5em; padding-left: 1.2em; text-indent: -1.2em; white-space: pre-wrap; word-break: break-all; }
+
+/* Tables too wide for the screen: every row becomes a block, cells named by their column. */
+.k-app .k-stack, .k-app .k-stack tbody, .k-app .k-stack tr, .k-app .k-stack td { display: block; width: auto; }
+.k-app .k-stack thead { display: none; }
+.k-app .k-stack tr { padding: .5em 0; border-bottom: 1px solid var(--border); }
+.k-app .k-stack td { padding: .1em 0; border: 0; }
+.k-app .k-stack td:empty { display: none; }
+.k-app .k-stack td[data-label]:before { content: attr(data-label) ": "; color: var(--muted); }
+
+/* ---------- panels: menu and search cover the page, the bar stays ---------- */
+.k-panel {
+  position: fixed; left: 0; right: 0; top: 0; bottom: 30px; z-index: 20; display: flex; flex-direction: column;
+  background: var(--bg); color: var(--text);
+}
+.k-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.k-tabs { flex: 0 0 auto; display: flex; background: var(--bg-soft); border-bottom: 1px solid var(--border); }
+.k-tabs > span { flex: 1 1 auto; padding: 0 4px; border-bottom: 3px solid transparent; font-size: 14px; line-height: 33px; text-align: center; color: var(--muted); }
+.k-tabs > .is-on { border-bottom-color: var(--here); color: var(--heading); font-weight: 700; }
+.k-list { position: relative; flex: 1 1 auto; overflow-y: auto; list-style: none; margin: 0; padding: 0; scrollbar-width: none; }
+.k-list li { margin: 0; }
+.k-head { padding: 7px 10px 5px; font-size: 13px; line-height: 1.35; color: var(--muted); }
+.k-row {
+  position: relative; display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-bottom: 1px solid var(--border);
+  color: var(--text); font-size: 15px; line-height: 1.25; text-decoration: none;
+}
+.k-row:focus { outline: 0; }
+.k-row .k-label { flex: 1 1 0%; min-width: 0; }
+.k-row .k-sub { display: block; font-size: 13px; line-height: 1.35; color: var(--muted); }
+.k-row .k-end { flex: 0 0 auto; margin-left: 8px; font-size: 13px; color: var(--muted); }
+.k-row .k-more { flex: 0 0 auto; margin-left: 7px; width: 0; height: 0; border: 4px solid transparent; border-left: 5px solid var(--node); border-right: 0; }
+.k-row.is-3 { padding-left: 24px; }
+.k-row.is-current .k-label { font-weight: 700; color: var(--heading); }
+.k-row .k-dot { flex: 0 0 auto; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%; background: var(--here); border: 1.5px solid var(--heading); }
+.k-row.is-focus { background: var(--here); border-bottom-color: var(--here); color: var(--here-ink); box-shadow: inset 4px 0 0 var(--here-ink); }
+.k-row.is-focus .k-label, .k-row.is-focus .k-sub, .k-row.is-focus .k-end { color: var(--here-ink); }
+.k-row.is-focus .k-more { border-left-color: var(--here-ink); }
+.k-row.is-focus .k-dot { border-color: var(--here-ink); background: #fff; }
+.k-row mark { background: none; color: inherit; font-weight: 700; text-decoration: underline; }
+/* Text size "Large": the page grows with the root font size, the panels with this. */
+.k-app.k-large .k-row { font-size: 18px; }
+.k-app.k-large .k-head, .k-app.k-large .k-row .k-sub, .k-app.k-large .k-row .k-end { font-size: 15px; }
+.k-empty { margin: 0; padding: 14px 10px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+
+.k-search { flex: 0 0 auto; padding: 8px; background: var(--bg-soft); border-bottom: 1px solid var(--border); }
+.k-search input {
+  display: block; width: 100%; height: 34px; padding: 0 8px; border: 1px solid var(--border); border-radius: 4px;
+  background: var(--bg); color: var(--heading); font: inherit; font-size: 16px; line-height: 32px; box-shadow: none;
+}
+.k-search input.is-focus { border-color: var(--here-ink); outline: 3px solid var(--here); outline-offset: 0; }
