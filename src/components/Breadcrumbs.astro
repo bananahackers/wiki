@@ -1,21 +1,27 @@
 ---
-// Breadcrumbs from the page path. Ancestors that are pages get their title and a link;
-// path segments without a page are shown as plain text.
-import { withBase } from '../lib/url.mjs';
+// Breadcrumbs from the page tree, so they match the open branch: Home / section / ... / parent.
+// Pages outside the tree (hidden or empty ones) get them from their path: ancestors that are
+// pages get their title and a link, other path segments are shown as plain text.
+import { site } from '../lib/site';
 
 interface Props {
   id: string; // page id, e.g. 'devices/nokia/nokia-argon'
-  titles: Map<string, string>; // page id -> title, published pages only
 }
-const { id, titles } = Astro.props;
+const { id } = Astro.props;
 const base = import.meta.env.BASE_URL;
-const parts = id === 'home' ? [] : id.split('/');
-const crumbs = parts.slice(0, -1).map((segment, i) => {
-  const ancestor = parts.slice(0, i + 1).join('/');
-  return { label: titles.get(ancestor) ?? segment, href: titles.has(ancestor) ? withBase(base, `/${ancestor}/`) : undefined };
-});
+const { tree, titles, href } = await site();
+let crumbs: { label: string; href?: string }[];
+if (tree.has(id)) {
+  crumbs = tree.trail(id).map((p) => ({ label: tree.label(p), href: href(p) }));
+} else {
+  const parts = id.split('/');
+  crumbs = parts.slice(0, -1).map((segment, i) => {
+    const ancestor = parts.slice(0, i + 1).join('/');
+    return { label: titles.get(ancestor) ?? segment, href: titles.has(ancestor) ? href(ancestor) : undefined };
+  });
+}
 ---
-{parts.length > 0 && (
+{id !== 'home' && (
   <nav aria-label="Breadcrumb">
     <ol class="breadcrumbs">
       <li><a href={base}>Home</a></li>

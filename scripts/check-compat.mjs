@@ -33,14 +33,17 @@ const CSS = [
   [/overflow-wrap:\s*anywhere/, 'overflow-wrap: anywhere (Firefox 65)'],
   [/@supports\s+selector/, '@supports selector() (Firefox 69)'],
 ];
-// Scripts are parsed as ES5: anything newer (let/const, arrows, template literals, classes,
-// modules, optional chaining, async...) fails the parse. Built-ins are not checked.
-const checkJs = (file, code, where) => {
+// Classic scripts are parsed as ES5: anything newer (let/const, arrows, template literals,
+// classes, optional chaining, async...) fails the parse. Built-ins are not checked.
+// Module scripts (<script type="module">, Astro's bundles in dist/_astro/) are the exception:
+// Gecko 48 never loads them, so they only extend pages that work without them (wide-screen
+// extras). They are parsed as modern modules, and a classic script must not load one.
+const checkJs = (file, code, where, module = false) => {
   try {
-    parse(code, { ecmaVersion: 5, sourceType: 'script' });
+    parse(code, module ? { ecmaVersion: 'latest', sourceType: 'module' } : { ecmaVersion: 5, sourceType: 'script' });
   } catch (e) {
     const at = e.pos ?? 0;
-    problems.push(`${relative(dist, file)}: not ES5 in ${where} (${e.message}): \u2026${code.slice(Math.max(0, at - 30), at + 30).replace(/\s+/g, ' ')}\u2026`);
+    problems.push(`${relative(dist, file)}: ${module ? 'syntax error' : 'not ES5'} in ${where} (${e.message}): \u2026${code.slice(Math.max(0, at - 30), at + 30).replace(/\s+/g, ' ')}\u2026`);
   }
 };
 
@@ -60,19 +63,21 @@ for (const f of walk(dist)) {
   } else if (f.endsWith('.html')) {
     files++;
     const html = readFileSync(f, 'utf8');
-    if (/<script[^>]*type=["']?module/i.test(html)) problems.push(`${relative(dist, f)}: <script type="module"> (Firefox 60)`);
     for (const [, css] of html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)) check(f, css, CSS, '<style>');
     // style="…" and on*="…" attributes (page content can contain raw HTML)
     for (const [, , css] of html.matchAll(/\sstyle=(["'])(.*?)\1/gi)) check(f, `{${css}}`, CSS, 'style attribute');
     for (const [, , js] of html.matchAll(/\son[a-z]+=(["'])(.*?)\1/gi)) checkJs(f, js.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&'), 'event handler attribute');
-    for (const [, js] of html.matchAll(/<script(?![^>]*type=["']?application\/(?:ld\+)?json)[^>]*>([\s\S]*?)<\/script>/gi)) {
-      // strip string/JSON literals so data cannot trigger false positives
-      checkJs(f, js, 'inline script');
+    for (const [, attrs, js] of html.matchAll(/<script(?![^>]*type=["']?application\/(?:ld\+)?json)([^>]*)>([\s\S]*?)<\/script>/gi)) {
+      const module = /type=["']?module/i.test(attrs);
+      if (!module && /\ssrc=["']?[^"'\s>]*\/_astro\//i.test(attrs)) problems.push(`${relative(dist, f)}: classic <script> loads a module bundle: ${attrs.trim()}`);
+      checkJs(f, js, module ? 'inline module script' : 'inline script', module);
     }
   } else if (f.endsWith('.js')) {
-    // Hand-written ES5 scripts (e.g. /search.js): parsed like inline scripts.
+    // Hand-written ES5 scripts (e.g. /search.js) are parsed like inline scripts; Astro's bundles
+    // in _astro/ are module scripts.
     files++;
-    checkJs(f, readFileSync(f, 'utf8'), 'script file');
+    const module = relative(dist, f).startsWith('_astro/');
+    checkJs(f, readFileSync(f, 'utf8'), module ? 'module script file' : 'script file', module);
   }
 }
 const unique = [...new Set(problems)];

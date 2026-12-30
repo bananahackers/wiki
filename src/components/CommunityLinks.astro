@@ -1,16 +1,12 @@
 ---
-// Community links (formerly at the top of the home page; Reddit dropped, r/KaiOS is closed). Icons: Font Awesome Free 6.7.2,
-// CC BY 4.0 (https://fontawesome.com/license/free); their attribution comment stays in the SVGs.
+// Community links, as icons at the foot of the side column (label as tooltip and aria-label).
+// Reddit dropped: r/KaiOS is closed. Icons: Font Awesome Free 6.7.2, CC BY 4.0
+// (https://fontawesome.com/license/free); their attribution comment stays in the SVGs.
 // Inline SVG: no icon font or extra request, and Gecko 48 renders it.
-// variant "header": icons only (label as tooltip/aria-label); "nav": icon and label, for the menu.
 import store from '../icons/store.svg?raw';
 import google from '../icons/google.svg?raw';
 import discord from '../icons/discord.svg?raw';
 
-interface Props {
-  variant: 'header' | 'nav';
-}
-const { variant } = Astro.props;
 const icon = (svg: string) => svg.replace('<svg ', '<svg class="icon" aria-hidden="true" focusable="false" fill="currentColor" ');
 const links = [
   { label: 'BananaHackers Store', href: 'https://store.bananahackers.net', svg: icon(store) },
@@ -18,21 +14,8 @@ const links = [
   { label: 'Discord', href: 'https://discord.gg/rQ93zEu', svg: icon(discord) },
 ];
 ---
-{variant === 'header' ? (
-  <nav class="header-links" aria-label="Community">
-    {links.map((l) => (
-      <a class="site-button header-link" href={l.href} title={l.label} aria-label={l.label}>
-        <Fragment set:html={l.svg} />
-      </a>
-    ))}
-  </nav>
-) : (
-  <ul class="nav-list nav-community">
-    <li class="nav-header">Community</li>
-    {links.map((l) => (
-      <li>
-        <a class="nav-link" href={l.href}><Fragment set:html={l.svg} />{l.label}</a>
-      </li>
-    ))}
-  </ul>
-)}
+{links.map((l) => (
+  <a class="site-button" href={l.href} title={l.label} aria-label={l.label}>
+    <Fragment set:html={l.svg} />
+  </a>
+))}

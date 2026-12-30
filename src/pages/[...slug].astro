@@ -1,31 +1,45 @@
 ---
 import { getCollection, render } from 'astro:content';
 import WikiPage from '../layouts/WikiPage.astro';
+import Browse from '../components/Browse.astro';
 import { nav } from '../data/nav.mjs';
+
+// Where home.md shows the generated list of sections.
+const BROWSE = '<!-- all-sections -->';
 
 export async function getStaticPaths() {
   const pages = await getCollection('wiki', ({ data }) => data.published);
-  const titles = new Map(pages.map((p) => [p.id, p.data.title]));
-  // Every internal sidebar link must be a published page.
+  const ids = new Set(pages.map((p) => p.id));
+  // Every internal link below the tree must be a published page.
   for (const item of nav) {
-    if (item.kind !== 'link' || item.external || item.generated) continue;
+    if (item.external || item.generated) continue;
     const id = item.href.replace(/#.*$/, '').replace(/^\/|\/$/g, '') || 'home';
-    if (!titles.has(id)) throw new Error(`[nav] "${item.label}" links to ${item.href}, which is not a published page`);
+    if (!ids.has(id)) throw new Error(`[nav] "${item.label}" links to ${item.href}, which is not a published page`);
   }
-  // Built sections (the nav's `generated` links, e.g. /authors/) hide wiki pages at the same path.
+  // Built pages (the nav's `generated` links: /authors/, /map/) hide wiki pages at the same path.
   for (const item of nav) {
-    if (item.kind !== 'link' || !item.generated) continue;
+    if (!item.generated) continue;
     const section = item.href.replace(/^\/|\/$/g, '');
-    for (const id of titles.keys()) {
+    for (const id of ids) {
       if (id === section || id.startsWith(`${section}/`)) throw new Error(`[nav] ${id}.md would be hidden by the built ${item.href} pages; move it`);
     }
   }
   // The Wiki.js home page is served at the site root.
-  return pages.map((page) => ({ params: { slug: page.id === 'home' ? undefined : page.id }, props: { page, titles } }));
+  return pages.map((page) => ({ params: { slug: page.id === 'home' ? undefined : page.id }, props: { page } }));
 }
 
-const { page, titles } = Astro.props;
+const { page } = Astro.props;
 const { Content, headings } = await render(page);
+// The home page's section list goes into the Markdown at the placeholder.
+const html = page.id === 'home' ? page.rendered?.html ?? '' : '';
+const at = html.indexOf(BROWSE);
+if (page.id === 'home') {
+  if (at < 0) throw new Error(`[home] home.md needs the placeholder ${BROWSE}`);
+  // The list goes into the raw HTML, so it must stand on its own between blocks, and Astro's
+  // image processing (which <Content /> would do) must not be needed.
+  if (!/(^|>)\s*$/.test(html.slice(0, at)) || !/^\s*(<|$)/.test(html.slice(at + BROWSE.length))) throw new Error(`[home] ${BROWSE} must be a block of its own, not inside a list or quote`);
+  if (page.rendered?.metadata?.imagePaths?.length) throw new Error('[home] use images from public/ (root-absolute paths) on the home page');
+}
 ---
 <WikiPage
   title={page.data.title}
@@ -33,8 +47,15 @@ const { Content, headings } = await render(page);
   authors={page.data.authors}
   date={page.data.date}
   id={page.id}
-  titles={titles}
   headings={headings}
 >
-  <Content />
+  {page.id === 'home' ? (
+    <>
+      <Fragment set:html={html.slice(0, at)} />
+      <Browse />
+      <Fragment set:html={html.slice(at + BROWSE.length)} />
+    </>
+  ) : (
+    <Content />
+  )}
 </WikiPage>

@@ -1,0 +1,32 @@
+---
+// /map/: every page in the tree and the links between them. The picture is drawn by
+// src/scripts/wide.mjs from /graph.json; the list of pages nothing links to is plain HTML.
+import WikiPage from '../layouts/WikiPage.astro';
+import { site } from '../lib/site';
+
+const { graph, href, path } = await site();
+let links = 0;
+for (const p of graph.values()) links += p.out.size;
+const alone = [...graph.values()]
+  .filter((p) => p.id !== 'home' && p.in.size === 0)
+  .map((p) => ({ url: href(p.id), title: p.title, path: path(p.id) }))
+  .sort((a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base' }));
+---
+<WikiPage
+  title="Map of the wiki"
+  description={`${graph.size} pages and the ${links} links between them. The bigger the dot, the more pages link to it.`}
+  wide
+>
+  <div class="graph-page" data-n="map">
+    <p class="graph-note">The map is drawn by a script, which this browser does not run. The page tree lists every page.</p>
+  </div>
+  {alone.length > 0 && (
+    <section class="linked">
+      <h2>Pages nothing links to yet</h2>
+      <p>These {alone.length} pages can only be found through the page tree or search. Adding a link from a related page is an easy first contribution.</p>
+      <ul>
+        {alone.map((l) => <li><a href={l.url}><span class="linked-title">{l.title}</span>{l.path && <span class="linked-section">{l.path}</span>}</a></li>)}
+      </ul>
+    </section>
+  )}
+</WikiPage>

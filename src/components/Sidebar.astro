@@ -1,39 +1,57 @@
 ---
-// Site navigation. Always visible on wide screens; on small screens it is hidden until the
-// "Menu" link targets it (#site-nav, CSS :target), so it works without JS and with the D-pad.
+// Side column navigation: the page tree (src/lib/tree.mjs) and the links of src/data/nav.mjs.
+// Always visible on wide screens; on small screens it is hidden until the "Menu" link targets it
+// (#site-nav, CSS :target), so it works without JS and with the D-pad.
+// A folder is a <details> whose name links to the folder's own page: Gecko 48 has no <details>,
+// and there following the link opens the branch on the next page.
 import { nav } from '../data/nav.mjs';
-import CommunityLinks from './CommunityLinks.astro';
+import { sections } from '../lib/tree.mjs';
+import { site } from '../lib/site';
 import { withBase } from '../lib/url.mjs';
+import TreeItem, { type TreeNode } from './TreeItem.astro';
 
 interface Props {
-  current: string; // canonical URL of the current page
+  id?: string; // current page id, if it is a wiki page
+  current: string; // URL of the current page
 }
-const { current } = Astro.props;
+const { id, current } = Astro.props;
 const base = import.meta.env.BASE_URL;
-const links = nav.map((item) => (item.kind === 'link' && !item.external ? { ...item, href: withBase(base, item.href) } : item));
+const { tree, href } = await site();
+const open = new Set(id && tree.has(id) ? [...tree.trail(id), id] : []);
+const node = (p: string): TreeNode => ({
+  label: tree.label(p),
+  href: href(p),
+  current: p === id,
+  open: open.has(p),
+  kids: (tree.kids.get(p) ?? []).map(node),
+});
+const roots = sections.map((s) => ({ node: node(s.index), extra: s.extra ?? [] }));
+const extra = nav.map((item) => (item.external ? item : { ...item, href: withBase(base, item.href) }));
 ---
 <nav id="site-nav" class="site-nav" aria-label="Wiki navigation">
-  <ul class="nav-list">
-    {links.map((item) =>
-      item.kind === 'header' ? (
-        <li class="nav-header">{item.label}</li>
-      ) : item.kind === 'divider' ? (
-        <li class="nav-divider" role="separator"></li>
-      ) : (
-        <li>
-          <a
-            class:list={['nav-link', { current: item.href === current, external: item.newTab }]}
-            href={item.href}
-            aria-current={item.href === current ? 'page' : undefined}
-            target={item.newTab ? '_blank' : undefined}
-            rel={item.external ? 'noopener' : undefined}
-            lang={item.lang}
-          >{item.label}</a>
-        </li>
-      ),
-    )}
+  <ul class="tree">
+    {roots.map((r) => (
+      <>
+        <TreeItem node={r.node} />
+        {/* e.g. the Notion device database, always visible below its section */}
+        {r.extra.map((x) => <li><a class="external" href={x.href} target="_blank" rel="noopener">{x.label}</a></li>)}
+      </>
+    ))}
   </ul>
-  <CommunityLinks variant="nav" />
+  <ul class="nav-extra">
+    {extra.map((item) => (
+      <li>
+        <a
+          class:list={{ external: item.external }}
+          href={item.href}
+          aria-current={item.href === current ? 'page' : undefined}
+          target={item.newTab ? '_blank' : undefined}
+          rel={item.external ? 'noopener' : undefined}
+          lang={item.lang}
+        >{item.label}</a>
+      </li>
+    ))}
+  </ul>
   {/* Opening and closing the menu add history entries (Back reopens it once); accepted for no-JS. */}
   <a class="nav-close" href="#top">Close menu</a>
 </nav>

@@ -1,0 +1,19 @@
+---
+// "Pages that link here": every page in the tree that links to this one, with its tree path.
+import { site } from '../lib/site';
+
+interface Props {
+  id: string;
+}
+const links = (await site()).backlinks(Astro.props.id);
+---
+{links.length > 0 && (
+  <section class="linked">
+    <h2>Pages that link here</h2>
+    <ul>
+      {links.map((l) => (
+        <li><a href={l.url}><span class="linked-title">{l.title}</span>{l.path && <span class="linked-section">{l.path}</span>}</a></li>
+      ))}
+    </ul>
+  </section>
+)}

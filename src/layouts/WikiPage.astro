@@ -1,15 +1,19 @@
 ---
-// Page shell, modelled on the live wiki: top bar with logo and menu, left navigation column on
-// wide screens, breadcrumbs, title + description header, table of contents.
-// Works without JS (KaiOS 2.5 / Gecko 48): the menu opens via :target; the only scripts are
-// tiny inline ES5 snippets for the light/dark theme switch (the button only exists with JS).
+// Page shell: side column (brand, search, page tree), the article, and a rail with the nearby-pages
+// graph and the contents. Layout and its reasons: REDESIGN.md and src/styles/wiki.css.
+// Reading and navigating work without JS (KaiOS 2.5 / Gecko 48): the menu opens via :target. The
+// inline scripts are tiny ES5 snippets (theme switch, search box, copy buttons); the extras for
+// wide screens (graphs, previews, tree search) are a module script, which Gecko 48 never loads.
 import '../styles/wiki.css';
 import '../styles/code-colors.css';
 import Sidebar from '../components/Sidebar.astro';
 import CommunityLinks from '../components/CommunityLinks.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Toc from '../components/Toc.astro';
+import Backlinks from '../components/Backlinks.astro';
+import LocalGraph from '../components/LocalGraph.astro';
 import { tocItems } from '../lib/toc.mjs';
+import { site } from '../lib/site';
 import themeIcon from '../icons/circle-half-stroke.svg?raw';
 import { authorSlug, pageAuthors } from '../data/authors.mjs';
 import { withBase } from '../lib/url.mjs';
@@ -19,14 +23,15 @@ interface Props {
   description?: string;
   authors?: string[];
   date?: Date;
-  /** page id (content path); enables breadcrumbs and the GitHub edit link */
+  /** page id (content path); enables breadcrumbs, backlinks, the graph and the GitHub edit link */
   id?: string;
-  titles?: Map<string, string>;
   headings?: { depth: number; slug: string; text: string }[];
   /** For the 404 page: no canonical URL, not indexed. */
   noindex?: boolean;
+  /** Full width, no rail (the map). */
+  wide?: boolean;
 }
-const { title, description, authors = [], date, id, titles = new Map(), headings = [], noindex = false } = Astro.props;
+const { title, description, authors = [], date, id, headings = [], noindex = false, wide = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const shownAuthors = pageAuthors(authors); // aliases merged, Administrator left out
 // Test deployments (e.g. bananahackers.github.io/wiki/) must not be indexed as a copy of the wiki.
@@ -34,10 +39,17 @@ const testDeploy = Astro.site?.host !== 'wiki.bananahackers.net';
 const current = Astro.url.pathname;
 const logo = withBase(base, '/logo-64.png');
 const editUrl = id && `https://github.com/bananahackers/wiki/edit/main/src/content/wiki/${id}.md`;
-const hasToc = tocItems(headings).length > 0;
+const hasToc = !wide && tocItems(headings).length > 0;
+// Same test as LocalGraph: the home page, or a page with links.
+const node = id && (await site()).graph.get(id);
+const hasGraph = !wide && (id === 'home' || !!(node && node.in.size + node.out.size > 0));
+// "13 August 2025"; authors as "A", "A and B" or "A, B and C".
+const day = date?.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const joiner = (i: number, n: number) => (i === 0 ? '' : i === n - 1 ? ' and ' : ', ');
 // Applied before first paint so dark mode does not flash; ES5, and survives disabled storage.
 const themeInit = `try{if(localStorage.getItem('theme')==='dark')document.documentElement.className+=' dark'}catch(e){}`;
-// Inserted by script so there is no dead control without JS.
+// The search box and the theme button are inserted by script, so there is no dead control
+// without JS.
 // Search box (wide screens) and a Search link (small screens), inserted where this script runs.
 // Search needs JS, so without it neither appears. The query goes into #q=..., which is never
 // sent to the server.
@@ -46,7 +58,7 @@ const searchBox = `(function(){var s=document.currentScript,f=document.createEle
 // Icon only (Font Awesome circle-half-stroke); its comment is dropped: "<!--" inside a script
 // would confuse the HTML parser.
 const themeSvg = themeIcon.replace(/<!--[\s\S]*?-->/, '').replace('<svg ', '<svg class="icon" aria-hidden="true" focusable="false" fill="currentColor" ');
-const themeButton = `(function(){var h=document.documentElement,b=document.createElement('button');b.type='button';b.className='site-button theme-button';b.innerHTML=${JSON.stringify(themeSvg)};b.title='Switch light/dark theme';b.setAttribute('aria-label','Dark theme');function s(){b.setAttribute('aria-pressed',h.className.indexOf('dark')<0?'false':'true')}s();b.onclick=function(){var d=h.className.indexOf('dark')<0;h.className=d?(h.className+' dark'):h.className.replace(/\\s*dark/g,'');s();try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}};document.getElementById('site-header').appendChild(b)})();`;
+const themeButton = `(function(){var h=document.documentElement,b=document.createElement('button');b.type='button';b.className='site-button theme-button';b.innerHTML=${JSON.stringify(themeSvg)};b.title='Switch light/dark theme';b.setAttribute('aria-label','Dark theme');function s(){b.setAttribute('aria-pressed',h.className.indexOf('dark')<0?'false':'true')}s();b.onclick=function(){var d=h.className.indexOf('dark')<0;h.className=d?(h.className+' dark'):h.className.replace(/\\s*dark/g,'');s();try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}};var c=document.currentScript;c.parentNode.insertBefore(b,c)})();`;
 // Copy buttons on code blocks, only where the async Clipboard API exists (not KaiOS 2.5, which
 // lacks it, nor plain-http sites): no dead buttons. Each <pre> gets a wrapper so the button
 // stays put while the code scrolls sideways.
@@ -65,37 +77,52 @@ const copyButtons = `(function(){var c=navigator.clipboard;if(!c||!c.writeText)r
   </head>
   <body id="top">
     <a class="skip-link" href="#content">Skip to content</a>
-    <header id="site-header" class="site-header">
-      <a class="site-title" href={base} aria-label="BananaHackers Wiki home"><img src={logo} alt="" width="32" height="32" /><span>BananaHackers Wiki</span></a>
-      {current !== searchUrl && <script is:inline set:html={searchBox} />}
-      <CommunityLinks variant="header" />
-      <a class="site-button menu-button" href="#site-nav">Menu</a>
-      <script is:inline set:html={themeButton} />
-    </header>
     <div class="site-body">
-      <Sidebar current={current} />
-      <main id="content" class="content">
-        {id && <Breadcrumbs id={id} titles={titles} />}
-        <header class="page-header">
-          <h1>{title}</h1>
-          {description && <p class="description">{description}</p>}
-          {hasToc && <p class="toc-jump"><a href="#toc">Contents</a></p>}
+      <div class="site-side">
+        <header id="site-header" class="site-header">
+          <a class="site-title" href={base} aria-label="BananaHackers Wiki home" aria-current={id === 'home' ? 'page' : undefined}><img src={logo} alt="" width="32" height="32" /><span>BananaHackers Wiki</span></a>
+          {current !== searchUrl && <script is:inline set:html={searchBox} />}
+          <a class="site-button menu-button" href="#site-nav">Menu</a>
         </header>
-        <Toc headings={headings} />
-        <div class="page-body">
-          <slot />
+        <Sidebar id={id} current={current} />
+        <div class="nav-foot">
+          <CommunityLinks />
+          <script is:inline set:html={themeButton} />
         </div>
-        {(shownAuthors.length > 0 || date || editUrl) && (
-          <footer class="page-footer">
-            {shownAuthors.length > 0 && (
-              <p>Authors: {shownAuthors.map((a, i) => <>{i > 0 && ', '}<a href={withBase(base, `/authors/${authorSlug(a)}/`)}>{a}</a></>)}</p>
-            )}
-            {date && <p>Last edited: <time datetime={date.toISOString()}>{date.toISOString().slice(0, 10)}</time></p>}
-            {editUrl && <p><a href={editUrl}>Edit this page on GitHub</a></p>}
-          </footer>
+      </div>
+      <div class="site-main">
+        <main id="content" class="content">
+          <div class:list={['page', { 'page-wide': wide }]}>
+            {id && <Breadcrumbs id={id} />}
+            <header class="page-header">
+              <h1>{title}</h1>
+              {description && <p class="description">{description}</p>}
+              {(day || shownAuthors.length > 0) && (
+                <p class="page-meta">
+                  {day ? <>Last edited <time datetime={date!.toISOString().slice(0, 10)}>{day}</time>{shownAuthors.length > 0 && ' by '}</> : 'By '}
+                  {shownAuthors.map((a, i) => <>{joiner(i, shownAuthors.length)}<a href={withBase(base, `/authors/${authorSlug(a)}/`)}>{a}</a></>)}
+                </p>
+              )}
+              {hasToc && <p class="toc-jump"><a href="#toc">On this page</a></p>}
+            </header>
+            <div class="page-body">
+              <slot />
+            </div>
+            {id && <Backlinks id={id} />}
+            {editUrl && <p class="page-edit"><a href={editUrl}>Edit this page on GitHub</a></p>}
+          </div>
+        </main>
+        {(hasGraph || hasToc) && (
+          <aside class:list={['rail', { 'rail-graph-only': !hasToc }]} aria-label="On this page">
+            {hasGraph && <LocalGraph id={id!} />}
+            <Toc headings={headings} />
+          </aside>
         )}
-      </main>
+      </div>
     </div>
     <script is:inline set:html={copyButtons} />
+    <script>
+      import '../scripts/wide.mjs';
+    </script>
   </body>
 </html>

@@ -1,0 +1,24 @@
+---
+// "Nearby pages" in the right rail: an empty frame that src/scripts/wide.mjs fills from
+// /graph.json on very wide screens. Left out for pages without links. The home page gets the
+// whole map as a small picture instead.
+import { site } from '../lib/site';
+import { withBase } from '../lib/url.mjs';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const { graph, number } = await site();
+const me = graph.get(id);
+const home = id === 'home';
+const shown = home || (me && me.in.size + me.out.size > 0);
+const map = withBase(import.meta.env.BASE_URL, '/map/');
+---
+{shown && (
+  <div class:list={['graph', { 'graph-all': home }]} data-n={home ? 'all' : number.get(id)}>
+    <p class="rail-title">{home ? `All ${graph.size} pages` : 'Nearby pages'}</p>
+    <div class="graph-frame"></div>
+    <p class="graph-more"><a href={map}>Open the full map</a></p>
+  </div>
+)}

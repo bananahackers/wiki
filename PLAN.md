@@ -63,7 +63,7 @@ astro.config.mjs
 src/content.config.ts          # glob loader + zod schema
 src/content/wiki/**.md         # converted pages; path = URL (lowercased)
 src/data/nav.ts                # from navigation.json (json then deleted)
-src/components/                # Sidebar, Breadcrumbs, Toc
+src/components/                # Sidebar, TreeItem, Breadcrumbs, Toc, Backlinks, LocalGraph, Browse
 src/layouts/WikiPage.astro
 src/plugins/remark-wikijs.mjs  # {.class} attrs, callouts, heading ids, code langs (links: step 7)
 public/                        # assets/ copied to the root (paths unchanged), minus old site JS/CSS/twemoji font/unused files
@@ -116,7 +116,8 @@ after the page-diff check passes.
      `vite.build.cssTarget: 'firefox48'`.
    - No prefetch and no view transitions.
    - All JS goes in `is:inline` or one prebuilt esbuild file with
-     `target: firefox48`. No module scripts.
+     `target: firefox48`. No module scripts. (Since the redesign, extras for wide screens
+     are one module script, `src/scripts/wide.mjs`; Gecko 48 skips it. See REDESIGN.md.)
    - esbuild only lowers syntax, so avoid post-2016 APIs such as `Array.flat`,
      `Object.fromEntries` and `Promise.finally`.
 3. **Content schema.**
@@ -185,7 +186,7 @@ after the page-diff check passes.
      migration pages were deleted. Heading anchors (`#x`) are not checked yet.
 8. **Layout and style.** Done: `src/layouts/WikiPage.astro`, `src/components/`
    (Sidebar, Breadcrumbs, Toc), `src/styles/wiki.css` and `src/data/nav.mjs`, which
-   replaces navigation.json.
+   replaces navigation.json. (Since replaced by the redesign: REDESIGN.md and Phase 2.)
    - It follows the live wiki (`bh-wiki.css`): a top bar, a fixed 256 px nav column from
      940 px up, a title + description header and WARNING/CAUTION labels on callouts.
      Below 940 px it uses the `fix4wiki` look: a header with a Menu link and a
@@ -198,7 +199,7 @@ after the page-diff check passes.
    - Flexbox only, system fonts (no webfonts, twemoji dropped), plain `<kbd>`. A 64 px
      logo copy (`public/logo-64.png`) replaces the 352 KB original in the header.
    - Each page footer has its authors, last edit date and an "Edit this page on
-     GitHub" link.
+     GitHub" link. (Since the redesign the date and authors are under the title.)
    - The 5 YouTube iframes are thumbnail links (`public/videos/<id>.jpg`, title as alt
      text). No third-party iframes are left.
    - `<details>` is always open on Gecko 48 (styled as a block).
@@ -214,14 +215,15 @@ after the page-diff check passes.
 10. **CI guard.** `pnpm check:compat` (scripts/check-compat.mjs) scans `dist/` CSS and
     inline scripts for Gecko 48 breakers: `:where(`, `:is(`, `:has(`, `:focus-visible`,
     grid, flex `gap`, `prefers-color-scheme`, `inset`, `aspect-ratio`,
-    `clamp/min/max()`, nesting, `@layer`, container queries, `type="module"`, and
-    non-ES5 inline JS.
+    `clamp/min/max()`, nesting, `@layer`, container queries, and non-ES5 JS in classic
+    scripts. Module scripts (only the wide-screen extras since the redesign) are parsed as
+    modern JS, and a classic script must not load one.
 11. **Contributing.** Done. The repo lives at https://github.com/bananahackers/wiki/.
     - `CONTRIBUTING.md`: editing via the GitHub web editor (fork + PR), where files live,
       frontmatter, callout and attribute syntax, links and images, the porting rule for
       `MISSING-PAGES.md`, local commands, and the KaiOS constraints.
     - The nav has a public "Contributing to the Wiki" section (How to contribute → home
-      section, Source on GitHub). There is no separate wiki page: the old guides for
+      section, Source on GitHub). Since the redesign: How to contribute, below the page tree. There is no separate wiki page: the old guides for
       editors were only callout templates and an idea list.
     - Home: the Contributing, Accessibility and Privacy sections are rewritten for the
       static GitHub-hosted site (no accounts, analytics or cookies; theme in localStorage).
@@ -291,7 +293,8 @@ after the page-diff check passes.
     - Weights: title 12, headings and tags 5, description 3, body 1 per occurrence (capped
       at 4).
     - Raw HTML keeps its text; scripts, styles and comments don't.
-    - Section labels are the nearest ancestor page's title. `REDIRECT:` descriptions are
+    - Section labels are the page's path in the page tree (the nearest ancestor page's title
+      for pages outside it). `REDIRECT:` descriptions are
       not used as snippets.
   - **Matching:**
     - Filler words (to, how, the, …) are dropped when the query has other words.
@@ -322,6 +325,12 @@ after the page-diff check passes.
   into one issue, "Broken external links", which is updated on each run and closed when all
   links work. Bot-blocking answers (403, 429) count as working. The first local run found 99
   broken links out of about 800, mostly old MDN, KaiOS developer and KaiOS Store pages.
+- **Redesign.** Done, see `REDESIGN.md`: a page tree in the side column (`src/lib/tree.mjs`),
+  breadcrumbs from the tree, "Pages that link here", a nearby-pages graph and `/map/` drawn
+  in the browser from `/graph.json`, and an "All sections" list on the home page. Links are
+  read from the Markdown sources (`src/lib/page-links.mjs`). At `adb21f2`: 127 pages in the
+  tree, 276 links, 19 pages nothing links to. Still to do: a small-screen design, and a test
+  on a real KaiOS 2.5 phone.
 - **KaiOS polish.** Test on a real device, with focus and softkey ergonomics and
   page-weight budgets.
 
@@ -348,7 +357,7 @@ after the page-diff check passes.
 - **Editing.** Contributors use GitHub's built-in editor through each page's "Edit
   this page on GitHub" link. GitHub forks the repo and opens a PR automatically for
   anyone without write access, so there's no CMS and no extra infrastructure.
-- **Devices.** The database stays on Notion, behind the external "Devices" nav link.
+- **Devices.** The database stays on Notion, behind the external "Device database" link right below Devices in the page tree.
 - **Italian wiki.** Stays an external nav link.
 - **Donation links.** Postponed; tracked in issue #1. The home page keeps them as
   they are for now (the LiberaPay link is known to be wrong).

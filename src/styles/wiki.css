@@ -1,193 +1,333 @@
 /*
- * BananaHackers Wiki styles, after the live Wiki.js theme (bh-wiki.css) and the lightweight
- * fix4wiki layout (wiki-export/site-assets/). Must work on KaiOS 2.5 (Gecko 48, 240x320):
- * flexbox only, no grid/gap/:is/:where/:focus-visible/clamp/aspect-ratio/inset/nesting,
- * no webfonts, no prefers-color-scheme (dark mode is a class set by an inline script).
+ * BananaHackers Wiki styles. Reads like a linked notebook: page tree on the left, one readable
+ * column, nearby pages on the right. One idea to keep: YELLOW MEANS "YOU ARE HERE" (current page,
+ * current heading, current graph node, keyboard/D-pad focus, search match) and nothing else.
+ *
+ * Must work on KaiOS 2.5 (Gecko 48, 240x320): flexbox only, no grid, no flex gap, no webfonts.
+ * `pnpm check:compat` lists what to avoid.
  */
 
 /* ---------- theme ---------- */
 html {
-  --accent: #00796b;
-  --text: #424242;
-  --heading: #242329;
-  --muted: #666666;
+  --here: #f7cf1d;         /* ripe banana: "you are here" only */
+  --here-ink: #1d1b10;     /* text on --here, both themes */
+  --accent: #2f6b24;       /* unripe banana: links */
+  --accent-soft: #a9c79f;  /* link underline at rest */
+  --text: #33362f;
+  --heading: #171a14;
+  --muted: #5f6558;
   --bg: #ffffff;
-  --bg-soft: #f5f6fa;
-  --bg-hover: #ebedf5;
-  --border: #e0dde0;
-  --code-bg: #e8eaf6;
-  --code-text: #283593;
-  --info-bg: #e3f2fd; --info-border: #64b5f6; --info-text: #0d47a1;
-  --success-bg: #e8f5e9; --success-border: #81c784; --success-text: #1b5e20;
-  --warning-bg: #fff3e0; --warning-border: #ffb74d; --warning-text: #8a3200;
-  --danger-bg: #ffebee; --danger-border: #e57373; --danger-text: #b71c1c;
-  --nav-w: 256px;
-  --bar-h: 48px;
+  --bg-soft: #f5f7f2;      /* side column, code, graph */
+  --bg-hover: #e8ece2;
+  --border: #dde2d5;
+  --node: #8d9683;         /* graph dots */
+  --edge: #ccd3c2;         /* graph lines */
+  --info-bg: #eaf1f6; --info: #2b6087;
+  --success-bg: #e8f3e3; --success: #2f6b24;
+  --warning-bg: #fdefe0; --warning: #a84600;
+  --danger-bg: #fbe8e6; --danger: #b3261e;
+  --side-w: 288px;
+  --rail-w: 304px;
 }
 html.dark {
-  --accent: #4db6ac;
-  --text: #dcdcdc;
-  --heading: #f0f0f0;
-  --muted: #a0a0a0;
-  --bg: #181818;
-  --bg-soft: #222222;
-  --bg-hover: #2e2e2e;
-  --border: #3a3a3a;
-  --code-bg: #2a2d3e;
-  --code-text: #c5cae9;
-  --info-bg: #0d2238; --info-border: #1e88e5; --info-text: #bbdefb;
-  --success-bg: #11261a; --success-border: #43a047; --success-text: #c8e6c9;
-  --warning-bg: #2e2111; --warning-border: #fb8c00; --warning-text: #ffe0b2;
-  --danger-bg: #2e1214; --danger-border: #e53935; --danger-text: #ffcdd2;
+  --accent: #a3cf7a;
+  --accent-soft: #55703f;
+  --text: #d0d5c8;
+  --heading: #f1f3ec;
+  --muted: #9da493;
+  --bg: #1b1d1a;
+  --bg-soft: #141613;
+  --bg-hover: #282c25;
+  --border: #30352c;
+  --node: #7c8573;
+  --edge: #3b4136;
+  --info-bg: #1b2932; --info: #8cc0e6;
+  --success-bg: #1d2c18; --success: #a3cf7a;
+  --warning-bg: #33230f; --warning: #ffb066;
+  --danger-bg: #371c1a; --danger: #ff9f97;
 }
 
 /* ---------- base ---------- */
 *, *:before, *:after { box-sizing: border-box; }
-html {
-  font-size: 16px;
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
+html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 400 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font: 400 1rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   overflow-wrap: break-word;
   word-wrap: break-word;
 }
-a { color: var(--accent); }
-a:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+a { color: var(--accent); text-decoration: underline; -webkit-text-decoration-color: var(--accent-soft); text-decoration-color: var(--accent-soft); text-underline-offset: .18em; }
+a:hover { -webkit-text-decoration-color: currentColor; text-decoration-color: currentColor; }
+/* Focus looks like the selected row in a KaiOS menu. */
+a:focus, summary:focus { outline: 2px solid var(--here); outline-offset: 0; background: var(--here); color: var(--here-ink); }
+button:focus, input:focus { outline: 2px solid var(--here); outline-offset: 0; box-shadow: 0 0 0 4px var(--heading); } /* yellow alone is too faint on white */
 img { max-width: 100%; height: auto; border: 0; }
+.page-body img { border-radius: 4px; }
 hr { height: 1px; margin: 2rem 0; border: 0; background: var(--border); }
-h1, h2, h3, h4, h5, h6 { color: var(--heading); line-height: 1.3; margin: 1.5em 0 .5em; font-weight: 500; }
-h1 { font-size: 2rem; font-weight: 300; }
-h2 { font-size: 1.5rem; }
-h3 { font-size: 1.2rem; }
+h1, h2, h3, h4, h5, h6 { color: var(--heading); line-height: 1.25; font-weight: 700; margin: 1.75em 0 .5em; }
+h1 { font-size: 2.125rem; letter-spacing: -.015em; }
+h2 { font-size: 1.5rem; letter-spacing: -.01em; margin-top: 2em; }
+h3 { font-size: 1.1875rem; }
 h4 { font-size: 1rem; }
-h5, h6 { font-size: .9rem; }
+h5, h6 { font-size: .9375rem; color: var(--muted); }
 p { margin: 1em 0; }
-ul, ol { margin: .5em 0; padding-left: 1.5em; }
-li { margin: .25em 0; }
-li > p { margin: .25em 0; }
-table {
-  width: 100%; border-collapse: collapse; margin: 1em 0;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .12), 0 3px 10px rgba(0, 0, 0, .08);
-}
-th, td { padding: .5em .75em; border: 1px solid var(--border); text-align: left; vertical-align: top; }
-th { background: var(--bg-soft); font-weight: 600; }
+ul, ol { margin: .75em 0; padding-left: 1.5em; }
+li { margin: .3em 0; }
+li > p { margin: .3em 0; }
+.page-body li::-moz-list-bullet { color: var(--muted); }
+.page-body li::marker { color: var(--muted); }
+table { width: 100%; border-collapse: collapse; margin: 1.25em 0; font-size: .9375rem; }
+th, td { padding: .5em .75em .5em 0; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { color: var(--heading); font-weight: 700; }
 code, kbd, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .875em; }
-:not(pre) > code { background: var(--code-bg); color: var(--code-text); padding: 0 .3em; border-radius: 4px; }
-pre { overflow-x: auto; padding: 1em; border-radius: 4px; background: var(--bg-soft); line-height: 1.45; }
+:not(pre) > code { background: var(--bg-hover); color: var(--heading); padding: .1em .35em; border-radius: 4px; }
+pre { overflow-x: auto; margin: 1.25em 0; padding: .9em 1em; border-radius: 6px; background: var(--bg-soft); line-height: 1.55; }
+pre code { font-size: 1em; }
 kbd {
-  display: inline-block; padding: 0 .4em; border: 1px solid var(--border); border-bottom-width: 2px;
-  border-radius: 4px; background: var(--bg-soft); color: var(--heading); line-height: 1.4;
+  display: inline-block; padding: 0 .45em; border: 1px solid var(--border); border-bottom-width: 2px;
+  border-radius: 4px; background: var(--bg-soft); color: var(--heading); line-height: 1.5;
 }
 /* Gecko 48 predates <details> (Firefox 49): both are unknown inline elements there. */
 details, summary { display: block; }
 details { margin: 1em 0; }
-summary { cursor: pointer; font-weight: 600; }
-summary[dir="rtl"] { direction: ltr; text-align: left; }
+summary { cursor: pointer; font-weight: 700; }
 iframe { max-width: 100%; border: 0; }
-/* Copy button: inserted by script only where the Clipboard API works (never on KaiOS 2.5). */
-.code-block { position: relative; }
-.copy-button {
-  position: absolute; top: .4em; right: .4em; padding: .1em .5em;
-  border: 1px solid var(--border); border-radius: 4px; background: var(--bg); color: var(--text);
-  font: inherit; font-size: .8rem; cursor: pointer; opacity: .85;
-}
-.copy-button:hover, .copy-button:focus { opacity: 1; }
 
-/* ---------- code highlighting (token colours: code-colors.css) ---------- */
-.astro-code { background-color: var(--bg-soft); color: var(--text); overflow-x: auto; }
-/* YouTube embeds were replaced by thumbnail links (no third-party iframes, light on KaiOS). */
-a[href^="https://www.youtube.com/watch"] > img { display: block; border: 1px solid var(--border); border-radius: 4px; }
+/* Copy button: inserted by script only where the Clipboard API works (never on KaiOS 2.5). */
+.code-block { position: relative; overflow: hidden; margin: 1.25em 0; } /* overflow: keeps the box, and its button, beside a floated image */
+.code-block pre { margin: 0; }
+.copy-button {
+  position: absolute; top: .5em; right: .5em; padding: .15em .6em;
+  border: 1px solid var(--border); border-radius: 4px; background: var(--bg); color: var(--text);
+  font: inherit; font-size: .8125rem; line-height: 1.5; cursor: pointer; opacity: 0;
+}
+.code-block:hover .copy-button, .copy-button:focus { opacity: 1; }
+@media (hover: none) { .copy-button { opacity: 1; } }
+.astro-code { background-color: var(--bg-soft); color: var(--text); }
+
+/* Links that leave the wiki. */
+.page-body a[href^="http"]:after { content: "\2197"; margin-left: .1em; font-size: .75em; color: var(--muted); }
+.page-body a[href^="https://www.youtube.com/watch"]:after { content: none; }
+a:focus:after { color: inherit; }
+a[href^="https://www.youtube.com/watch"] > img { display: block; }
 
 /* ---------- skip link ---------- */
-.skip-link { position: absolute; left: -9999px; top: 0; z-index: 10; padding: .5em 1em; background: var(--bg); }
+.skip-link { position: absolute; left: -9999px; top: 0; z-index: 10; padding: .5em 1em; }
 .skip-link:focus { left: 0; }
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
 
-/* ---------- top bar ---------- */
-.site-header {
-  display: flex; align-items: center;
-  min-height: var(--bar-h);
-  background: var(--bg-soft);
-  border-bottom: 1px solid var(--border);
-}
+/* ---------- side column: brand, search, page tree ----------
+   Small screens: .site-header is a bar and .site-nav opens with :target. */
+.site-side { background: var(--bg-soft); border-bottom: 1px solid var(--border); }
+.site-header { display: flex; align-items: center; min-height: 48px; }
 .site-title {
-  display: flex; align-items: center; flex: 1 1 auto; min-width: 0;
-  padding: .5rem 1rem; color: var(--heading); text-decoration: none; font-size: 1.125rem;
+  display: flex; align-items: center; flex: 1 1 auto; min-width: 0; padding: .5rem 1rem;
+  color: var(--heading); text-decoration: none; font-weight: 700; line-height: 1.25;
 }
-.site-title img { width: 32px; height: 32px; margin-right: .5rem; flex: 0 0 auto; }
+.site-title img { width: 32px; height: 32px; margin-right: .6rem; flex: 0 0 auto; }
+.dark .site-title img { -webkit-filter: drop-shadow(0 0 1px #cfd5c6); filter: drop-shadow(0 0 1px #cfd5c6); } /* black book on a dark column */
 .site-title span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .site-button {
-  display: block; flex: 0 0 auto; padding: .75rem 1rem; margin: 0;
-  border: 0; background: none; font: inherit; font-size: .9rem; line-height: inherit;
-  color: var(--accent); text-decoration: none; cursor: pointer;
+  display: block; flex: 0 0 auto; margin: 0; padding: .7rem 1rem; border: 0; background: none;
+  font: inherit; font-size: .9375rem; color: var(--accent); text-decoration: none; cursor: pointer;
 }
-.site-title:hover, .site-button:hover, .nav-link:hover { background: var(--bg-hover); }
+.site-button:hover { background: var(--bg-hover); }
+.site-button:focus { background: var(--here); color: var(--here-ink); box-shadow: none; }
+.site-search { display: block; flex: 0 1 16rem; margin: 0 .5rem; }
+.site-search input, .search input {
+  display: block; width: 100%; padding: .45rem .7rem; font: inherit; font-size: .9375rem; line-height: 1.4; color: var(--text);
+  background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
+}
+.search-link { display: none; }
 
-/* ---------- navigation ---------- */
-.site-nav { display: none; background: var(--bg-soft); border-bottom: 1px solid var(--border); }
+.site-nav { display: none; padding: .5rem .5rem 1rem; border-top: 1px solid var(--border); }
 .site-nav:target { display: block; }
-.nav-list { list-style: none; margin: 0; padding: 0; }
-.nav-list li { margin: 0; }
-.nav-link { display: block; padding: .6rem 1rem; color: var(--text); text-decoration: none; font-size: .9rem; line-height: 1.4; }
-.nav-link.current { font-weight: 700; background: var(--bg-hover); }
-.nav-link:focus { outline-offset: -2px; }
-.nav-link.external:after { content: " \2197"; color: var(--muted); }
-.nav-header { padding: 1rem 1rem .25rem; color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; }
-.nav-divider { height: 1px; margin: .5rem 1rem; background: var(--border); }
-.nav-close { display: block; padding: .6rem 1rem; font-size: .9rem; }
 
-/* ---------- content ---------- */
-.content { padding: 1rem; max-width: 60rem; }
-.breadcrumbs { list-style: none; margin: 0 0 .75rem; padding: 0; font-size: .75rem; color: var(--muted); }
-.breadcrumbs li { display: inline; margin: 0; }
-.breadcrumbs li:after { content: " / "; margin: 0 .25rem; }
-.breadcrumbs li:last-child:after { content: ""; }
-.page-header { margin-bottom: 1.5em; }
-.page-header h1 { margin: 0; }
-.page-header .description { margin: .25em 0 0; font-size: 1.25em; color: var(--muted); }
-.author-list li, .author-pages li { margin: 0 0 .5em; }
-.author-section { color: var(--muted); font-size: .9em; }
-.page-body > :first-child { margin-top: 0; }
-.page-footer { margin-top: 3em; padding-top: 1em; border-top: 1px solid var(--border); font-size: .85rem; color: var(--muted); }
-.page-footer p { margin: .25em 0; }
-
-.toc-jump { margin: .5em 0 0; font-size: .9rem; }
-.toc { margin: 0 0 1.5em; padding: .75em 1em; background: var(--bg-soft); border-radius: 4px; font-size: .9rem; }
-.toc-title { margin: 0 0 .25em; font-weight: 600; color: var(--heading); }
-.toc ul { list-style: none; margin: 0; padding: 0; }
-.toc li { margin: .15em 0; }
-.toc .toc-3 { padding-left: 1em; }
-
-/* ---------- Wiki.js callouts: <blockquote class="is-*"> ---------- */
-blockquote { margin: 1em 0; padding: .1em 1em; border-left: 3px solid var(--border); }
-blockquote.is-info, blockquote.is-success, blockquote.is-warning, blockquote.is-danger {
-  padding: .8em 1em; border-left-width: 4px; border-radius: 4px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .12), 0 3px 10px rgba(0, 0, 0, .08);
+/* Page tree: <details class="branch"> per folder. The folder name is a link to the folder's own
+   page, so nothing depends on <details> working. */
+.tree, .tree ul { list-style: none; margin: 0; padding: 0; }
+.tree li { margin: 0; }
+.tree details { margin: 0; }
+.tree summary { position: relative; font-weight: 400; list-style: none; }
+.tree summary::-webkit-details-marker { display: none; }
+.tree a {
+  display: block; margin: 0 0 1px 1.25rem; padding: .3rem .6rem; border-radius: 5px;
+  color: var(--text); text-decoration: none; font-size: .9375rem; line-height: 1.35;
 }
-blockquote.is-info { background: var(--info-bg); border-color: var(--info-border); color: var(--info-text); }
-blockquote.is-success { background: var(--success-bg); border-color: var(--success-border); color: var(--success-text); }
-blockquote.is-warning { background: var(--warning-bg); border-color: var(--warning-border); color: var(--warning-text); }
-blockquote.is-danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
-blockquote.is-warning:before, blockquote.is-danger:before { display: block; margin-top: .2em; font-size: .75em; font-weight: 700; letter-spacing: .05em; }
-blockquote.is-warning:before { content: "WARNING"; }
-blockquote.is-danger:before { content: "CAUTION"; }
+.tree a:hover { background: var(--bg-hover); color: var(--heading); }
+.tree a:focus, .tree summary:focus a { background: var(--here); color: var(--here-ink); }
+.tree a:focus { outline: 2px solid var(--heading); outline-offset: -2px; } /* told apart from the current page */
+.tree summary:focus { outline: 0; background: none; }
+.tree a[aria-current="page"] { background: var(--here); color: var(--here-ink); font-weight: 700; }
+.tree a[aria-current="page"]:focus { outline: 2px solid var(--heading); }
+.tree a.external:after { content: " \2197"; color: var(--muted); }
+.tree summary:before {  /* chevron */
+  content: ""; position: absolute; left: .45rem; top: .72rem; width: 0; height: 0;
+  border: 4px solid transparent; border-left: 5px solid var(--node); border-right: 0;
+}
+.tree details[open] > summary:before { left: .35rem; top: .85rem; border: 4px solid transparent; border-top: 5px solid var(--node); border-bottom: 0; }
+.tree details > ul { margin-left: .65rem; border-left: 1px solid var(--border); }
+/* Gecko 48 shows closed <details>; keep other branches shut there too. */
+.tree details:not([open]) > ul { display: none; }
+
+.nav-extra { margin: .75rem 0 0; padding: .75rem 0 0; border-top: 1px solid var(--border); list-style: none; }
+.nav-extra li { margin: 0; }
+.nav-extra a { display: block; padding: .3rem .6rem .3rem 1.85rem; border-radius: 5px; color: var(--muted); text-decoration: none; font-size: .875rem; line-height: 1.4; }
+.nav-extra a:hover { background: var(--bg-hover); color: var(--heading); }
+.nav-extra a:focus { background: var(--here); color: var(--here-ink); }
+.nav-extra a[aria-current="page"] { color: var(--heading); font-weight: 700; }
+.nav-extra a[aria-current="page"]:focus { color: var(--here-ink); }
+.nav-extra a.external:after { content: " \2197"; }
+.nav-close { display: block; padding: .6rem 1.85rem; font-size: .9375rem; }
+.icon { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -.2em; }
+.nav-foot { display: none; align-items: center; padding: .25rem .5rem; }
+.site-nav:target + .nav-foot { display: flex; }
+.nav-foot .site-button { padding: .6rem .75rem; color: var(--muted); line-height: 1; }
+.nav-foot .site-button:hover { color: var(--heading); }
+.nav-foot .site-button:focus { color: var(--here-ink); }
+.nav-foot .icon { width: 1.25rem; height: 1.25rem; vertical-align: middle; }
+.nav-foot .theme-button { margin-left: auto; }
+
+/* ---------- page ---------- */
+.content { padding: 1.25rem 1rem 2rem; }
+.page { max-width: 44rem; margin: 0 auto; }
+.page-wide { max-width: none; }
+.breadcrumbs { list-style: none; margin: 0 0 .5rem; padding: 0; font-size: .875rem; color: var(--muted); }
+.breadcrumbs li { display: inline; margin: 0; }
+.breadcrumbs a { color: var(--muted); text-decoration: none; }
+.breadcrumbs a:hover { color: var(--heading); text-decoration: underline; }
+.breadcrumbs a:focus { color: var(--here-ink); }
+.breadcrumbs li:after { content: "/"; margin: 0 .4rem; color: var(--node); }
+.breadcrumbs li:last-child:after { content: none; }
+.page-header { margin: 0 0 1.75rem; }
+.page-header h1 { margin: 0; }
+.page-header .description { margin: .4em 0 0; font-size: 1.125rem; line-height: 1.5; color: var(--muted); }
+.page-meta { margin: .6em 0 0; font-size: .875rem; color: var(--muted); }
+.page-meta a { color: inherit; }
+.page-meta a:focus { color: var(--here-ink); }
+.toc-jump { margin: .75em 0 0; font-size: .9375rem; }
+.page-body > :first-child, .page-body > :first-child > img:first-child { margin-top: 0; }
+.page-body:after { content: ""; display: block; clear: both; }
+
+/* ---------- pages that link here ---------- */
+.linked { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+.linked h2 { margin: 0 0 .75rem; font-size: 1.1875rem; letter-spacing: 0; }
+.linked > p { margin: 0 0 .75rem; color: var(--muted); }
+.linked ul { list-style: none; margin: 0; padding: 0; }
+.linked li { margin: 0; }
+.linked a { display: block; padding: .45rem 0; text-decoration: none; line-height: 1.4; }
+.linked a:hover .linked-title { text-decoration: underline; }
+.linked a:focus { padding-left: .5rem; }
+.linked-section { display: block; font-size: .875rem; color: var(--muted); }
+.linked a:focus .linked-section { color: inherit; }
+.page-edit { margin: 2rem 0 0; font-size: .9375rem; }
+
+/* ---------- right rail: nearby pages (graph) and contents ----------
+   After the article in the DOM, so on small screens it simply follows it. The graph repeats what
+   the links already say, so it is hidden there and from assistive tech. */
+.rail { padding: 0 1rem 2rem; }
+.rail-title { margin: 0 0 .5rem; font-size: .9375rem; font-weight: 700; color: var(--heading); line-height: 1.4; }
+.graph, .rail-graph-only { display: none; } /* a rail with only the graph is empty below 1240 px */
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 0; }
+.toc a { display: block; padding: .3rem 0; font-size: .9375rem; line-height: 1.4; }
+.toc .toc-3 a { padding-left: 1rem; }
+
+/* ---------- graph (drawn by the module script) ---------- */
+/* The frames keep the picture's shape before it arrives, so nothing jumps: 280x240 and 1120x820. */
+.graph-frame, .graph-page[data-drawn] { position: relative; padding-top: 85.72%; }
+.graph-all .graph-frame, .graph-page[data-drawn] { padding-top: 73.22%; }
+.graph-frame .graph-svg, .graph-page .graph-svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.graph-svg { display: block; width: 100%; height: auto; }
+.graph-svg line, .graph-svg path { fill: none; stroke: var(--edge); stroke-width: 1; }
+.graph-svg circle { fill: var(--node); }
+.graph-svg a circle { stroke: transparent; stroke-width: 12px; pointer-events: all; } /* bigger target */
+.graph-svg text {
+  font-size: 11px; fill: var(--text); text-anchor: middle; pointer-events: none;
+  stroke: var(--bg-soft); stroke-width: 4px; stroke-linejoin: round; paint-order: stroke;
+}
+.graph-svg a { text-decoration: none; cursor: pointer; }
+.graph-svg a:focus { outline: 0; background: none; }
+.graph-svg .quiet text { opacity: 0; }
+.graph-svg a:hover text, .graph-svg a:focus text { opacity: 1; fill: var(--heading); font-weight: 700; }
+.graph-svg a:hover circle, .graph-svg a:focus circle { fill: var(--accent); }
+.graph-svg a:hover line, .graph-svg a:focus line { stroke: var(--accent); stroke-width: 1.5; }
+.graph-svg .here circle { fill: var(--here); stroke: var(--here-ink); stroke-width: 1.5; }
+.graph-svg .here text { fill: var(--heading); font-weight: 700; }
+.graph-page { background: var(--bg-soft); border-radius: 8px; overflow: hidden; }
+.graph-page .graph-svg text { font-size: calc(10px / var(--z, 1)); stroke-width: calc(3px / var(--z, 1)); }
+.graph-page .graph-svg .group { font-size: calc(15px / var(--z, 1)); }
+.graph-page .graph-svg path, .graph-page .graph-svg circle { vector-effect: non-scaling-stroke; }
+.graph-page.is-zoomed .quiet text { opacity: 1; } /* zoomed in: every name fits */
+.graph-page .graph-svg { cursor: grab; touch-action: none; }
+.graph-page.is-dragging .graph-svg, .graph-page.is-dragging .graph-svg a { cursor: grabbing; }
+.map-controls { position: absolute; top: .6rem; right: .6rem; display: flex; align-items: center; padding: .3rem; border-radius: 6px; background: var(--bg-soft); }
+.map-controls button {
+  min-width: 2.2rem; margin-left: .3rem; padding: .25rem .6rem; border: 1px solid var(--border); border-radius: 5px;
+  background: var(--bg); color: var(--text); font: inherit; font-size: .9375rem; line-height: 1.4; cursor: pointer;
+}
+.map-controls button:hover { background: var(--bg-hover); }
+.map-controls button:disabled { opacity: .45; cursor: default; }
+.map-hint { margin: 0 .3rem; font-size: .8125rem; color: var(--muted); }
+.graph-page .graph-svg .group { font-weight: 700; fill: var(--muted); }
+.graph-page .all { stroke-width: .75; }
+.graph-page .hot { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+.graph-note { margin: 0; padding: 1rem; color: var(--muted); } /* replaced by the picture */
+
+/* ---------- hover preview (script, wide screens with a mouse only) ---------- */
+.preview {
+  position: fixed; z-index: 20; width: 352px; padding: 1rem 1.125rem; background: var(--bg); color: var(--text);
+  border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 8px 28px rgba(20, 26, 14, .16);
+  font-size: .9375rem; line-height: 1.55;
+}
+.dark .preview { box-shadow: 0 8px 28px rgba(0, 0, 0, .5); }
+.preview-section { margin: 0; font-size: .8125rem; color: var(--muted); }
+.preview-title { margin: 0 0 .4rem; font-size: 1.0625rem; font-weight: 700; color: var(--heading); line-height: 1.3; }
+.preview-text { margin: 0; }
+
+/* ---------- home: browse all sections ---------- */
+.browse { display: flex; flex-wrap: wrap; list-style: none; margin: 1.5rem -1rem 0; padding: 0; }
+.browse > li { flex: 1 1 18rem; margin: 0 0 1.75rem; padding: 0 1rem; }
+.browse h3 { margin: 0; font-size: 1.0625rem; }
+.browse p { margin: .1rem 0 .4rem; font-size: .875rem; color: var(--muted); }
+.browse ul { list-style: none; margin: 0; padding: 0; }
+.browse ul li { margin: 0; }
+.browse ul a { display: block; padding: .2rem 0; font-size: .9375rem; line-height: 1.45; }
+
+/* ---------- callouts: <blockquote class="is-*"> ---------- */
+blockquote { margin: 1.25em 0; padding: .1em 0 .1em 1.1em; border-left: 2px solid var(--border); }
+blockquote.is-info, blockquote.is-success, blockquote.is-warning, blockquote.is-danger {
+  position: relative; padding: .85em 1.1em .85em 2.9em; border: 0; border-radius: 6px;
+}
+blockquote.is-info { background: var(--info-bg); }
+blockquote.is-success { background: var(--success-bg); }
+blockquote.is-warning { background: var(--warning-bg); }
+blockquote.is-danger { background: var(--danger-bg); }
+blockquote.is-info:before, blockquote.is-success:before, blockquote.is-warning:before, blockquote.is-danger:before {
+  position: absolute; left: 1.25em; top: 1.3em; width: 1.25em; height: 1.25em; border-radius: 50%;
+  color: var(--bg); font-size: .875rem; font-weight: 700; line-height: 1.25em; text-align: center;
+}
+blockquote.is-info:before { content: "i"; background: var(--info); }
+blockquote.is-success:before { content: "\2713"; background: var(--success); }
+blockquote.is-warning:before { content: "!"; background: var(--warning); }
+blockquote.is-danger:before { content: "!"; background: var(--danger); }
+/* Warnings say so in words as well. */
+blockquote.is-warning, blockquote.is-danger { padding-top: 2.6em; }
+blockquote.is-warning:after, blockquote.is-danger:after { position: absolute; left: 2.9em; top: .85em; font-weight: 700; }
+blockquote.is-warning:after { content: "Warning"; color: var(--warning); }
+blockquote.is-danger:after { content: "Caution"; color: var(--danger); }
 blockquote > :first-child { margin-top: 0; }
 blockquote > :last-child { margin-bottom: 0; }
-blockquote.is-warning > :first-child, blockquote.is-danger > :first-child { margin-top: .25em; }
 
 /* ---------- Wiki.js utility classes ---------- */
 .align-center { display: block; margin-left: auto; margin-right: auto; }
-.align-right { float: right; margin: 0 0 1em 1em; }
-.align-left { float: left; margin: 0 1em 1em 0; }
-.page-body:after { content: ""; display: block; clear: both; }
+.align-right { float: right; max-width: 45%; margin: 0 0 1em 1.5em; }
+.align-left { float: left; max-width: 45%; margin: 0 1.5em 1em 0; }
 .text-center { text-align: center; }
 .text-left { text-align: left; }
 .mt-0 { margin-top: 0; }
@@ -196,86 +336,97 @@ blockquote.is-warning > :first-child, blockquote.is-danger > :first-child { marg
 .sub { font-size: .875em; color: var(--muted); }
 .object-cover { display: block; width: 100%; height: 200px; object-fit: cover; }
 ul.links-list { list-style: none; padding: 0; }
-ul.links-list li { margin: .5em 0; padding: .6em 1em; background: var(--bg-soft); border-left: 3px solid var(--accent); border-radius: 0 4px 4px 0; }
+ul.links-list li { margin: 0; padding: .6em 0; border-bottom: 1px solid var(--border); }
 ul.contains-task-list { list-style: none; padding-left: .5em; }
-
-/* footnotes (remark-gfm) */
-.footnotes { margin-top: 2em; font-size: .875em; }
-
-/* ---------- below the wide layout: TOC after the content, tables scroll ---------- */
-@media (max-width: 939px) {
-  .content { display: -webkit-box; display: flex; -webkit-box-orient: vertical; flex-direction: column; }
-  .content > * { -webkit-box-ordinal-group: 1; order: 0; }
-  .content > .page-body { order: 1; }
-  .content > .toc { order: 2; margin: 2em 0 0; }
-  .content > .page-footer { order: 3; }
-  table { display: block; overflow-x: auto; max-width: 100%; }
-}
-
-/* ---------- small screens (KaiOS 240x320 and phones) ---------- */
-@media (max-width: 480px) {
-  .site-title span { display: none; }
-  html { font-size: 14px; }
-  h1, .page-header h1 { font-size: 1.6rem; }
-  h2 { font-size: 1.3rem; }
-  .content { padding: .75rem; }
-  .align-right, .align-left { float: none; display: block; margin: 1em auto; }
-  th, td { padding: .35em .5em; }
-}
-
-/* ---------- wide screens: fixed navigation column like the live wiki ---------- */
-@media (min-width: 940px) {
-  .menu-button { display: none; }
-  .site-body { display: flex; align-items: flex-start; }
-  .site-nav, .site-nav:target {
-    display: block; flex: 0 0 var(--nav-w); width: var(--nav-w);
-    position: -webkit-sticky; position: sticky; top: 0;
-    min-height: calc(100vh - var(--bar-h)); max-height: calc(100vh - var(--bar-h)); overflow-y: auto;
-    border-bottom: 0; border-right: 1px solid var(--border);
-  }
-  .nav-close, .toc-jump { display: none; }
-  .content { flex: 1 1 auto; min-width: 0; padding: 1.5rem 2rem; overflow-x: auto; }
-}
+.footnotes { margin-top: 2.5em; font-size: .875em; }
+.author-list li, .author-pages li { margin: 0 0 .5em; }
+.author-section { color: var(--muted); font-size: .9em; }
 
 /* ---------- search ---------- */
-.site-search { display: block; flex: 0 1 16rem; margin: 0 .5rem; }
-.site-search input, .search input {
-  width: 100%; padding: .4rem .6rem; font: inherit; font-size: .9rem; color: var(--text);
-  background: var(--bg); border: 1px solid var(--border); border-radius: 4px;
-}
-.search-link { display: none; }
 .search form { display: flex; margin: 0 0 1em; }
 .search input { flex: 1 1 auto; min-width: 0; margin-right: .5rem; font-size: 1rem; }
-.search button {
-  flex: 0 0 auto; padding: .4rem 1rem; font: inherit; cursor: pointer;
-  color: var(--bg); background: var(--accent); border: 0; border-radius: 4px;
+.search button { flex: 0 0 auto; padding: .4rem 1rem; font: inherit; cursor: pointer; color: var(--bg); background: var(--accent); border: 0; border-radius: 6px; }
+.search-status { color: var(--muted); font-size: .9375rem; }
+.search-results { list-style: none; margin: 0; padding: 0; }
+.search-results li { margin: 0 0 .25em; }
+.search-results a { display: block; padding: .4rem .6rem; border-radius: 5px; text-decoration: none; color: var(--text); line-height: 1.4; }
+.search-results a:hover { background: var(--bg-hover); }
+.search-results a:focus { background: var(--here); color: var(--here-ink); }
+.search-results .search-title { display: block; color: var(--accent); }
+.search-results .search-section, .search-results .search-snippet { display: block; font-size: .875rem; color: var(--muted); }
+.search-results a:focus span { color: inherit; }
+.search-results mark { background: var(--here); color: var(--here-ink); border-radius: 2px; }
+.nav-search-status { margin: .25rem .6rem; font-size: .875rem; color: var(--muted); }
+
+/* ---------- small screens (KaiOS 240x320 and phones) ---------- */
+/* Wide tables scroll in their own box; below 1240 px the article column is too narrow for some. */
+@media (max-width: 1239px) {
+  table { display: block; overflow-x: auto; max-width: 100%; }
 }
-.search-status { color: var(--muted); font-size: .9rem; }
-.search-results { list-style: none; padding: 0; }
-.search-results li { margin: 0 0 1em; }
-.search-results a { display: block; padding: .25em 0; text-decoration: none; color: var(--text); }
-.search-results .search-title { display: block; font-size: 1.1rem; color: var(--accent); text-decoration: underline; }
-.search-results .search-section { display: block; font-size: .8rem; color: var(--muted); }
-.search-results .search-snippet { display: block; margin-top: .2em; font-size: .9rem; }
-.search-results mark { background: #fff59d; color: #212121; padding: 0 .1em; border-radius: 2px; }
-html.dark .search-results mark { background: #8d7a00; color: #fff; }
+@media (max-width: 939px) {
+  .tree a, .nav-extra a { padding-top: .5rem; padding-bottom: .5rem; }
+  .tree summary:before { top: .92rem; }
+  .tree details[open] > summary:before { top: 1.05rem; }
+}
 @media (max-width: 480px) {
+  html { font-size: 15px; }
+  h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.3rem; }
+  .content { padding: .9rem .9rem 1.5rem; }
+  .rail { padding: 0 .9rem 1.5rem; }
+  .browse { margin-left: -.9rem; margin-right: -.9rem; }
+  .browse > li { padding: 0 .9rem; }
+  .align-right, .align-left { float: none; display: block; max-width: 100%; margin: 1em auto; }
+  .page-header .description { font-size: 1rem; }
+  .site-title { flex: 1 1 auto; padding-right: .25rem; }
+  .site-button { padding-left: .6rem; padding-right: .6rem; }
   .site-search { display: none; }
   .search-link { display: block; }
-  /* logo + Search + Menu + Theme must fit in 240px */
-  .site-title { flex: 0 0 auto; padding-right: .25rem; }
-  .site-button { padding-left: .5rem; padding-right: .5rem; }
+  .map-hint { display: none; }
+}
+@media (max-width: 320px) {
+  .site-title span { display: none; }
+  blockquote.is-info, blockquote.is-success, blockquote.is-warning, blockquote.is-danger { padding-left: 1em; padding-top: 2.6em; }
+  blockquote.is-info:before, blockquote.is-success:before, blockquote.is-warning:before, blockquote.is-danger:before { left: 1em; }
+  blockquote.is-warning:after, blockquote.is-danger:after { left: 2.8em; }
 }
 
-/* ---------- community links (icons in the header; in the menu where the header is too narrow) ---------- */
-.icon { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -.2em; }
-.header-links { display: flex; flex: 0 0 auto; align-items: center; }
-.header-link, .theme-button { padding-left: .55rem; padding-right: .55rem; }
-.header-link .icon, .theme-button .icon { width: 1.25rem; height: 1.25rem; vertical-align: middle; }
-.nav-community .icon { margin-right: .6em; color: var(--muted); }
-@media (max-width: 719px) {
-  .header-links { display: none; }
+/* ---------- wide: fixed side column, article ---------- */
+@media (min-width: 940px) {
+  .site-body { display: flex; align-items: flex-start; }
+  .site-side {
+    display: flex; flex-direction: column; flex: 0 0 var(--side-w); width: var(--side-w); height: 100vh;
+    position: -webkit-sticky; position: sticky; top: 0; border-bottom: 0; border-right: 1px solid var(--border);
+  }
+  .site-header { display: block; flex: 0 0 auto; padding: .75rem .75rem .5rem; }
+  .site-title { padding: .25rem .25rem .75rem; }
+  .site-search { margin: 0; }
+  .menu-button, .search-link, .nav-close { display: none; }
+  .site-nav, .site-nav:target { display: block; flex: 1 1 auto; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--edge) transparent; border-top: 0; padding-top: .25rem; }
+  .nav-foot { display: flex; flex: 0 0 auto; border-top: 1px solid var(--border); }
+  .site-main { flex: 1 1 0%; min-width: 0; }
+  .content { padding: 2.25rem 3rem 3rem; }
+  .rail { max-width: 50rem; margin: 0 auto; padding: 0 3rem 4rem; }
 }
-@media (min-width: 720px) {
-  .nav-community { display: none; }
+/* ---------- extra wide: right rail ---------- */
+@media (min-width: 1240px) {
+  .site-main { display: flex; align-items: flex-start; }
+  .content { flex: 1 1 0%; min-width: 0; padding-bottom: 5rem; }
+  .toc-jump { display: none; }
+  .rail {
+    flex: 0 0 var(--rail-w); width: var(--rail-w); max-width: none; height: 100vh; margin: 0; overflow-y: auto;
+    position: -webkit-sticky; position: sticky; top: 0; padding: 2.25rem 1.5rem 2rem 0;
+  }
+  .graph, .rail-graph-only { display: block; }
+  .graph { margin: 0 0 2rem; }
+  .graph-frame { background: var(--bg-soft); border-radius: 8px; overflow: hidden; }
+  .graph-more { margin: .4rem 0 0; font-size: .875rem; }
+  .toc a { padding: .28rem 0 .28rem .8rem; border-left: 3px solid var(--border); color: var(--muted); text-decoration: none; font-size: .875rem; }
+  .toc a:hover { color: var(--heading); }
+  .toc a:focus { color: var(--here-ink); }
+  .toc .toc-3 a { padding-left: 1.6rem; }
+  .toc a.is-here { border-left-color: var(--here); color: var(--heading); font-weight: 700; }
+  .toc a.is-here:focus { color: var(--here-ink); }
+  .linked ul { display: flex; flex-wrap: wrap; margin: 0 -.75rem; }
+  .linked li { flex: 0 0 50%; max-width: 50%; padding: 0 .75rem; }
 }

@@ -1,0 +1,23 @@
+---
+// One page of the tree, with its children (rendered recursively).
+export interface TreeNode {
+  label: string;
+  href: string;
+  current: boolean;
+  open: boolean;
+  kids: TreeNode[];
+}
+const { node } = Astro.props as { node: TreeNode };
+---
+{node.kids.length ? (
+  <li>
+    <details class="branch" open={node.open}>
+      <summary><a href={node.href} aria-current={node.current ? 'page' : undefined}>{node.label}</a></summary>
+      <ul>
+        {node.kids.map((k) => <Astro.self node={k} />)}
+      </ul>
+    </details>
+  </li>
+) : (
+  <li><a href={node.href} aria-current={node.current ? 'page' : undefined}>{node.label}</a></li>
+)}

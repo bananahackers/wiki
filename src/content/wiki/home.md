@@ -15,14 +15,6 @@ wikijs:
 
 ![An illustration image of open and closed flip phones](/kaios_flip-phone.png){.object-cover width="100%" height="200"}
 
-In 2016, Mozilla discontinued Firefox OS, its attempt to put the Gecko engine on smartphones. A few former Mozilla employees then forked the codebase of Firefox OS to create KaiOS, a web-based operating system for feature phones, with a focus to open the Internet to more people around the world.
-
-KaiOS made huge successes with the release of JioPhones in India and the global release of the Nokia 8110 4G. It was considered to be “the third most popular mobile OS in India”, rivaling Google’s Android and Apple’s iOS in developing markets.
-
-BananaHackers was formed in 2018 as a group of amateur hackers and developers, who push the limits of what KaiOS can do.
-
----
-
 Here are some links to help you get started, or you can use the navigation sidebar on the left:
 
 - [Check if your phone is debug-enabled](/devices)
@@ -38,6 +30,18 @@ Here are some links to help you get started, or you can use the navigation sideb
 >
 > BananaHackers Wiki may contain links to other websites which are not managed or operated by the BananaHackers team. We are not liable for the reliability of the content of the linked websites. Please use the content of any linked website at your sole discretion and responsibility.
 {.is-warning}
+
+## All sections
+
+<!-- all-sections -->
+
+## About KaiOS and BananaHackers
+
+In 2016, Mozilla discontinued Firefox OS, its attempt to put the Gecko engine on smartphones. A few former Mozilla employees then forked the codebase of Firefox OS to create KaiOS, a web-based operating system for feature phones, with a focus to open the Internet to more people around the world.
+
+KaiOS made huge successes with the release of JioPhones in India and the global release of the Nokia 8110 4G. It was considered to be “the third most popular mobile OS in India”, rivaling Google’s Android and Apple’s iOS in developing markets.
+
+BananaHackers was formed in 2018 as a group of amateur hackers and developers, who push the limits of what KaiOS can do.
 
 ## Contributing to the Wiki {#_contributing_to_the_wiki}
 

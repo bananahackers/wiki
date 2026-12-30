@@ -1,0 +1,25 @@
+---
+// "All sections" on the home page: each section of the tree with its page count and its four
+// most-linked pages.
+import { sections } from '../lib/tree.mjs';
+import { site } from '../lib/site';
+
+const { tree, graph, href } = await site();
+const below = (id: string): string[] => (tree.kids.get(id) ?? []).flatMap((k) => [k, ...below(k)]);
+const browse = sections.map((s) => {
+  const ids = below(s.index);
+  const top = [...ids]
+    .sort((a, b) => graph.get(b)!.in.size - graph.get(a)!.in.size || tree.label(a).localeCompare(tree.label(b), 'en', { sensitivity: 'base' }))
+    .slice(0, 4);
+  return { label: s.label, href: href(s.index), count: ids.length, top: top.map((id) => ({ label: tree.label(id), href: href(id) })) };
+});
+---
+<ul class="browse">
+  {browse.map((s) => (
+    <li>
+      <h3><a href={s.href}>{s.label}</a></h3>
+      <p>{s.count} {s.count === 1 ? 'page' : 'pages'}</p>
+      <ul>{s.top.map((p) => <li><a href={p.href}>{p.label}</a></li>)}</ul>
+    </li>
+  ))}
+</ul>

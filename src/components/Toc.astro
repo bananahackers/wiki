@@ -1,7 +1,7 @@
 ---
-// Table of contents. Above the content on wide screens; on small screens (KaiOS) it is moved to
-// the end of the page with CSS `order`, and a "Contents" link under the title jumps to it, so
-// D-pad users do not have to step through every entry before the text.
+// Table of contents, in the right rail on very wide screens. Elsewhere the rail follows the
+// article, and an "On this page" link under the title jumps here, so D-pad users do not have to
+// step through every entry before the text.
 import { tocItems } from '../lib/toc.mjs';
 
 interface Props {
@@ -11,9 +11,9 @@ const items = tocItems(Astro.props.headings);
 ---
 {items.length > 0 && (
   <nav id="toc" class="toc" aria-label="Table of contents">
-    <p class="toc-title">Contents</p>
+    <p class="rail-title">On this page</p>
     <ul>
-      {items.map((h) => <li class={`toc-${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}
+      {items.map((h) => <li class={`toc-${h.level}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}
     </ul>
   </nav>
 )}

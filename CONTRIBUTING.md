@@ -45,8 +45,14 @@ suggest a page.
 |---|---|
 | `src/content/wiki/<path>.md` | one file per page; the file path is the URL (`devices/nokia.md` → `/devices/nokia/`) |
 | `public/` | images and downloads, served from the site root (`public/devices/x.png` → `/devices/x.png`) |
-| `src/data/nav.mjs` | the sidebar |
+| `src/lib/tree.mjs` | the page tree in the sidebar: which section a page is in, its parent, and pages left out (`hidden`) |
+| `src/data/nav.mjs` | the links below the page tree |
 | `MISSING-PAGES.md` | pages still to be ported from the old wiki |
+
+A new page shows up in the page tree by itself, under the section its path belongs to, and in
+"Pages that link here" on every page it links to. Pages nothing links to are listed on
+[/map/](https://wiki.bananahackers.net/map/); linking to one from a related page helps people find it.
+`pnpm test` fails if a page falls outside every section of `src/lib/tree.mjs`.
 
 Paths are lowercase. To move or rename a page, add a redirect in `src/lib/redirects.mjs`
 (`MOVED`) so old links keep working.
@@ -161,8 +167,14 @@ Notes:
 The site has to work on KaiOS 2.5 phones (Gecko 48, a Firefox 48 engine from 2016) with a
 240×320 screen and D-pad navigation, often without JavaScript:
 
-- Everything must work without JavaScript. Any script must be plain ES5 (`var`, `function`;
-  no arrow functions, `let`/`const`, template literals or modules).
+- Reading and navigating must work without JavaScript: the page tree, menu, contents and
+  "Pages that link here" are plain HTML. Scripts that run on small screens must be plain ES5
+  (`var`, `function`; no arrow functions, `let`/`const`, template literals or modules).
+- Extras for wide screens only (graphs, link previews, search in the side column) live in the
+  module script `src/scripts/wide.mjs`. Gecko 48 never loads module scripts, so these may use
+  modern JavaScript, but the page must work without them.
+- Yellow (`--here`) means "you are here": the current page in the tree, the current heading,
+  the current dot in a graph, keyboard focus and search matches. Don't use it for anything else.
 - CSS uses flexbox only: no grid, flex `gap`, `:is()`, `:where()`, `clamp()` and so on.
   `pnpm check:compat` lists what to avoid.
 - Keep pages light: no web fonts and no embedded iframes, and check the image file size.

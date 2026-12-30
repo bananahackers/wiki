@@ -8,8 +8,9 @@
 
 export const THEMES = { light: 'github-light', dark: 'github-dark' };
 
-// github-light/-dark comments (#6a737d) are below 4.5:1 on our code background; lift them.
-const ADJUST = { light: { '#6a737d': '#57606a' }, dark: { '#6a737d': '#9da5ae' } };
+// Below 4.5:1 on our code background (--bg-soft): github-light/-dark comments (#6a737d) and
+// github-light's orange (#e36209), red (#d73a49, keywords) and green (#22863a); darken them.
+const ADJUST = { light: { '#6a737d': '#57606a', '#e36209': '#ad4a00', '#d73a49': '#c43140', '#22863a': '#1e7a34' }, dark: { '#6a737d': '#9da5ae' } };
 
 // Font styles Shiki can put on a token: property -> value -> class letter, and the reset value.
 const FONT = {
