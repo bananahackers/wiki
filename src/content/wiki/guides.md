@@ -41,4 +41,10 @@ wikijs:
 
   In cases where KaiOS corrupts and fails to start, or you want to edit some system files, there are a number of *special* environments your phone can boot into, so that you can recover it from being a paperweight.
 
+- [Update the root certificates](/guides/update-root-certificates)
+
+  KaiOS 2.5 still uses the root certificate list from 2016, so many sites fail with `SEC_ERROR_UNKNOWN_ISSUER`, while CAs that browsers have since dropped are still trusted. Bring the list up to date with Mozilla's current one, without touching the system partition.
+
+  *Requires a debug-enabled phone with rooted ADB shell.*
+
 *Can't find what you need here? You may want to go to the legacy [Customizations](/Customizations) page.*
