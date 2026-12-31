@@ -16,6 +16,7 @@
 .k-app .softkeys > span { flex: 1 1 0%; min-width: 0; padding: 0 8px; font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
 .k-app .softkeys > .csk { flex: 0 0 auto; padding: 0; font-size: 15px; font-weight: 700; text-align: center; }
 .k-app .softkeys > .rsk { text-align: right; }
+.k-app .softkeys > span:not(:empty) { cursor: pointer; } /* clickable for testing in a desktop browser */
 
 /* ---------- reading: the stop the D-pad is on has real focus (a:focus in wiki.css) ---------- */
 .k-app a:focus code, .k-app a:focus span { background: transparent; color: inherit; }

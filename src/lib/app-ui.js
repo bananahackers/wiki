@@ -82,9 +82,17 @@
       else if (e.ctrlKey && key === 'ArrowRight') key = 'SoftRight';
       else if (e.ctrlKey || e.altKey || e.metaKey) return;
       if (e.repeat && (key === 'SoftLeft' || key === 'SoftRight' || key === 'Enter')) { e.preventDefault(); return; }
-      var done = panel ? panel.key(key, e) : reading(key);
-      if (done) e.preventDefault();
+      if (press(key)) e.preventDefault();
     }, true);
+    function press(key) { return panel ? panel.key(key) : reading(key); }
+
+    // In a desktop browser the labels can be clicked. Keeping mousedown from taking the focus
+    // leaves the current link or the search box as it was, the same as a key press.
+    bar.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    bar.addEventListener('click', function (e) {
+      var t = e.target, key = t === lsk ? 'SoftLeft' : t === csk ? 'Enter' : t === rsk ? 'SoftRight' : null;
+      if (key && t.textContent) press(key);
+    });
 
     // ---------- reading ----------
     function reading(key) {
