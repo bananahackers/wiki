@@ -20,9 +20,9 @@ wikijs:
 > This hack is safe meaning no changes are made to `/system` partition and changes are reverted back after factory reset or after an OTA update
 {.is-success}
 
-The application that takes care of the clock alarm is located in*
-*/system/b2g/webapps/clock.gaiamobile.org, you can safely extract
-it from the system ROM using the command:*
+The application that takes care of the clock alarm is located in
+`/system/b2g/webapps/clock.gaiamobile.org`, you can safely extract
+it from the system ROM using the command:
 
 ```shell
 adb pull /system/b2g/webapps/clock.gaiamobile.org
@@ -82,29 +82,29 @@ To install our custom Clock app, use WebIDE, like any other third party app. The
 
 1. Push the app and its folder on the data partition, exactly in `/data/local/webapps` using a [temporary root access](/root/temporary-root):
 
-`adb push clock.gaiamobile.org /data/local/webapps`
+   `adb push clock.gaiamobile.org /data/local/webapps`
 
 1. Get the `webapps.json` file:
 
-```shell
-adb pull /data/local/webapps/webapps.json
-```
+   ```shell
+   adb pull /data/local/webapps/webapps.json
+   ```
 
-And change the value of the `clock.gaiamobile.org` app
+   And change the value of the `clock.gaiamobile.org` app
 
-- `basePath: /system/b2g/webapps,`
+   - `basePath: /system/b2g/webapps,`
 
-in this way
+   in this way
 
-- `basePath: /data/local/webapps,`
+   - `basePath: /data/local/webapps,`
 
-Use again the [JSONLint](https://jsonlint.com/?code=) website o verify that the JSON file format is correct.
+   Use again the [JSONLint](https://jsonlint.com/?code=) website o verify that the JSON file format is correct.
 
 1. Afther this change push the `webapps.json` file in its place and reboot the phone:
 
-```shell
-adb push webapps.json /data/local/webapps/
-adb reboot
-```
+   ```shell
+   adb push webapps.json /data/local/webapps/
+   adb reboot
+   ```
 
 After rebooting you have your personal alarm clock to choose on the list!

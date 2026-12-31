@@ -24,7 +24,7 @@ The installation of third-party applications is a natural property of KaiOS ([so
 
 3. Installs OmniSD, that allows you to install KaiOS apps from `/sdcard/downloads` or `/sdcard/apps` folders.
 
-The safe jailbreak does not stop the updates* and lets you to dowhat you want in complete freedom, because we believe that those who buy a device should be free to choose what to do with it.
+The safe jailbreak does not stop the updates and lets you to dowhat you want in complete freedom, because we believe that those who buy a device should be free to choose what to do with it.
 
 > [Video on Youtube](https://youtu.be/IVKY-XY0Hac)
 {.is-info}

@@ -27,33 +27,33 @@ cache|This is the partition where KaiOS stores frequently accessed data and app 
 ### Generic list of partitions & how to read the partition table using ADB
 
 *The purpose of this guide is to try to guide you towards the knowledge
-of Android and KaiOS partitions.
+of Android and KaiOS partitions.*
 
 *If not in depth, I wanted to make you aware of what you will touch if
-one day you decide to manipulate them by flashing your device.
+one day you decide to manipulate them by flashing your device.*
 
 *We will begin by first discovering their position, their name and
-finally their function.
+finally their function.*
 
 ## How to read the partition table
 
 *Being both based on linux, we can list them using some simple commands
-from the adb shell.
+from the adb shell.*
 
 -  The command ls is useful to explore the content of our device,
     to learn more about it. To list the our partitions "by name" on
     Qualcomm-based KaiOS models we can use the command:
 
-ls /dev/block/bootdevice/by-name
+`ls /dev/block/bootdevice/by-name`
 
 *In the example I performed this command on a Doro 7060. In this way we
 can better understand what the output of the next command corresponds
-to.
+to.*
 
 *On Spreadtrum-based KaiOS devices the path is different, for example
-you can try the command:
+you can try the command:*
 
-ls /dev/block/platform/soc/by-name
+`ls /dev/block/platform/soc/by-name`
 
 ![](https://lh3.googleusercontent.com/U6c39v-CDPJAV4275YX8ag3yQAGszTj0Z0j4pEjBhaEcpeN4zi_O3pMEGMQE0pS-8ZWnn545RggIsnXt-vQey93r4QgOHn4IViWTyr9wDZ9XRQXFaXo=w1280)
 
@@ -63,7 +63,7 @@ ls /dev/block/platform/soc/by-name
 cat /proc/mounts
 
 *In this way we have a list of all the partitions with more infos,
-divided into six columns:
+divided into six columns:*
 
 1. The devicethat is mounted.
 
@@ -87,18 +87,16 @@ rootfs(device), /(mount point), rootfs
 *(file-system type), ro(mount option), 0(dump) and*
 0(fsck order).
 
-\
-
-[ This is what you can read on the Nokia 8110 4G using this
-command: ]{.small}
+This is what you can read on the Nokia 8110 4G using this
+command:
 ![](https://lh6.googleusercontent.com/PZ1svZa5gHjW5l3vCoNy1KPIwf1W5gI2aYrHUjWjjH_eX29hC2MgGrA1FvIh_7Gu9imAa3J6ALFjv8TO7UW1Sqrjz9uOs6e9sWADHe5uLfzFsvNsiyBi=w1280)
-[ On the Doro 7060 we can read this: ]{.small}
+On the Doro 7060 we can read this:
 ![](https://lh6.googleusercontent.com/QNSucPkYI3-YdYGt6i5UbcxxUBPnzpNes9RytIFGgIQbtgxr7Y84Upv-wCP1SjA9kwaaxVH130WOFchR3B1jj9VsBQKI_Au7pJcmjPe-9UJB6SnaeSk=w1280)
 
 ## Know the partitions
 
 We can use [a simple
-command](/backup/dump-all-partitions) to extract all the partitions if we have*
+command](/backup/dump-all-partitions) to extract all the partitions if we have
 [root privileges](/root/temporary-root) on our
 device. But what role do all these dumps play in the functioning of the
 system? Let's find out together:
@@ -121,7 +119,7 @@ system? Let's find out together:
     applications that come pre-installed on the device. Wiping this
     partition will remove KaiOS from the device without rendering it
     unbootable, and you will still be able to put the phone into
-    recovery or bootloader mode to install a new ROM (*
+    recovery or bootloader mode to install a new ROM (
     if the latter have test
     keys ).
 
@@ -159,9 +157,7 @@ system? Let's find out together:
     several user-installed apps save their data and settings on the SD
     card and wiping this partition will make you lose all that data.
 
-[*(*
-
-[*source*](https://www.addictivetips.com/mobile/android-partitions-explained-boot-system-recovery-data-cache-misc/) *)*]{.small}
+*([source](https://www.addictivetips.com/mobile/android-partitions-explained-boot-system-recovery-data-cache-misc/))*
 
 ### Unique to your phone
 
@@ -178,7 +174,7 @@ system? Let's find out together:
 
 ### Other dumps
 
-- `aboot`: "Application Bootloader" boots System or Recovery,*
+- `aboot`: "Application Bootloader" boots System or Recovery,
     abootbakrestores it.
 
 -   config : contains replication topology and other
@@ -203,21 +199,21 @@ system? Let's find out together:
 -   sdl1 : Secondary BootLoader, it boots aboot (so phone will
     not work without), sbl1bakrestores it.
 
--   sec : ND*
+-   sec : ND
 
--   simlock : on an operator's SIM*
+-   simlock : on an operator's SIM
 
--   splash : contains the device startup screen*
+-   splash : contains the device startup screen
 
--   ssd : solid-state drive*
+-   ssd : solid-state drive
 
--   traceability : ND*
+-   traceability : ND
 
--   tunning : contains IMEI and other sensitive data*
+-   tunning : contains IMEI and other sensitive data
 
 -   tz : Time Zone database, tzbakrestores it.
 
 > ND = Not Defined
 {.is-info}
 
-*If you have further reports to add about how partitions work, you can edit this page by creating an account on the Wiki.
+*If you have further reports to add about how partitions work, you can edit this page by creating an account on the Wiki.*

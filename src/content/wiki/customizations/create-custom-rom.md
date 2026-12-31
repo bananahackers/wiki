@@ -54,7 +54,7 @@ We can copy the pre-installed applications from the system ROM and modify them a
 
    **At the webapp level you can make any changes you want.**
 
-3. Edit the* webapps.json file and change the `basePath` value of the applications that you want to modify
+3. Edit the `webapps.json` file and change the `basePath` value of the applications that you want to modify
 
    - `basePath: /system/b2g/webapps,`
 
@@ -79,7 +79,7 @@ If you want to add other apps that were not installed on your phone to share a c
 
 The simplest method is to install the desired application directly on the phone, before sharing it. Otherwise we can proceed in this way:
 
-1. Put the app folder in* `/data/local/webapps`.
+1. Put the app folder in `/data/local/webapps`.
 
 2. Edit the `webapps.json` file and add the applications settings, checking that the format is valid, for example using the [JSONLint](https://jsonlint.com/?code=) website.
 

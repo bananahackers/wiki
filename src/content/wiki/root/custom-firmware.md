@@ -11,7 +11,3 @@ wikijs:
   id: 24
   path: root/custom-firmware
 ---
-
----
-title: Custom Firmware
----

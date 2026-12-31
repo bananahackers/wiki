@@ -38,12 +38,12 @@ let list_files = function (filetype, callback) {
     cursor.onerror = function () {
       console.warn("No file found: " + this.error);
     };
-  };`
+  };
 
 
 //callback
 
-`  let list_ics = function () {
+  let list_ics = function () {
     let file_list = [];
     let cb = function (result) {
       file_list.push(result);
@@ -64,4 +64,5 @@ let list_files = function (filetype, callback) {
     };
 
     list_files("ics", cb);
-  };`
+  };
+```

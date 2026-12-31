@@ -50,7 +50,7 @@ There are two known ways to get ADB shell on some locked devices:
    <img src="https://i.postimg.cc/h4Cdc5wc/unnamed-7.jpg" />
    </figure>
 
-Normally we have to connect the phone to any Devevelopment Tool with the command`adb forward tcp:6000 localfilesystem:/data/local/debugger-socket` but for all these devices `debugger-socket` seems to be missing.
+Normally we have to connect the phone to any Devevelopment Tool with the command `adb forward tcp:6000 localfilesystem:/data/local/debugger-socket` but for all these devices `debugger-socket` seems to be missing.
 
 NOTE that all devices can be unlocked using flash tools (being many of them Qualcomm-based, it will be possible to use the EDL mode), once you have the correct firehose or firmware files. Learn more: [Development](/development)
 

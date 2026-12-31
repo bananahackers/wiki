@@ -34,7 +34,7 @@ From the version 0.0.5, Wallace Toolbox has full support for direct cache inject
 
 The sideload of apps is possible for Qualcomm/Spreadtrum devices that have working debug codes:
 
-- `**#*#33284#*#**` for Qualcomm
+- `*#*#33284#*#*` for Qualcomm
 
 - `*#*#33284#*#*` and `*#*#0574#*#*` in order for Spreadtrum
 
@@ -100,7 +100,7 @@ If the flashing doesn't succeed:
 
 ### Requirements
 
-- Install a [root app](/root/temporary-root) (safe) using* [ADB](/development/adb-and-fastboot) or [WebIDE](/development/webide). If your device have not "busybox", also install [OmniBB](/root/temporary-root).
+- Install a [root app](/root/temporary-root) (safe) using [ADB](/development/adb-and-fastboot) or [WebIDE](/development/webide). If your device have not "busybox", also install [OmniBB](/root/temporary-root).
 
 - If your phone is unable to install apps, you need to patch the `/boot` partition (unsafe).
 

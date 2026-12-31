@@ -70,11 +70,11 @@ Normally, along with the downloaded files, there are some tools that you can use
 
  - For Qualcomm use this multiplatform tool:
 
-[EDL TOOLS](/guides/boot/edl)
+   [EDL TOOLS](/guides/boot/edl)
 
  - For Spreadtrum use this tool(for Windows):
 
-[SPD FLASH TOOL](https://spdflashtool.com)
+   [SPD FLASH TOOL](https://spdflashtool.com)
 
 ### 3. Enable ADB and DevTools on "userdata"
 
@@ -128,11 +128,11 @@ Other custom ROMs for other models will be added based on your feedback on Googl
 
 ### External Links and Sources
 ### Best Websites
-. [All Lyf Jio Mobile Phone Boot Key- RomStage](https://romstage.com/all-lyf-jio-mobile-phone-boot-key/)
-. [Factopea by Sachin Borkar](http://factopea.blogspot.com)
-. [Install Hotspot in Jio Phone after New update 2020 - Tech for Us %](https://www.techforus.in/2020/02/install-hotspot-in-jio-phone.html)
+- [All Lyf Jio Mobile Phone Boot Key- RomStage](https://romstage.com/all-lyf-jio-mobile-phone-boot-key/)
+- [Factopea by Sachin Borkar](http://factopea.blogspot.com)
+- [Install Hotspot in Jio Phone after New update 2020 - Tech for Us %](https://www.techforus.in/2020/02/install-hotspot-in-jio-phone.html)
 
 ### Youtube Channels 
-. [Best Tutorials](https://www.youtube.com/user/guddumishra59)
-. [Custom Roms](https://www.youtube.com/c/TechwithKaiosAS)
-. [Infotainment](https://www.youtube.com/channel/UCJkjMVmm0gpJ5yUyOuXMOVA)
+- [Best Tutorials](https://www.youtube.com/user/guddumishra59)
+- [Custom Roms](https://www.youtube.com/c/TechwithKaiosAS)
+- [Infotainment](https://www.youtube.com/channel/UCJkjMVmm0gpJ5yUyOuXMOVA)

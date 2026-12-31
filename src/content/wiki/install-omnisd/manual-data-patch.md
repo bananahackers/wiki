@@ -39,7 +39,7 @@ Using EDL.PY for your device (for example your-firehose-x0000b.mbn) you must kno
 python3 edl.py -loader your-firehose-x0000b.mbn -printgpt
 ```
 
-- Backup any partition *from the device with `-r [partname] [filename]` option. For instance (in our case we need to work on `userdata`):
+- Backup any partition from the device with `-r [partname] [filename]` option. For instance (in our case we need to work on `userdata`):
 
 ```shell
 python3 edl.py -loader your-firehose-x0000b.mbn -r recovery userdata.img
@@ -75,7 +75,7 @@ Jio Phone users can find ready-made userdata.img files on the Internet. This pro
 
 ## Proceedings
 
-1. Extract [omnijb-4data-patch.zip](https://groups.google.com/group/bananahackers/attach/21a2c79eb6524/omnijb-4data-patch.zip?part=0.1&authuser=0) and put the* `omnisd.831337.xyz` folder in `/data/local/webapps`.
+1. Extract [omnijb-4data-patch.zip](https://groups.google.com/group/bananahackers/attach/21a2c79eb6524/omnijb-4data-patch.zip?part=0.1&authuser=0) and put the `omnisd.831337.xyz` folder in `/data/local/webapps`.
 
 2. Edit the `webapps.json` file and add the content of the `decl.patch` file, checking that the format is valid, for example using https://jsonlint.com 
 

@@ -52,7 +52,7 @@ wikijs:
 >callrecording.mode = <kbd>on</kbd> or <kbd>auto</kbd> *(manual or automatic recording)*
 callrecording.notification.enabled = <kbd>false</kbd> *(popup message with start/stop status)*
 callrecording.vibration.enabled = <kbd>true</kbd> *(discreetly vibrate when starting recording)*
-callrecording.file.format = `wav`> *(other file formats: `3gpp`, `ogg`, `opus`)*
+callrecording.file.format = `wav` *(other file formats: `3gpp`, `ogg`, `opus`)*
 
 Now, if your KaiOS phone has a Camera button, recording will be toggled with it. If there's no Camera button, recording can be toggled by pressing Left arrow, a "REC" icon will appear.
 The resulting files will be stored in the "callrecording" directory of your main storage (internal or sdcard).

@@ -13,10 +13,6 @@ wikijs:
   path: devices/spreadtrum-based
 ---
 
----
-title: SPREADTRUM-BASED
----
-
 ### Spreadtrum Based KaiOS Phones
 
 Normally, Spreadtrum-based KaiOS devices are much more reliable in terms of software development.
@@ -60,7 +56,7 @@ Find out more about Jio Phone on the dedicated page:
 
 ##### other debug-enabled Spreadtrum phones
 
-Normally, on Spreadtrum-based KaiOS phones just dial the debug code * # * # 33284# * # * and a bug icon should appear in the task bar above, and also add the code * # * #0574# * # * to enable USB debugging from a menu, this allows you to use ADB and DevTools.
+Normally, on Spreadtrum-based KaiOS phones just dial the debug code `*#*#33284#*#*` and a bug icon should appear in the task bar above, and also add the code `*#*#0574#*#*` to enable USB debugging from a menu, this allows you to use ADB and DevTools.
 
 All devices where this rule has been verified work perfectly, and most likely every device with this chipset should work equally and without problems. Unlike many Qualcomm-based models, they are much more reliable in terms of software development. The list is really long in comparison:
 

@@ -277,101 +277,81 @@ Learn more on the official website of the project,
 
 ## Fastboot commands: functions and examples
 
-[\
-]{.small} [ (
-[source](https://www.gizmoadvices.com/fastboot-adb-commands/)
-) ]{.small}
+([source](https://www.gizmoadvices.com/fastboot-adb-commands/))
 
 Global options
 
-[*-w Erase userdata and cache (and format if supported by partition
-type).]{.small} [*-u Do not erase partition before
-formatting.]{.small} [*-s Specify a device. For USB, provide either a
-serial number or path to device port. For ethernet, provide an address
-in the form :\[:port\] where is either tcp or udp.]{.small} [*-c
-Override kernel commandline.]{.small} [*-i Specify a custom USB vendor
-id.]{.small} [*-b, \--base Specify a custom kernel base address
-(default: 0x10000000).]{.small} [*\--kernel-offset Specify a custom
-kernel offset (default: 0x00008000).]{.small} [*\--ramdisk-offset
-Specify a custom ramdisk offset (default: 0x01000000).]{.small}
-[*\--tags-offset Specify a custom tags offset (default:
-0x00000100).]{.small} [*-n, \--page-size Specify the nand page size
-(default: 2048).]{.small} [*-S \[K\|M\|G\] Automatically sparse files
-greater than 'size'. 0 to disable.]{.small} [*\--slot Specify slot
-name to be used if the device supports slots. All operations on
-partitions that support slots will be done on the slot specified:
-'all' can be given to refer to all slots, 'other' can be given to
-refer to a non-current slot. If this flag is not used, slotted
-partitions will default to the current active slot.]{.small} [*-a,
-\--set-active\[=\] Sets the active slot. If no slot is provided, this
-will default to the value given by \--slot. If slots are not supported,
-this does nothing. This will run after all non-reboot
-commands.]{.small} [*\--skip-secondary Will not flash secondary slots
-when performing a flashall or update. This will preserve data on other
-slots.]{.small} [*\--skip-reboot Will not reboot the device when
-performing commands that normally trigger a reboot.]{.small}
-[*\--disable-verity Set the disable-verity flag in the the vbmeta image
-being flashed.]{.small} [*\--disable-verification Set the
-disable-verification flag in the vbmeta image being flashed.]{.small}
-[*\--wipe-and-use-fbe On devices which support it, erase userdata and
-cache, and enable file-based encryption.]{.small} [*\--unbuffered Do
-not buffer input or output.]{.small} [*\--version Display
-version.]{.small} [*-h, \--help show this message.]{.small}
+- `-w` Erase userdata and cache (and format if supported by partition type).
+- `-u` Do not erase partition before formatting.
+- `-s` Specify a device. For USB, provide either a serial number or path to device port. For ethernet, provide an address in the form :\[:port\] where is either tcp or udp.
+- `-c` Override kernel commandline.
+- `-i` Specify a custom USB vendor id.
+- `-b, --base` Specify a custom kernel base address (default: 0x10000000).
+- `--kernel-offset` Specify a custom kernel offset (default: 0x00008000).
+- `--ramdisk-offset` Specify a custom ramdisk offset (default: 0x01000000).
+- `--tags-offset` Specify a custom tags offset (default: 0x00000100).
+- `-n, --page-size` Specify the nand page size (default: 2048).
+- `-S [K|M|G]` Automatically sparse files greater than 'size'. 0 to disable.
+- `--slot` Specify slot name to be used if the device supports slots. All operations on partitions that support slots will be done on the slot specified: 'all' can be given to refer to all slots, 'other' can be given to refer to a non-current slot. If this flag is not used, slotted partitions will default to the current active slot.
+- `-a, --set-active[=]` Sets the active slot. If no slot is provided, this will default to the value given by --slot. If slots are not supported, this does nothing. This will run after all non-reboot commands.
+- `--skip-secondary` Will not flash secondary slots when performing a flashall or update. This will preserve data on other slots.
+- `--skip-reboot` Will not reboot the device when performing commands that normally trigger a reboot.
+- `--disable-verity` Set the disable-verity flag in the the vbmeta image being flashed.
+- `--disable-verification` Set the disable-verification flag in the vbmeta image being flashed.
+- `--wipe-and-use-fbe` On devices which support it, erase userdata and cache, and enable file-based encryption.
+- `--unbuffered` Do not buffer input or output.
+- `--version` Display version.
+- `-h, --help` show this message.
 
 - fastboot devices
 
-[*This command is similar to*
-[*adb](https://www.gizmoadvices.com/fastboot-adb-commands/#adb_devices)
-devices it prints a list of all attached devices in fastboot mode. In
-response, it returns the serial number of the device.]{.small} [
-Syntax: *fastboot devices* ]{.small}
+  This command is similar to [adb](https://www.gizmoadvices.com/fastboot-adb-commands/#adb_devices) devices it prints a list of all attached devices in fastboot mode. In response, it returns the serial number of the device.
+  Syntax: `fastboot devices`
 
 - fastboot reboot
 
-[*Reboots the device to normal or standard mode. Used to exit the
-fastboot mode or boot loader mode.]{.small} [ Syntax: *fastboot
-reboot* ]{.small}
+  Reboots the device to normal or standard mode. Used to exit the fastboot mode or boot loader mode.
+  Syntax: `fastboot reboot`
 
 - fastboot reboot recovery
 
-[*This commands boots the device into Recovery Mode.]{.small} [
-Syntax: *fastboot reboot recovery* ]{.small}
+  This commands boots the device into Recovery Mode.
+  Syntax: `fastboot reboot recovery`
 
 - fastboot oem unlock
 
-[*Unlocks bootloader on the device.]{.small} [ Syntax: *fastboot
-oem unlock* ]{.small}
+  Unlocks bootloader on the device.
+  Syntax: `fastboot oem unlock`
 
 - fastboot oem lock
 
-[*Used to relock the bootloader on the device.]{.small} [ Syntax:
-*fastboot oem lock* ]{.small}
+  Used to relock the bootloader on the device.
+  Syntax: `fastboot oem lock`
 
 - fastboot oem device-info
 
-[*Prints bootloader lock/unlock status.]{.small} [ Syntax:
-*fastboot oem device-info* ]{.small}
+  Prints bootloader lock/unlock status.
+  Syntax: `fastboot oem device-info`
 
 - fastboot flash recovery
 
-[*Flashes recovery image to the device.]{.small} [ Syntax:
-*fastboot flash recovery* ]{.small} [ Example: *fastboot flash
-recovery twrp.img* ]{.small}
+  Flashes recovery image to the device.
+  Syntax: `fastboot flash recovery`
+  Example: `fastboot flash recovery twrp.img`
 
 - fastboot boot
 
-[*Used to boot the image file without installing or flashing on the
-device. Can be used to boot recovery image without flashing on the
-device.]{.small} [ Syntax: *fastboot boot* ]{.small} [
-Example: *fastboot boot recovery.img* ]{.small}
+  Used to boot the image file without installing or flashing on the device. Can be used to boot recovery image without flashing on the device.
+  Syntax: `fastboot boot`
+  Example: `fastboot boot recovery.img`
 
 - fastboot flash
 
-[*Flashes flashable zip file from fastboot or bootloader mode.]{.small}
-[ Syntax: *fastboot flash* ]{.small} [ Example: *fastboot
-flash update.zip* ]{.small}
+  Flashes flashable zip file from fastboot or bootloader mode.
+  Syntax: `fastboot flash`
+  Example: `fastboot flash update.zip`
 
 - fastboot getvar cid
 
-[*Displays CID (Carrier ID) of the device.]{.small} [ Syntax:
-*fastboot getvar cid* ]{.small}
+  Displays CID (Carrier ID) of the device.
+  Syntax: `fastboot getvar cid`

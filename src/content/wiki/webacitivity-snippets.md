@@ -15,7 +15,8 @@ wikijs:
 ---
 
 # share
-```JS  try {
+```JS
+try {
       let activity = new WebActivity("share", { type: "url", url: a });
       activity.start().then(
         (rv) => {
@@ -26,4 +27,5 @@ wikijs:
           console.log(err);
         }
       );
-    } catch (e) {}```
+    } catch (e) {}
+```

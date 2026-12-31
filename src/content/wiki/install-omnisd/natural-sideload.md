@@ -12,9 +12,6 @@ wikijs:
   path: install-omnisd/natural-sideload
 ---
 
----
-title: Natural Sideload
----
 ## Install apps normally using ADB and DevTools
 ### Requirements for the installation of any appliaction on KaiOS
 1. [Debug mode](/development/debug-mode), your [device](/devices)

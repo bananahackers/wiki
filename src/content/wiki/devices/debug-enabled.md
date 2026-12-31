@@ -12,7 +12,7 @@ wikijs:
   path: devices/debug-enabled
 ---
 
-Debug-enabled devices are the easiest to use for developing applications and studying KaiOS system behavior. The use of codes (`*#*#33284#*#*<` and `*#*#0574#*#*`) is a feature that belongs mainly to those models powered by two chipsets, Qualcomm and Spreadtrum. Of the former, only the various Nokia released by HMD have the ability to debug, while the latter are almost all suitable for this function.
+Debug-enabled devices are the easiest to use for developing applications and studying KaiOS system behavior. The use of codes (`*#*#33284#*#*` and `*#*#0574#*#*`) is a feature that belongs mainly to those models powered by two chipsets, Qualcomm and Spreadtrum. Of the former, only the various Nokia released by HMD have the ability to debug, while the latter are almost all suitable for this function.
 
 **This page will list only the good debugging-enabled KaiOS phones based on Qualcomm and Spreadtrum**, as required by the open source nature of the operating system. I thank the respective owners of the following devices for the feedback provided and all their researches.
 
@@ -31,7 +31,7 @@ On these Devices you can run any jailbreak guide: [All Jailbreak Methods](/guide
 
 ## Qualcomm-based KaiOS Devices
 
-On Qualcomm-based KaiOS phones just dial the debug code <kbd>* # * #33284# * # *</kbd> and a bug icon should appear in the task bar above, which allows you to use ADB and DevTools. (For example:Nokia 2720 Flip, Nokia 800 Tough, Nokia 8110 4G, etc.)
+On Qualcomm-based KaiOS phones just dial the debug code <kbd>\*#\*#33284#\*#\*</kbd> and a bug icon should appear in the task bar above, which allows you to use ADB and DevTools. (For example:Nokia 2720 Flip, Nokia 800 Tough, Nokia 8110 4G, etc.)
 
 As we have already mentioned above, of these devices, only the various Nokia manufactured by HMD follow this rule. Indeed, all Qualcomm-based devices sold exclusively in the US (Alcatel OT-4044x, Alcatel A405DL, the new Alcatel 4052x and Doro 7050) or Europe (CAT B35, Doro 7060, Maxcom MK241) by default do not have debug mode, and such models will not be listed here, but in the category of the locked devices.
 

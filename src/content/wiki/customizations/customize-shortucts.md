@@ -144,7 +144,7 @@ should find something like this:
    }
    ```
 
-   You have to edit this, for example (as suggested from our friend*
+   You have to edit this, for example (as suggested from our friend
    [Mathero11 on Youtube](https://www.youtube.com/channel/UCqaDC73aEkfR02v3hbYvMBQ)), to replace Bluetooth with GPS and Airplane mode with
    Vibration on Nokia 8110:
 
@@ -216,7 +216,7 @@ should find something like this:
    line `{"$i":"airplane-mode","$v":`
 
    Now take a note at the begin of the bracket `{` to the end of the bracket `}` including the comma, in my case this is:
-   `{\$i:airplane-mode,\$v:Vliegtuigmodus},` then create two new options (change `"Trillen"` to your language for `"vibrate"`, in Dutch), then:
+   `{"$i":"airplane-mode","$v":"Vliegtuigmodus"},` then create two new options (change `"Trillen"` to your language for `"vibrate"`, in Dutch), then:
 
    ```javascript
    {"$i":"vibrate","$v":"Trillen"},

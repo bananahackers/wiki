@@ -68,11 +68,11 @@ General flow is as follows:
 
 3. With the help of selected master extension startUniversalCommand method, a concatenated command is run to:
 
- - stop adbd service
- - move the unzip binary from `/data/local/tmp/unzip` to `/sbin/unzip` and adjust its permissions (since `/sbin` structure is volatile till next reboot);
- - run the unzip command against the local application package to extract adbd binary to `/sbin`;
- - adjust the new /sbin/adbd permissions and start the adbd service again;
- - remove leftover folder from primary storage if it's empty.
+    - stop adbd service
+    - move the unzip binary from `/data/local/tmp/unzip` to `/sbin/unzip` and adjust its permissions (since `/sbin` structure is volatile till next reboot);
+    - run the unzip command against the local application package to extract adbd binary to `/sbin`;
+    - adjust the new /sbin/adbd permissions and start the adbd service again;
+    - remove leftover folder from primary storage if it's empty.
 
 #### How resource loader method works
 

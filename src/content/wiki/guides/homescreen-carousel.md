@@ -46,12 +46,12 @@ Open the `webapps.json` and find your 5 apps. Note down the 'Manifest URL'. In t
 As a whole, my configurations' manifests are:
 
 | app      | manifest |
-|----------|----------|---|---|---|
-| sms      |app://sms.gaiamobile.org/manifest.webapp|
-| email    |app://email.gaiamobile.org/manifest.webapp|
-| whatsapp |https://api.kaiostech.com/apps/manifest/ahLsl7Qj6mqlNCaEdKXv|
-| calendar |app://calendar.gaiamobile.org/manifest.webapp|
-| clock    |app://clock.gaiamobile.org/manifest.webapp|
+|----------|----------|
+| sms      | `app://sms.gaiamobile.org/manifest.webapp` |
+| email    | `app://email.gaiamobile.org/manifest.webapp` |
+| whatsapp | `https://api.kaiostech.com/apps/manifest/ahLsl7Qj6mqlNCaEdKXv` |
+| calendar | `app://calendar.gaiamobile.org/manifest.webapp` |
+| clock    | `app://clock.gaiamobile.org/manifest.webapp` |
 
 Now, you need to find where the original apps are referenced in the homescreen app. You pulled it from the phone earlier, and it should be a folder that looks like this:
 

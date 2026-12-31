@@ -35,8 +35,9 @@ This is why it's so important to keep a copy of your clean partitions, and since
 For example, if the damaged partition is `/aboot` and we replace it, there may be a difference on the checksum when we try to update again, because in the meantime the `/aboot`bak will replace again `/aboot` with its own regenerated copy, just as it does `/system` with `/recovery`.
 > 
 > NOTE: using these commands we must be careful to distinguish the directory structure in a KaiOS system installed on one chipset compared to another chipset:
- >• **Qualcomm and Mediatek** are quite similar, their structure should be always `/dev/block/bootdevice/by-name`
- >• **Spreadtrum-based** models have are structured like this, `/dev/block/platform/soc/by-name`.
+>
+> - **Qualcomm and Mediatek** are quite similar, their structure should be always `/dev/block/bootdevice/by-name`
+> - **Spreadtrum-based** models have are structured like this, `/dev/block/platform/soc/by-name`.
 {.is-info}
 
 Our clean dumps, combined with the tools that massively restore the partitions, are enhanced by our ability to read the logs, which are stored in the cache.
@@ -44,38 +45,38 @@ Our clean dumps, combined with the tools that massively restore the partitions, 
 ## How to read logs that are stored in the cache
 You can read the logs in three ways:
 
-1.) From adb shell, as root, we can read the logs list with the following command:
-```shell
-ls /cache/recovery
-```
-Usually the errors are listed in the last_log file, you can read it in this way:
-```shell
-more /cache/recovery/last_log
-```
-2.) From Recovery Mode select "`view recovery logs`";
+1. From adb shell, as root, we can read the logs list with the following command:
+   ```shell
+   ls /cache/recovery
+   ```
+   Usually the errors are listed in the last_log file, you can read it in this way:
+   ```shell
+   more /cache/recovery/last_log
+   ```
+2. From Recovery Mode select "`view recovery logs`";
 
-3.) Copy the cache partition with this command, as root:
+3. Copy the cache partition with this command, as root:
 
-- On Qualcomm-based phones
-```shell
-dd if=/dev/block/bootdevice/by-name/cache of=/sdcard/cache.img bs=2048
-```
-- On Spreadtrum-based phones
-```shell
-dd if=/dev/block/platform/soc/by-name/cache of=/sdcard/cache.img bs=2048
-```
+   - On Qualcomm-based phones
+     ```shell
+     dd if=/dev/block/bootdevice/by-name/cache of=/sdcard/cache.img bs=2048
+     ```
+   - On Spreadtrum-based phones
+     ```shell
+     dd if=/dev/block/platform/soc/by-name/cache of=/sdcard/cache.img bs=2048
+     ```
 
 ## How to replace the Recovery
 
 The use of a Custom Recovery is important to speed up the backup and restore operations, wherever and whenever you want, so before you read about our tools you must know:
 
-1.) how to get a copy of the recovery;
+1. how to get a copy of the recovery;
 
-2.) how to made a custom recovery for your device (because they can be different);
+2. how to made a custom recovery for your device (because they can be different);
 
-3.) how to replace it temporarily;
+3. how to replace it temporarily;
 
-4.) above all you need to know why it is necessary to replace it only temporarily!
+4. above all you need to know why it is necessary to replace it only temporarily!
 
 > NOTE: the use of a Recovery with ADB root is recommended!
 {.is-info}

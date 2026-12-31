@@ -44,4 +44,5 @@ wikijs:
         // notification.close();
       };
     });
-  };```
+  };
+```

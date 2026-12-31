@@ -45,7 +45,7 @@ Some APIs require certain permissions, these must be declared in the manifest.js
   "alarms": {
     "description": "Required to schedule notifications"
   }
-}`
+}
 ```
 
 ## External links

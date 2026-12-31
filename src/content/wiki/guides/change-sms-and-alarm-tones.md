@@ -74,9 +74,9 @@ Ta-da! All done!
 > This hack is safe meaning no changes are made to `/system` partition and changes are reverted back after factory reset or after an OTA update
 {.is-success}
 
-The application that takes care of the clock alarm is located in*
-*/system/b2g/webapps/clock.gaiamobile.org, you can safely extract
-it from the system ROM using the command:*
+The application that takes care of the clock alarm is located in
+`/system/b2g/webapps/clock.gaiamobile.org`, you can safely extract
+it from the system ROM using the command:
 
 ```shell
 adb pull /system/b2g/webapps/clock.gaiamobile.org

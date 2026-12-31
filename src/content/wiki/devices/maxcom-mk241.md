@@ -13,10 +13,10 @@ wikijs:
   path: devices/Maxcom-MK241
 ---
 
-> MaxCom provides classic phones for the home and office. For their latest classics series, they chose KaiOS to revamp their devices. They support 4G and wi-fi, as well as the KaiStore and all the apps that come with it. The MK241 will be a midrange model, while the MK281 will come with a better camera and bigger screen. --`KaiosTech.com`(https://www.kaiostech.com/explore/devices/)
+> MaxCom provides classic phones for the home and office. For their latest classics series, they chose KaiOS to revamp their devices. They support 4G and wi-fi, as well as the KaiStore and all the apps that come with it. The MK241 will be a midrange model, while the MK281 will come with a better camera and bigger screen. --[KaiosTech.com](https://www.kaiostech.com/explore/devices/)
 
 <figure>
-	<img src="/maxcom_mk241.png" {:height="441px" width="400px"}>
+	<img src="/maxcom_mk241.png" width="400" height="441">
 </figure>
 
 
