@@ -287,6 +287,26 @@ if (box && nav) {
     });
   });
   box.addEventListener('input', show);
+  // Arrow keys: Down from the box to the first result, Up/Down between results, Up from the first
+  // (or Escape) back to the box. Enter opens a result as any link does.
+  const results = () => (list.hidden ? [] : [...list.querySelectorAll('a')]);
+  box.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowDown' || e.altKey || e.ctrlKey || e.metaKey) return;
+    const first = results()[0];
+    if (!first) return;
+    e.preventDefault();
+    first.focus();
+  });
+  list.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const links = results(), i = links.indexOf(document.activeElement);
+    if (i < 0) return;
+    if (e.key === 'ArrowDown') links[Math.min(i + 1, links.length - 1)].focus();
+    else if (e.key === 'ArrowUp') (i === 0 ? box : links[i - 1]).focus();
+    else if (e.key === 'Escape') box.focus();
+    else return;
+    e.preventDefault();
+  });
   onChange(sideWide, show); // below 940 px the tree comes back
 }
 
