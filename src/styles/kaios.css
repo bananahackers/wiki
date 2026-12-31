@@ -93,3 +93,7 @@
 .k-cap p { margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .k-cap-title { font-size: 15px; font-weight: 700; line-height: 1.3; color: var(--heading); }
 .k-cap-sub { font-size: 13px; line-height: 1.35; color: var(--muted); }
+
+/* ---------- image viewer (app-ui.js; the picture's styles are in wiki.css with .viewer-box) ---------- */
+.k-view { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background: #111; }
+.k-view .k-empty { color: #bbb; }

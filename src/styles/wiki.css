@@ -443,3 +443,26 @@ ul.contains-task-list { list-style: none; padding-left: .5em; }
 .nav-install li { margin: 0; }
 .nav-install a { display: block; padding: .5rem .6rem .5rem 1.85rem; border-radius: 5px; font-weight: 700; text-decoration: none; line-height: 1.35; }
 .nav-install a:hover { background: var(--bg-hover); }
+
+/* ---------- image viewer (src/scripts/viewer.mjs; pictures from scripts/images.mjs) ---------- */
+.viewer { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; flex-direction: column; background: #111; color: #eee; }
+.viewer-box { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; cursor: zoom-in; touch-action: none; }
+.viewer.is-zoomed .viewer-box { cursor: grab; }
+.viewer-box:focus { outline: 0; }
+.viewer.is-dragging .viewer-box { cursor: grabbing; }
+.viewer-box img, .k-view img { position: absolute; top: 0; left: 0; max-width: none; border-radius: 0; -webkit-transform-origin: 0 0; transform-origin: 0 0; -webkit-user-select: none; user-select: none; }
+.viewer-note { margin: 0; padding: 1rem; color: #bbb; }
+.viewer-bar { flex: 0 0 auto; display: flex; align-items: center; padding: .4rem .6rem; background: #000; }
+.viewer-caption { flex: 1 1 auto; min-width: 0; margin: 0 .6rem 0 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: .875rem; color: #bbb; }
+.viewer-bar button, .viewer-bar a {
+  flex: 0 0 auto; min-width: 2.4rem; margin-left: .35rem; padding: .3rem .65rem; border: 1px solid #555; border-radius: 5px;
+  background: #222; color: #eee; font: inherit; font-size: .9375rem; line-height: 1.4; text-align: center; text-decoration: none; cursor: pointer;
+}
+.viewer-bar button:hover, .viewer-bar a:hover { background: #333; }
+.viewer-bar button:disabled { opacity: .4; cursor: default; }
+.viewer-bar button:focus, .viewer-bar a:focus { outline: 2px solid var(--here); outline-offset: 0; background: #222; color: #eee; }
+.viewer-bar .viewer-close { font-size: 1.25rem; line-height: 1.1; }
+/* The link stays inline, so the picture keeps its own size, float and centring. */
+.img-view { cursor: zoom-in; }
+.img-view:focus { outline: 0; background: none; }
+.img-view:focus > img { outline: 3px solid var(--here); outline-offset: 1px; }

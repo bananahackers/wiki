@@ -40,8 +40,14 @@ DOM order is reading and D-pad order; nothing is reordered with CSS.
   drawn in the browser from `/graph.json` by the module script `src/scripts/wide.mjs`, with
   `src/lib/graph-draw.mjs`. Gecko 48 never loads module scripts, so the pages carry no SVG and work
   without it. The build lays out the map once and writes the positions to `/graph.json` (`xy`);
-  `graph-draw.mjs` is plain ES5, because the KaiOS app draws the graphs with it too. The same script adds search in
-  the side column, link previews and the contents marker on wide screens.
+  `graph-draw.mjs` is plain ES5, because the KaiOS app draws the graphs with it too. The same
+  script adds search in the side column, link previews and the contents marker on wide screens.
+- **Images**: after `astro build`, `scripts/images.mjs` makes copies 480, 960 and 1600 px wide in
+  `/_img/` (WebP as JPEG or PNG, which Gecko 48 can show) and gives each picture in the text
+  `srcset`, `sizes` and its own width and height, so a phone loads the small copy. Pictures bigger
+  than 480 px are linked to the original (`a.img-view`): a viewer with zoom and moving opens
+  (`src/scripts/viewer.mjs`, a module script; pan and zoom in `src/lib/image-view.mjs`, ES5), and
+  without it the link opens the file. Copies are cached in `node_modules/.cache/bh-images`.
 
 ## KaiOS app mode
 
@@ -73,6 +79,8 @@ Source: https://developer.kaiostech.com/docs/design-guide/hosted-app/
   D-pad goes to the nearest page in that direction and the view follows, the left softkey switches
   to the whole map and back. In app mode `wide.mjs` leaves the graphs alone, so desktop testing
   shows what the phone does.
+- **Pictures**: Centre ("VIEW") on a picture opens the viewer with the 1600 px copy, not the
+  original: Centre zooms in, the left softkey out, the D-pad moves, Back closes.
 - **Phone test** (`/app-test/`, not linked): a key log and checks for what the documentation leaves
   open. Install `/app-test.webapp` (`launch_path`) and `/app-test-start.webapp` (`start_url`) and
   note which starts; then check both softkeys (pressed, held, `keyup`), the right softkey while
@@ -87,7 +95,6 @@ Source: https://developer.kaiostech.com/docs/design-guide/hosted-app/
   `development/your-first-app` may need correcting (`start_url` vs `launch_path`). Both are wiki text:
   the maintainer decides.
 - `public/app-112.png` is the 64 px logo scaled up; needs a sharp original.
-- Images aren't resized at build; on the heaviest page they take about 200 MB once decoded.
 - Content questions the tree shows (maintainer's call): unclear titles (`backup/dump-all-partitions`
   is "backup"; `list-files`, `keys`, `toaster`, …), typos ("webAcitivity-snippets", twice;
   "Javscript"), empty published pages (`devices/cat-b35`, `install-omnisd/enable-adb-devtools`,

@@ -89,6 +89,15 @@
     // In a desktop browser the labels can be clicked. Keeping mousedown from taking the focus
     // leaves the current link or the search box as it was, the same as a key press.
     bar.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    // A click on a picture (on a computer) opens the same viewer as Centre.
+    document.addEventListener('click', function (e) {
+      var a = e.target;
+      while (a && a.tagName !== 'A') a = a.parentNode;
+      if (!a || !isPicture(a) || panel) return;
+      e.preventDefault();
+      a.focus();
+      openViewer(a);
+    });
     bar.addEventListener('click', function (e) {
       var t = e.target, key = t === lsk ? 'SoftLeft' : t === csk ? 'Enter' : t === rsk ? 'SoftRight' : null;
       if (key && t.textContent) press(key);
@@ -102,6 +111,7 @@
       else if (key === 'Enter') {
         var a = currentStop();
         if (a && a === mapLink) { openMap(); return true; }
+        if (a && isPicture(a)) { openViewer(a); return true; }
         if (a) { rememberStop(a); follow(a.href, isExternal(a)); }
         else if (tocLinks.length) { openMenu('contents'); return true; }
         else return true;
@@ -113,7 +123,8 @@
       return true;
     }
     function readingKeys() {
-      keys('Search', currentStop() ? 'OPEN' : tocLinks.length ? 'CONTENTS' : '', 'Menu');
+      var a = currentStop();
+      keys('Search', a ? (isPicture(a) ? 'VIEW' : 'OPEN') : tocLinks.length ? 'CONTENTS' : '', 'Menu');
     }
     // Back to a page selects the link that was followed from it again.
     function rememberStop(a) {
@@ -647,6 +658,53 @@
         else if (k === 'SoftLeft') { z = z === 1 ? CLOSE : 1; view(); }
         else return false;
         mapKeys();
+        return true;
+      }
+    }
+
+    // ---------- image viewer ----------
+    // The pictures the build linked to their full size (scripts/images.mjs). The viewer loads the
+    // largest copy of at most 1600 px rather than the original, which could be a 4000 px photo.
+    function isPicture(a) { return (' ' + a.className + ' ').indexOf(' img-view ') >= 0; }
+    function openViewer(a) {
+      var pic = a.querySelector('img'), src = a.href, best = 0;
+      ((pic && pic.getAttribute('srcset')) || '').split(',').forEach(function (c) {
+        var m = c.replace(/^\s+|\s+$/g, '').match(/^(\S+)\s+(\d+)w$/);
+        if (m && +m[2] > best && +m[2] <= 1600) { best = +m[2]; src = m[1]; }
+      });
+      var node = el('div', 'k-panel'), box = el('div', 'k-view'), note = el('p', 'k-empty', 'Loading…'), img = el('img');
+      node.setAttribute('role', 'dialog');
+      node.setAttribute('aria-label', 'Picture');
+      img.alt = (pic && pic.alt) || '';
+      box.appendChild(note);
+      box.appendChild(img);
+      node.appendChild(box);
+      var p = { node: node, key: key }, view = null;
+      showPanel(p);
+      viewKeys();
+      img.onload = function () {
+        if (panel !== p) return;
+        box.removeChild(note);
+        view = imageView(box, img);
+        viewKeys();
+      };
+      img.onerror = function () { note.textContent = 'The picture couldn’t load. Check your connection.'; };
+      img.src = src;
+      function viewKeys() {
+        keys(view && view.canZoomOut() ? 'Zoom out' : '', view && view.canZoomIn() ? 'ZOOM IN' : '', 'Close');
+      }
+      function key(k) {
+        if (k === 'SoftRight' || k === 'Backspace') { closePanel(); return true; }
+        if (!view) return true;
+        var step = Math.round(box.clientHeight / 3);
+        if (k === 'Enter') view.zoom(2);
+        else if (k === 'SoftLeft') view.zoom(0.5);
+        else if (k === 'ArrowUp') view.pan(0, step);
+        else if (k === 'ArrowDown') view.pan(0, -step);
+        else if (k === 'ArrowLeft') view.pan(step, 0);
+        else if (k === 'ArrowRight') view.pan(-step, 0);
+        else return false;
+        viewKeys();
         return true;
       }
     }

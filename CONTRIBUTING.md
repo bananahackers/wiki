@@ -116,7 +116,8 @@ dropped.
 ### Links and images
 
 - Link to other pages with absolute paths such as `[OmniSD](/guides/omnisd)`.
-- Put images in `public/` and link them from the root, e.g. `![](/devices/phone.png)`.
+- Put images in `public/` and link them from the root, e.g. `![](/devices/phone.png)`. Upload them
+  at full size: the build makes smaller copies for phones and links the picture to the original.
 - The build fails on broken internal links, so a typo can't go live: the PR check tells you which
   link is wrong.
 

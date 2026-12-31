@@ -5,7 +5,7 @@
   "packageManager": "pnpm@12.9.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/images.mjs",
     "preview": "astro preview",
     "test": "node --test 'src/**/*.test.mjs'",
     "check:links": "node scripts/check-links.mjs",
@@ -25,6 +25,7 @@
     "remark-gfm": "^4.0.1",
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
+    "sharp": "^0.35.6",
     "shiki": "4.6.1",
     "unified": "^11.0.5"
   }
