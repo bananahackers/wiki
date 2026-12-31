@@ -1,17 +1,17 @@
 ---
 // /app-test/: the phone test for KaiOS app mode (stage A). Not linked from the wiki and not indexed.
-// Install it on a KaiOS 2.5 phone (WebIDE "Open Hosted App" with /app-test.webapp, or the
-// install buttons below from the phone's browser), then try every key and button and write down
+// Install it on a KaiOS 2.5 phone (WebIDE "Open Hosted App" with /app-test.webapp; websites can't
+// install apps on KaiOS), then try every key and button and write down
 // what the log says. Plain ES5; Up/Down move between the controls, because an app without a
 // cursor has no focus navigation of its own.
 import { withBase } from '../lib/url.mjs';
 
 const base = import.meta.env.BASE_URL;
-const manifests = [
-  ['Install test (launch_path)', '/app-test.webapp'],
-  ['Install test (start_url)', '/app-test-start.webapp'],
-  ['Install the wiki app', '/manifest.webapp'],
-].map(([label, path]) => [label, withBase(base, path)]); // made absolute in the page, from where it is served
+// The packaged apps (src/lib/app-package.mjs): download on the phone, install with OmniSD (or WebIDE).
+const downloads = [
+  ['Download the app (frame)', withBase(base, '/app/bananahackers-wiki.zip')],
+  ['Download the app (open)', withBase(base, '/app/bananahackers-wiki-open.zip')],
+];
 const script = `(function(){
 var log=document.getElementById('log'),info=document.getElementById('info'),stop=document.getElementById('stop'),lines=[];
 function say(t){lines.unshift(t);if(lines.length>14)lines.length=14;log.textContent=lines.join('\\n')}
@@ -41,9 +41,6 @@ window.addEventListener('blur',function(){say('window blur')});
 window.addEventListener('focus',function(){say('window focus')});
 document.getElementById('open').onclick=function(){say('window.open');var w=window.open('https://bananahackers.net/');say('window.open returned '+(w?'a window':'null'))};
 document.getElementById('nav').onclick=function(){location.href=${JSON.stringify(withBase(base, '/app-test/?second=1'))}};
-Array.prototype.forEach.call(document.querySelectorAll('[data-manifest]'),function(b){b.onclick=function(){
- if(!navigator.mozApps||!navigator.mozApps.install){say('no navigator.mozApps.install');return}
- try{var u=location.protocol+'//'+location.host+b.getAttribute('data-manifest');say('install '+u);var r=navigator.mozApps.install(u);r.onsuccess=function(){say('install ok')};r.onerror=function(){say('install error: '+(this.error&&this.error.name))}}catch(e){say('install threw '+e.name+': '+e.message)}}});
 var c=document.getElementById('canvas'),x=c.getContext&&c.getContext('2d');
 document.getElementById('draw').onclick=function(){if(!x){say('no canvas');return}var t=Date.now(),i,k;for(k=0;k<20;k++){x.clearRect(0,0,c.width,c.height);for(i=0;i<300;i++){x.beginPath();x.moveTo((i*37)%c.width,(i*53)%c.height);x.lineTo((i*71)%c.width,(i*29)%c.height);x.stroke()}}say('canvas: 20 frames of 300 lines in '+(Date.now()-t)+' ms')};
 controls()[0].focus();
@@ -75,7 +72,7 @@ controls()[0].focus();
     <button class="t" id="open" type="button">window.open bananahackers.net (Back returns?)</button>
     <button class="t" id="nav" type="button">Go to a second page (sessionStorage kept?)</button>
     <button class="t" id="draw" type="button">Canvas speed</button>
-    {manifests.map(([label, url]) => <button class="t" type="button" data-manifest={url}>{label}</button>)}
+    {downloads.map(([label, url]) => <a class="t" href={url} download>{label}</a>)}
     <a class="t" href={withBase(base, '/?app=1')}>Open the wiki in app mode</a>
     <canvas id="canvas" width="228" height="60"></canvas>
     <div id="info"></div>

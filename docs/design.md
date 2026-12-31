@@ -48,11 +48,14 @@ hosted app (`/manifest.webapp`, no `cursor` entry), both belong to the page, so 
 softkey bar, D-pad reading, a menu (Wiki, Contents, Linked; About this wiki; Display) and search.
 Source: https://developer.kaiostech.com/docs/design-guide/hosted-app/
 
-- **Installing**: in a browser that has `navigator.mozApps.install` (the KaiOS browser), the site
-  shows an install banner ("Not now" hides it for good) and "Install as app" above the page tree,
-  unless the app is installed. For development: WebIDE, "Open Hosted App" with the manifest URL. The
-  manifest must be served as `application/x-web-app-manifest+json`; `astro preview` doesn't do that.
-- **Switching on**: the app starts at `/?app=1`, which sets a `sessionStorage` flag (`?app=0` clears
+- **Installing**: KaiOS 2.5 refuses to install apps from websites (`navigator.mozApps.install` gives
+  `INSTALL_FROM_DENIED` for any site but KaiOS's own, whatever the manifest says), so readers sideload a
+  small packaged app that opens the wiki in app mode: `/app/bananahackers-wiki.zip` (privileged, shows
+  the wiki in a `mozbrowser` frame and passes Back to it) or, under test, `/app/bananahackers-wiki-open.zip`
+  (plain, just opens the address). OmniSD, WebIDE and the BananaHackers Store take the zip
+  (`src/lib/app-package.mjs`). For development, WebIDE "Open Hosted App" with `/manifest.webapp` also
+  works; it must be served as `application/x-web-app-manifest+json`, which `astro preview` doesn't do.
+- **Switching on**: the app starts at `/?app=1` (`?app=frame` from the packaged app), which sets a `sessionStorage` flag (`?app=0` clears
   it; not `localStorage`, so a shared link can't trap a normal browser). With the flag, `/app.js`
   (`src/lib/app-ui.js`) loads in `<head>` and sets the `k-app` class; if it fails, the normal page
   stays. Styles: `src/styles/kaios.css`.

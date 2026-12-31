@@ -28,6 +28,9 @@
     html.style.fontSize = SIZES[size] || '';
     setClass('k-large', size === 'large');
   }
+  // "frame": inside the packaged app (src/lib/app-package.mjs), which handles Back.
+  var inFrame = false;
+  try { inFrame = sessionStorage.getItem('bh-app') === 'frame'; } catch (e) { /* no storage */ }
   setClass('k-app', true);
   applySize(stored('textsize', 'normal'));
 
@@ -96,6 +99,9 @@
       }
       else if (key === 'SoftLeft') { openSearch(); return true; }
       else if (key === 'SoftRight') { openMenu(); return true; }
+      // In the packaged app, Back asks the app to go back in the frame or close (window.close()
+      // only sends it a mozbrowserclose event).
+      else if (key === 'Backspace' && inFrame) { window.close(); return true; }
       else return false; // Back leaves the page as usual; at the start it leaves the app
       readingKeys();
       return true;
