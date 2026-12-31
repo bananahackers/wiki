@@ -6,7 +6,8 @@
 // It runs in <head>: it sets the k-app class at once (src/styles/kaios.css hides the site header
 // and shows the softkey bar), and builds the rest when the page is parsed. If that fails, the class
 // is removed again, so the normal page is left rather than a page the keys can't move in.
-// Lists are built from what each page already has: .tree, .nav-extra, .toc, .linked.
+// Lists are built from what each page already has: .tree, .nav-extra, .toc, .linked; the graphs
+// from /graph.json (src/lib/graph-draw.mjs, which /app.js includes).
 (function () {
   var html = document.documentElement;
   var BAR = 30; // height of the softkey bar
@@ -66,9 +67,11 @@
     }
 
     prepareText();
-    var panel = null; // the open menu or search, or null while reading
+    var panel = null; // the open menu, search or map, or null while reading
     var tocLinks = document.querySelectorAll('.toc a[href^="#"]');
+    var mapLink = mapPage();
     restoreStop();
+    if (mapLink && !currentStop()) mapLink.focus();
     document.body.appendChild(bar); // last, so a failure above leaves no bar on the normal page
     readingKeys();
 
@@ -98,6 +101,7 @@
       else if (key === 'ArrowLeft') previousHeading();
       else if (key === 'Enter') {
         var a = currentStop();
+        if (a && a === mapLink) { openMap(); return true; }
         if (a) { rememberStop(a); follow(a.href, isExternal(a)); }
         else if (tocLinks.length) { openMenu('contents'); return true; }
         else return true;
@@ -189,8 +193,8 @@
       };
     }
 
-    // ---------- menu: Wiki, Contents and Linked tabs ----------
-    var TABS = [['wiki', 'Wiki'], ['contents', 'Contents'], ['linked', 'Linked']];
+    // ---------- menu: Wiki, Contents, Linked and Graph tabs ----------
+    var TABS = [['wiki', 'Wiki'], ['contents', 'Contents'], ['linked', 'Linked'], ['graph', 'Graph']];
     var wiki = readWiki();
 
     function openMenu(tab) {
@@ -199,13 +203,16 @@
       node.setAttribute('aria-label', 'Menu');
       node.appendChild(tabs);
       node.appendChild(body);
-      var state = { wiki: { path: wiki.pathTo, at: -1 }, contents: { at: -1 }, linked: { at: 0 } };
+      var state = { wiki: { path: wiki.pathTo, at: -1 }, contents: { at: -1 }, linked: { at: 0 }, graph: { at: 0 } };
       var current = tab || 'wiki', list = null;
+      var spots = null; // Graph tab: the linked pages clockwise from the top, then the map row
       var p = { node: node, key: key };
       function show() {
         tabs.innerHTML = '';
         TABS.forEach(function (t) { tabs.appendChild(el('span', t[0] === current ? 'is-on' : '', t[1])); });
         body.innerHTML = '';
+        list = spots = null;
+        if (current === 'graph') { graphTab(); return; }
         var rows = [], empty = '', at = state[current].at;
         if (current === 'wiki') {
           var level = state.wiki.path.length ? state.wiki.path[state.wiki.path.length - 1] : null;
@@ -244,13 +251,58 @@
         if (n.setting) return { label: n.label, end: n.value(), setting: n, node: n };
         return { label: n.label, href: n.href, current: n.current, end: n.kids ? n.kids.length : undefined, more: !!n.kids, node: n, external: n.external };
       }
+      // The page and the pages one link away (the "Nearby pages" of wide screens). Up/Down go round
+      // the linked pages, then to the full map.
+      function graphTab() {
+        body.appendChild(el('p', 'k-empty', 'Loading…'));
+        menuKeys();
+        loadGraph(function (g) {
+          if (panel !== p || current !== 'graph') return;
+          body.innerHTML = '';
+          if (!g) { body.appendChild(el('p', 'k-empty', 'The graph couldn’t load. Check your connection.')); return; }
+          var box = el('div', 'k-graph'), row = el('a', 'k-row'), label = el('span', 'k-label', 'Full map');
+          row.href = withBase('/map/');
+          label.appendChild(el('span', 'k-sub', 'Every page and its links'));
+          row.appendChild(label);
+          body.appendChild(box);
+          body.appendChild(row);
+          var svg = g.here >= 0 ? localGraph(g.nodes, g.here, { w: box.clientWidth || 240, h: Math.max(120, box.clientHeight) }) : '';
+          spots = [];
+          if (svg) {
+            box.innerHTML = svg;
+            var c = box.querySelector('.here circle'), X = +c.getAttribute('cx'), Y = +c.getAttribute('cy');
+            each(box.querySelectorAll('a[data-n]'), function (a) {
+              var d = a.querySelector('circle'), dx = +d.getAttribute('cx') - X, dy = +d.getAttribute('cy') - Y;
+              spots.push({ node: a, url: g.nodes[+a.getAttribute('data-n')].url, turn: (Math.atan2(dx, -dy) + 2 * Math.PI) % (2 * Math.PI) });
+            });
+            spots.sort(function (a, b) { return a.turn - b.turn; });
+          } else box.appendChild(el('p', 'k-empty', 'No links to show for this page.'));
+          spots.push({ node: row, map: true });
+          graphSelect(Math.min(state.graph.at, spots.length - 1));
+        });
+      }
+      function graphSelect(i) {
+        var old = spots[state.graph.at];
+        if (old) setNodeClass(old.node, old.map ? 'is-focus' : 'is-sel', false);
+        state.graph.at = (i + spots.length) % spots.length;
+        var s = spots[state.graph.at];
+        setNodeClass(s.node, s.map ? 'is-focus' : 'is-sel', true);
+        menuKeys();
+      }
       function menuKeys() {
+        if (current === 'graph') return keys('Search', spots ? 'OPEN' : '', 'Close');
         var r = list && list.row();
         keys('Search', !r ? '' : r.setting ? 'CHANGE' : 'OPEN', 'Close');
       }
       function key(k) {
         var r = list && list.row();
-        if (k === 'ArrowDown' || k === 'ArrowUp') {
+        if (current === 'graph' && (k === 'ArrowDown' || k === 'ArrowUp' || k === 'Enter')) {
+          var s = spots && spots[state.graph.at];
+          if (!s) return true;
+          if (k !== 'Enter') graphSelect(state.graph.at + (k === 'ArrowDown' ? 1 : -1));
+          else if (s.map) openMap();
+          else { closePanel(); follow(s.url, false); }
+        } else if (k === 'ArrowDown' || k === 'ArrowUp') {
           list.select(list.at() + (k === 'ArrowDown' ? 1 : -1));
           state[current].at = list.at();
           menuKeys();
@@ -340,7 +392,7 @@
     }
 
     // ---------- search ----------
-    var index = null, loading = false, failed = false, graph = null;
+    var index = null, loading = false, failed = false, topPages = null;
     function load(url, done, fail) {
       var x = new XMLHttpRequest();
       x.open('GET', url);
@@ -367,7 +419,7 @@
         body.innerHTML = '';
         if (!q) {
           // Before typing: the most linked pages.
-          if (graph) rows = graph;
+          if (topPages) rows = topPages;
           else note = loading ? 'Loading…' : '';
         } else if (index) {
           var hits = bhSearch(index, q, 20);
@@ -430,13 +482,12 @@
       showPanel(p);
       input.focus();
       results();
-      if (!graph) load(withBase('/graph.json'), function (json) {
-        var count = json.p.map(function () { return 0; });
-        json.e.forEach(function (e) { count[e[1]]++; });
-        graph = json.p.map(function (p, i) { return { label: p[1], sub: json.s[p[2]] || '', href: p[0], n: count[i] }; })
+      if (!topPages) loadGraph(function (g) {
+        if (!g) return;
+        topPages = g.nodes.map(function (n) { return { label: n.label, sub: g.json.s[n.section] || '', href: n.url, n: n.in.size }; })
           .sort(function (a, b) { return b.n - a.n; }).slice(0, 6);
         if (panel === p) results();
-      }, function () {});
+      });
       if (!index && !loading) {
         loading = true;
         load(withBase('/search-index.json'), function (json) {
@@ -454,6 +505,151 @@
       return out;
     }
     function withBase(path) { return BH_BASE.replace(/\/+$/, '') + path; }
+
+    // ---------- graphs ----------
+    var graphData = null, graphWait = null;
+    /** /graph.json, once per page: done({ json, nodes, here }), or done(null) if it can't load. */
+    function loadGraph(done) {
+      if (graphData) return done(graphData);
+      if (graphWait) return graphWait.push(done);
+      graphWait = [done];
+      load(withBase('/graph.json'), function (json) {
+        var nodes = readGraph(json), here = -1;
+        nodes.forEach(function (n, i) { if (n.url === location.pathname) here = i; });
+        graphData = { json: json, nodes: nodes, here: here };
+        flush(graphData);
+      }, function () { flush(null); }); // tried again next time
+      function flush(g) {
+        var wait = graphWait;
+        graphWait = null;
+        wait.forEach(function (fn) { fn(g); });
+      }
+    }
+    /** SVG elements have no plain className. */
+    function setNodeClass(node, name, on) {
+      var c = (node.getAttribute('class') || '').replace(new RegExp('\\s*\\b' + name + '\\b', 'g'), '');
+      node.setAttribute('class', c + (on ? ' ' + name : ''));
+    }
+    // On /map/ the picture needs the module script; here a link opens the map panel instead.
+    function mapPage() {
+      var note = document.querySelector('.graph-page .graph-note');
+      if (!note) return null;
+      var a = el('a', '', 'Open the map');
+      a.href = '#map';
+      note.innerHTML = '';
+      note.appendChild(a);
+      return a;
+    }
+
+    // The full map: every page at the positions the build computed (graph.json `xy`). The arrow
+    // keys go to the nearest page in that direction, the view follows; the left softkey switches
+    // between the whole map and a closer look, which names the selected page's links.
+    var MAP_W = 1120, MAP_H = 820, CLOSE = 3;
+    function openMap() {
+      var node = el('div', 'k-panel'), cap = el('div', 'k-cap'), box = el('div', 'k-map');
+      node.setAttribute('role', 'dialog');
+      node.setAttribute('aria-label', 'Map of the wiki');
+      node.appendChild(cap);
+      node.appendChild(box);
+      var p = { node: node, key: key }, g = null, pts, edges, dots, names, svg, at = 0, z = CLOSE, groups = [];
+      showPanel(p);
+      box.appendChild(el('p', 'k-empty', 'Loading…'));
+      mapKeys();
+      loadGraph(function (data) {
+        if (panel !== p) return;
+        box.innerHTML = '';
+        if (!data) { box.appendChild(el('p', 'k-empty', 'The map couldn’t load. Check your connection.')); return; }
+        g = data;
+        var full = fullGraph(g.nodes, { centres: centres, names: {}, xy: g.json.xy, w: MAP_W, h: MAP_H, bare: true });
+        pts = full.pts;
+        edges = full.edges;
+        box.innerHTML = full.svg.replace('</path>', '</path><path class="hot" d="M0 0"></path>').replace('</svg>', '<g class="k-names"></g></svg>');
+        svg = box.firstChild;
+        names = svg.lastChild;
+        dots = box.querySelectorAll('circle');
+        if (g.here >= 0) setNodeClass(dots[g.here], 'here', true);
+        Object.keys(g.json.s).forEach(function (sec) {
+          if (sec === 'home') return;
+          var mine = pts.filter(function (q) { return q.section === sec; });
+          if (!mine.length) return;
+          groups.push({ name: g.json.s[sec], x: mine.reduce(function (a, q) { return a + q.x; }, 0) / mine.length, y: Math.min.apply(null, mine.map(function (q) { return q.y; })) });
+        });
+        var start = g.here;
+        if (start < 0) pts.forEach(function (q, i) { if (q.url === withBase('/')) start = i; });
+        select(Math.max(0, start));
+        mapKeys();
+      });
+      function select(i) {
+        if (dots[at]) setNodeClass(dots[at], 'is-sel', false);
+        at = i;
+        setNodeClass(dots[at], 'is-sel', true);
+        var q = pts[at];
+        cap.innerHTML = '';
+        cap.appendChild(el('p', 'k-cap-title', q.label));
+        var links = g.nodes[at].in.size, sec = g.json.s[q.section];
+        var sub = (at === g.here ? 'This page · ' : '') + (links === 1 ? 'Linked from 1 page' : 'Linked from ' + links + ' pages') + (sec && sec !== q.label ? ' · ' + sec : '');
+        cap.appendChild(el('p', 'k-cap-sub', sub));
+        svg.querySelector('.hot').setAttribute('d', hotPath(pts, edges, at));
+        view();
+      }
+      // The viewBox follows the selected page; dots and names keep about the same size on screen.
+      function view() {
+        var bw = box.clientWidth || 240, bh = box.clientHeight || 200, q = pts[at];
+        var vw = Math.max(MAP_W, (MAP_H * bw) / bh) / z, vh = (vw * bh) / bw, px = vw / bw; // px: picture units per pixel
+        var vx = vw >= MAP_W ? (MAP_W - vw) / 2 : Math.max(0, Math.min(MAP_W - vw, q.x - vw / 2));
+        var vy = vh >= MAP_H ? (MAP_H - vh) / 2 : Math.max(0, Math.min(MAP_H - vh, q.y - vh / 2));
+        svg.setAttribute('viewBox', [vx, vy, vw, vh].map(r1).join(' '));
+        each(dots, function (c, i) { c.setAttribute('r', r1(((1.4 + pts[i].r * 0.3) * Math.pow(z, 0.35) + (i === at ? 2 : 0)) * px)); });
+        while (names.firstChild) names.removeChild(names.firstChild);
+        names.style.fontSize = r1(10 * px) + 'px';
+        // A name stays inside the view and is left out where it would cover another one.
+        var taken = [];
+        function name(x, y, t, cls) {
+          if (t.length > 24) t = t.slice(0, 23) + '…';
+          var half = (t.length * 2.9 + 3) * px, top = y - 9 * px, bottom = y + 2 * px;
+          x = Math.max(vx + half, Math.min(vx + vw - half, x));
+          if (taken.some(function (b) { return x - half < b[2] && x + half > b[0] && top < b[3] && bottom > b[1]; })) return;
+          taken.push([x - half, top, x + half, bottom]);
+          var e = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          e.setAttribute('x', r1(x));
+          e.setAttribute('y', r1(y));
+          if (cls) e.setAttribute('class', cls);
+          e.appendChild(document.createTextNode(t));
+          names.appendChild(e);
+        }
+        if (z === 1) groups.forEach(function (s) { name(s.x, Math.max(vy + 12 * px, s.y - 8 * px), s.name, 'group'); });
+        else {
+          var me = g.nodes[at];
+          name(q.x, q.y + 17 * px, q.label, 'is-sel');
+          me.out.forEach(function (n) { name(pts[n].x, pts[n].y + 14 * px, pts[n].label); });
+          me.in.forEach(function (n) { if (!me.out.has(n)) name(pts[n].x, pts[n].y + 14 * px, pts[n].label); });
+        }
+      }
+      /** The nearest page in direction (dx, dy), favouring pages straight ahead. */
+      function step(dx, dy) {
+        var q = pts[at], best = -1, score = Infinity;
+        pts.forEach(function (o, i) {
+          var vx = o.x - q.x, vy = o.y - q.y, ahead = vx * dx + vy * dy, side = Math.abs(vx * dy - vy * dx);
+          if (i === at || ahead <= 0 || side > ahead * 2) return;
+          if (ahead + side * 2 < score) { score = ahead + side * 2; best = i; }
+        });
+        if (best >= 0) select(best);
+      }
+      function mapKeys() { keys(g ? (z === 1 ? 'Zoom in' : 'Zoom out') : '', g ? 'OPEN' : '', 'Close'); }
+      function key(k) {
+        if (k === 'SoftRight' || k === 'Backspace') { closePanel(); return true; }
+        if (!g) return true;
+        if (k === 'ArrowUp') step(0, -1);
+        else if (k === 'ArrowDown') step(0, 1);
+        else if (k === 'ArrowLeft') step(-1, 0);
+        else if (k === 'ArrowRight') step(1, 0);
+        else if (k === 'Enter') { closePanel(); follow(pts[at].url, false); return true; }
+        else if (k === 'SoftLeft') { z = z === 1 ? CLOSE : 1; view(); }
+        else return false;
+        mapKeys();
+        return true;
+      }
+    }
 
     // ---------- reading with the D-pad ----------
     function stops() {

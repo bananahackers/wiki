@@ -16,6 +16,7 @@ let graphData;
 const loadGraph = () => (graphData ??= fetch(base + 'graph.json').then((r) => r.json()).then((json) => ({ json, graph: readGraph(json) })));
 
 async function drawGraphs() {
+  if (document.documentElement.classList.contains('k-app')) return; // app mode draws its own (app-ui.js)
   const map = document.querySelector('.graph-page:not([data-drawn])');
   const block = railWide.matches && document.querySelector('.graph[data-n]:not([data-drawn])');
   if (!map && !block) return;
@@ -39,7 +40,7 @@ async function drawGraphs() {
       link.href = block.querySelector('.graph-more a').href;
       link.setAttribute('aria-hidden', 'true');
       link.tabIndex = -1;
-      link.innerHTML = fullGraph(graph, { centres, names, bare: true }).svg;
+      link.innerHTML = fullGraph(graph, { centres, names, xy: json.xy, bare: true }).svg;
       frame.appendChild(link);
     } else {
       // A graph.json cached from an older build numbers the pages differently: find this page by URL.
@@ -49,7 +50,7 @@ async function drawGraphs() {
     }
   }
   if (map) {
-    const { svg, pts, edges } = fullGraph(graph, { centres, names });
+    const { svg, pts, edges } = fullGraph(graph, { centres, names, xy: json.xy });
     map.innerHTML = svg;
     const hot = map.querySelector('.hot');
     const show = (e) => {

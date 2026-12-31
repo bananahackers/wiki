@@ -23,7 +23,7 @@ export function linkGraph(pages) {
 /**
  * Data for /graph.json: { v: 1, s: { section: name }, p: [[url, label, section], ...],
  * e: [[from, to], ...] }, pages in id order (a page's number is its position), `e` the directed
- * links by page number.
+ * links by page number. src/pages/graph.json.ts adds `xy`, the map positions.
  */
 export function graphData(graph, { href, names }) {
   const ids = [...graph.keys()].sort();

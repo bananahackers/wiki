@@ -37,15 +37,18 @@ DOM order is reading and D-pad order; nothing is reordered with CSS.
   remark plugin, because Astro caches rendered Markdown. `src/lib/site.ts` loads pages, tree and
   link graph once per build.
 - **Graphs**: the nearby-pages graph, the small map on the home page and `/map/` (pan and zoom) are
-  drawn in the browser from `/graph.json` by the module script `src/scripts/wide.mjs`. Gecko 48 never
-  loads module scripts, so the pages carry no SVG and work without it. The same script adds search in
+  drawn in the browser from `/graph.json` by the module script `src/scripts/wide.mjs`, with
+  `src/lib/graph-draw.mjs`. Gecko 48 never loads module scripts, so the pages carry no SVG and work
+  without it. The build lays out the map once and writes the positions to `/graph.json` (`xy`);
+  `graph-draw.mjs` is plain ES5, because the KaiOS app draws the graphs with it too. The same script adds search in
   the side column, link previews and the contents marker on wide screens.
 
 ## KaiOS app mode
 
 In the KaiOS browser the softkeys belong to the browser and the D-pad moves a pointer. Installed as a
 hosted app (`/manifest.webapp`, no `cursor` entry), both belong to the page, so the wiki gets a
-softkey bar, D-pad reading, a menu (Wiki, Contents, Linked; About this wiki; Display) and search.
+softkey bar, D-pad reading, a menu (Wiki, Contents, Linked, Graph; About this wiki; Display), search
+and a map.
 Source: https://developer.kaiostech.com/docs/design-guide/hosted-app/
 
 - **Installing**: KaiOS 2.5 refuses to install apps from websites (`navigator.mozApps.install` gives
@@ -54,8 +57,9 @@ Source: https://developer.kaiostech.com/docs/design-guide/hosted-app/
   privileged app showing the wiki in a `mozbrowser` frame was tried; Back on the first page didn't leave
   it). OmniSD takes the zip as it is; for WebIDE, unpack the `application.zip` inside it
   (`src/lib/app-package.mjs`). In the KaiOS browser a banner and a "Get the app" link above the page
-  tree offer the download, with a link to the Sideloading page (OmniSD no longer works from 2.5.2.2). For development, WebIDE "Open Hosted App" with `/manifest.webapp` also
-  works; it must be served as `application/x-web-app-manifest+json`, which `astro preview` doesn't do.
+  tree offer the download, with a link to the Sideloading page (OmniSD no longer works from 2.5.2.2).
+  For development, WebIDE "Open Hosted App" with `/manifest.webapp` also works; it must be served as
+  `application/x-web-app-manifest+json`, which `astro preview` doesn't do.
 - **Switching on**: the app starts at `/?app=1`, which sets a `sessionStorage` flag (`?app=0` clears
   it; not `localStorage`, so a shared link can't trap a normal browser). With the flag, `/app.js`
   (`src/lib/app-ui.js`) loads in `<head>` and sets the `k-app` class; if it fails, the normal page
@@ -64,6 +68,11 @@ Source: https://developer.kaiostech.com/docs/design-guide/hosted-app/
   Centre opens (external links with `window.open`), Back is the system's Back. The softkey labels
   always say what the key does now. On a computer: a 240×294 window, `?app=1`, Ctrl + Left/Right
   for the softkeys.
+- **Graphs**: the menu's Graph tab shows the nearby pages; Down/Up go round them clockwise, then to
+  "Full map". The map (also from "Open the map" on `/map/`) opens close to the current page: the
+  D-pad goes to the nearest page in that direction and the view follows, the left softkey switches
+  to the whole map and back. In app mode `wide.mjs` leaves the graphs alone, so desktop testing
+  shows what the phone does.
 - **Phone test** (`/app-test/`, not linked): a key log and checks for what the documentation leaves
   open. Install `/app-test.webapp` (`launch_path`) and `/app-test-start.webapp` (`start_url`) and
   note which starts; then check both softkeys (pressed, held, `keyup`), the right softkey while
@@ -72,9 +81,8 @@ Source: https://developer.kaiostech.com/docs/design-guide/hosted-app/
 
 ## Open
 
-- Phone test results; until then app mode is tested in desktop Chrome only.
-- Graph tab and full map for app mode: use `/graph.json`, with the map's positions computed at build
-  time.
+- Phone test results beyond installing: the sideloaded app opens the wiki with working softkeys, and
+  Back on the first page leaves it. The other checks on `/app-test/` are still open.
 - Home page Privacy text: mention the app flag, the text size and the dismissed install banner.
   `development/your-first-app` may need correcting (`start_url` vs `launch_path`). Both are wiki text:
   the maintainer decides.
