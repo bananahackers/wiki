@@ -430,3 +430,16 @@ ul.contains-task-list { list-style: none; padding-left: .5em; }
   .linked ul { display: flex; flex-wrap: wrap; margin: 0 -.75rem; }
   .linked li { flex: 0 0 50%; max-width: 50%; padding: 0 .75rem; }
 }
+
+/* "Get the app" banner and link (KaiOS browser only, by script). */
+.install-banner { display: flex; flex-wrap: wrap; align-items: center; padding: .5rem .75rem; background: var(--success-bg); border-bottom: 1px solid var(--border); font-size: .9375rem; line-height: 1.35; }
+.install-banner p { flex: 1 1 100%; margin: 0 0 .35rem; color: var(--heading); }
+.install-go, .install-no { display: block; margin-right: .5rem; padding: .35rem .75rem; border-radius: 5px; text-decoration: none; }
+.install-go { background: var(--accent); color: var(--bg); font-weight: 700; }
+.install-no { color: var(--accent); }
+.install-banner a:focus { background: var(--here); color: var(--here-ink); }
+.k-app .install-banner, .k-app .nav-install { display: none; }
+.nav-install { list-style: none; margin: 0 0 .5rem; padding: 0 0 .5rem; border-bottom: 1px solid var(--border); }
+.nav-install li { margin: 0; }
+.nav-install a { display: block; padding: .5rem .6rem .5rem 1.85rem; border-radius: 5px; font-weight: 700; text-decoration: none; line-height: 1.35; }
+.nav-install a:hover { background: var(--bg-hover); }

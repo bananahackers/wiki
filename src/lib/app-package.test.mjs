@@ -23,19 +23,18 @@ test('crc32 and zip round trip', () => {
   assert.deepEqual([...files.get('b/c.bin')], [1, 2, 3]);
 });
 
-test('OmniSD packages point at the site, in app mode', () => {
+test('the OmniSD package points at the site, in app mode', () => {
   const icons = { 56: new Uint8Array([1]), 112: new Uint8Array([2]) };
-  for (const variant of ['frame', 'open']) {
-    const outer = unzip(appPackage(variant, { site: new URL('https://example.org/wiki/'), icons }));
+  {
+    const outer = unzip(appPackage({ site: new URL('https://example.org/wiki/'), icons }));
     const meta = JSON.parse(new TextDecoder().decode(outer.get('metadata.json')));
-    assert.match(meta.manifestURL, /^app:\/\/[a-z-]+\/manifest\.webapp$/);
+    assert.equal(meta.manifestURL, 'app://bananahackers-wiki/manifest.webapp');
     const app = unzip(outer.get('application.zip')), text = (n) => new TextDecoder().decode(app.get(n));
     const manifest = JSON.parse(text('manifest.webapp'));
     assert.equal(manifest.launch_path, '/index.html');
-    assert.equal(manifest.type, variant === 'frame' ? 'privileged' : 'web');
+    assert.equal(manifest.type, 'web');
     assert.ok(app.has('icons/56.png') && app.has('icons/112.png'));
-    const where = variant === 'frame' ? text('index.html') : text('app.js');
-    assert.ok(where.includes(`https://example.org/wiki/?app=${variant === 'frame' ? 'frame' : '1'}`), variant);
+    assert.ok(text('app.js').includes('https://example.org/wiki/?app=1'));
     assert.ok(!/<script>/.test(text('index.html')), 'no inline script (packaged-app CSP)');
   }
 });

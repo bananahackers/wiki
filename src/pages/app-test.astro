@@ -7,11 +7,8 @@
 import { withBase } from '../lib/url.mjs';
 
 const base = import.meta.env.BASE_URL;
-// The packaged apps (src/lib/app-package.mjs): download on the phone, install with OmniSD (or WebIDE).
-const downloads = [
-  ['Download the app (frame)', withBase(base, '/app/bananahackers-wiki.zip')],
-  ['Download the app (open)', withBase(base, '/app/bananahackers-wiki-open.zip')],
-];
+// The packaged app (src/lib/app-package.mjs): download on the phone, install with OmniSD (or WebIDE).
+const downloads = [['Download the app', withBase(base, '/app/bananahackers-wiki.zip')]];
 const script = `(function(){
 var log=document.getElementById('log'),info=document.getElementById('info'),stop=document.getElementById('stop'),lines=[];
 function say(t){lines.unshift(t);if(lines.length>14)lines.length=14;log.textContent=lines.join('\\n')}
